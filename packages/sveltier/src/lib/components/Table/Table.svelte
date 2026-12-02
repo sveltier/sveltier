@@ -1,7 +1,15 @@
-<script lang="ts" generics="T">
+<script lang="ts" generics="T, K extends keyof T = keyof T">
 	// Items in rows and columns, sortable by the headers. See TableProps for the props.
 	import type { Attachment } from 'svelte/attachments';
-	import { checkValue, DEV, warnDuplicates, warnPinned, warnRenamed, warnUnnamed } from '#dev';
+	import {
+		checkValue,
+		DEV,
+		warnDetail,
+		warnDuplicates,
+		warnPinned,
+		warnRenamed,
+		warnUnnamed
+	} from '#dev';
 	import { useDefaults } from '../../core/defaults/context.js';
 	import { useLocale } from '../../core/locale/locale.js';
 	import { sharedClasses } from '../../core/props/classes.js';
@@ -37,13 +45,16 @@
 		rowAttributes,
 		rowHref,
 		onrowclick,
+		detail,
+		multiple = false,
+		open = $bindable(),
 		'aria-label': ariaLabel,
 		'aria-labelledby': ariaLabelledby,
 		'aria-describedby': ariaDescribedby,
 		class: className,
 		ref = $bindable(null),
 		...rest
-	}: TableProps<T> = $props();
+	}: TableProps<T, K> = $props();
 
 	const resolve = useDefaults<TableDefaults>('Table', {
 		color: 'primary',
@@ -105,7 +116,7 @@
 			if (!name || (!aside && getSelection()?.isCollapsed === false)) return;
 			if (name instanceof HTMLAnchorElement && aside) {
 				event.preventDefault();
-				open(name.href, '_blank', 'noopener');
+				window.open(name.href, '_blank', 'noopener');
 			} else if (event.button === 0) {
 				name.click();
 			}
@@ -149,6 +160,49 @@
 	// jumps, so it sorts fast.
 	const MOVING = 89;
 
+	// A row is known by its itemKey value, or by its item without one.
+	const keyOf = (item: T): unknown => (itemKey === undefined ? item : item[itemKey]);
+
+	// The keys of the rows whose detail is open: one or none, unless the table takes several.
+	const opened = $derived<readonly unknown[]>(
+		Array.isArray(open) ? open : open == null ? [] : [open]
+	);
+	const isOpen = (item: T): boolean => opened.includes(keyOf(item));
+
+	// The ids of a row's name and detail, by its place in the order shown.
+	const rowIds = $derived(new Map(rows.map((item, i) => [keyOf(item), `${id}-row-${i}`])));
+	const rowId = (item: T): string | undefined => rowIds.get(keyOf(item));
+
+	// The row the user has just opened, whose detail scrolls into view once it shows. A row open
+	// from the start, or opened by the app, leaves the page where it is.
+	let revealing: unknown;
+
+	function setOpen(key: unknown, next: boolean) {
+		const others = opened.filter((other) => other !== key);
+		if (multiple) open = (next ? [...others, key] : others) as T[K][];
+		else open = (next ? key : null) as T[K] | null;
+	}
+
+	function toggleDetail(item: T) {
+		const next = !isOpen(item);
+		if (next) revealing = keyOf(item);
+		setOpen(keyOf(item), next);
+	}
+
+	// Closing from inside the detail gives the focus back to the row, where it was opened.
+	function closeDetail(item: T) {
+		setOpen(keyOf(item), false);
+		document.getElementById(`${rowId(item)}-name`)?.focus();
+	}
+
+	const reveal =
+		(key: unknown): Attachment<HTMLElement> =>
+		(node) => {
+			if (key !== revealing) return;
+			revealing = undefined;
+			node.scrollIntoView({ block: 'nearest' });
+		};
+
 	// A header sorts ascending, then descending, then gives back the order of the items.
 	function toggle(column: TableColumn<T>) {
 		const name = nameOf(column);
@@ -167,8 +221,10 @@
 	// of a pinned column.
 	let scrollable = $state(false);
 	let across = $state(false);
+	let boxSize = $state(0);
 	function watchOverflow(node: HTMLDivElement) {
 		const update = () => {
+			boxSize = node.clientWidth;
 			across = node.scrollWidth > node.clientWidth;
 			scrollable = across || node.scrollHeight > node.clientHeight;
 		};
@@ -198,6 +254,9 @@
 		);
 		$effect(() => {
 			if (stack) checkValue('Table', 'stack', stack, TABLE_STACKS);
+		});
+		$effect(() => {
+			if (detail) warnDetail('Table', { itemKey, rowHref, onrowclick });
 		});
 		$effect(() => {
 			for (const column of columns) {
@@ -241,7 +300,9 @@
 	href: string | undefined,
 	name: boolean
 )}
-	{#if name && href !== undefined}
+	{#if name && detail}
+		{@render disclosure(column, item, value)}
+	{:else if name && href !== undefined}
 		<a class="sv-table__link" {href}>{@render text(column, item, value)}</a>
 	{:else if name && onrowclick}
 		<button type="button" class="sv-table__link" onclick={() => onrowclick(item)}
@@ -250,6 +311,58 @@
 	{:else}
 		{@render text(column, item, value)}
 	{/if}
+{/snippet}
+
+<!-- The name of a row with a detail is the button that opens it under the row. -->
+{#snippet disclosure(column: TableColumn<T>, item: T, value: unknown)}
+	{@const expanded = isOpen(item)}
+	<button
+		type="button"
+		class="sv-table__link sv-table__toggle"
+		id="{rowId(item)}-name"
+		aria-expanded={expanded}
+		aria-controls={expanded ? `${rowId(item)}-detail` : undefined}
+		onclick={() => toggleDetail(item)}
+	>
+		<svg class="sv-table__caret" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+			<path d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z" />
+		</svg>
+		<span>{@render text(column, item, value)}</span>
+	</button>
+{/snippet}
+
+{#snippet cells(item: T, href: string | undefined, pressed: boolean)}
+	{#each columns as column, i (i)}
+		<svelte:element
+			this={column.rowHeader ? 'th' : 'td'}
+			scope={column.rowHeader ? 'row' : undefined}
+			role={stack ? (column.rowHeader ? 'rowheader' : 'cell') : undefined}
+			class={[
+				'sv-table__cell',
+				`sv-table__cell--${aligns[i]}`,
+				isFigure(column, item) && 'sv-table__cell--figure',
+				column.wrap && 'sv-table__cell--wrap',
+				column.stack && `sv-table__cell--${column.stack}`,
+				column.pinned && 'sv-table__cell--pinned'
+			]}
+		>
+			{@render content(column, item, href, i === naming && pressed)}
+		</svelte:element>
+	{/each}
+{/snippet}
+
+{#snippet nothing()}
+	<tr role={stack ? 'row' : undefined}>
+		<td class="sv-table__empty" colspan={columns.length} role={stack ? 'cell' : undefined}>
+			{#if loading}
+				{locale.t('loading')}
+			{:else if empty}
+				{@render empty()}
+			{:else}
+				{locale.t('noData')}
+			{/if}
+		</td>
+	</tr>
 {/snippet}
 
 {#snippet text(column: TableColumn<T>, item: T, value: unknown)}
@@ -282,6 +395,7 @@
 	aria-labelledby={scrollable
 		? (ariaLabelledby ?? (caption ? `${id}-caption` : undefined))
 		: undefined}
+	style:--sv-table-box={detail && across ? `${boxSize}px` : undefined}
 	{@attach watchOverflow}
 >
 	{#if loading}
@@ -342,49 +456,61 @@
 				{/each}
 			</tr>
 		</thead>
-		<tbody role={stack ? 'rowgroup' : undefined}>
-			{#each rows as item (itemKey === undefined ? item : item[itemKey])}
+		<!-- With a detail, each row and its detail are a group of their own, so they move as one. -->
+		{#if detail}
+			{#each rows as item (keyOf(item))}
 				{@const attributes = rowAttributes?.(item)}
-				{@const href = rowHref?.(item)}
-				{@const pressed = href !== undefined || onrowclick !== undefined}
-				<tr
-					{...attributes}
-					class={[attributes?.class, pressed && 'sv-table__row--press']}
-					role={stack ? 'row' : undefined}
-					{@attach pressed && press}
+				{@const expanded = isOpen(item)}
+				<tbody
+					role={stack ? 'rowgroup' : undefined}
 					animate:move={{ duration: rows.length > MOVING ? 0 : undefined }}
 				>
-					{#each columns as column, i (i)}
-						<svelte:element
-							this={column.rowHeader ? 'th' : 'td'}
-							scope={column.rowHeader ? 'row' : undefined}
-							role={stack ? (column.rowHeader ? 'rowheader' : 'cell') : undefined}
-							class={[
-								'sv-table__cell',
-								`sv-table__cell--${aligns[i]}`,
-								isFigure(column, item) && 'sv-table__cell--figure',
-								column.wrap && 'sv-table__cell--wrap',
-								column.stack && `sv-table__cell--${column.stack}`,
-								column.pinned && 'sv-table__cell--pinned'
-							]}
-						>
-							{@render content(column, item, href, i === naming && pressed)}
-						</svelte:element>
-					{/each}
-				</tr>
+					<tr
+						{...attributes}
+						class={[attributes?.class, 'sv-table__row--press', expanded && 'sv-table__row--open']}
+						role={stack ? 'row' : undefined}
+						{@attach press}
+					>
+						{@render cells(item, undefined, true)}
+					</tr>
+					{#if expanded}
+						<tr class="sv-table__detail" role={stack ? 'row' : undefined}>
+							<td
+								id="{rowId(item)}-detail"
+								class="sv-table__detail-cell"
+								colspan={columns.length}
+								role={stack ? 'cell' : undefined}
+								{@attach reveal(keyOf(item))}
+							>
+								<div class="sv-table__detail-content">
+									{@render detail(item, () => closeDetail(item))}
+								</div>
+							</td>
+						</tr>
+					{/if}
+				</tbody>
 			{:else}
-				<tr role={stack ? 'row' : undefined}>
-					<td class="sv-table__empty" colspan={columns.length} role={stack ? 'cell' : undefined}>
-						{#if loading}
-							{locale.t('loading')}
-						{:else if empty}
-							{@render empty()}
-						{:else}
-							{locale.t('noData')}
-						{/if}
-					</td>
-				</tr>
+				<tbody role={stack ? 'rowgroup' : undefined}>{@render nothing()}</tbody>
 			{/each}
-		</tbody>
+		{:else}
+			<tbody role={stack ? 'rowgroup' : undefined}>
+				{#each rows as item (keyOf(item))}
+					{@const attributes = rowAttributes?.(item)}
+					{@const href = rowHref?.(item)}
+					{@const pressed = href !== undefined || onrowclick !== undefined}
+					<tr
+						{...attributes}
+						class={[attributes?.class, pressed && 'sv-table__row--press']}
+						role={stack ? 'row' : undefined}
+						{@attach pressed && press}
+						animate:move={{ duration: rows.length > MOVING ? 0 : undefined }}
+					>
+						{@render cells(item, href, pressed)}
+					</tr>
+				{:else}
+					{@render nothing()}
+				{/each}
+			</tbody>
+		{/if}
 	</table>
 </div>

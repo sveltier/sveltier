@@ -1,6 +1,7 @@
 import { render } from 'svelte/server';
 import { describe, expect, it } from 'vitest';
 import TableColumnsHarness from '../../../tests/fixtures/TableColumnsHarness.svelte';
+import TableDetailHarness from '../../../tests/fixtures/TableDetailHarness.svelte';
 import TableHarness from '../../../tests/fixtures/TableHarness.svelte';
 import { compareValues } from './sort.js';
 
@@ -110,5 +111,19 @@ describe('compareValues', () => {
 		expect(body).toContain('<a href="/chart/binance/BTC">0.01%</a>');
 		expect(body).toContain('<a href="/chart/bybit/ETH">0.05%</a>');
 		expect(body).toContain('<a href="/chart/okx/ETH">0.06%</a>');
+	});
+
+	it('renders an open row with its detail right under it, linked to its button', () => {
+		const body = render(TableDetailHarness, { props: { open: 's2' } }).body.replace(
+			/<!--.*?-->/g,
+			''
+		);
+		const controls = /aria-expanded="true" aria-controls="([^"]+)"/.exec(body)?.[1];
+		expect(controls).toBeDefined();
+		expect(body.match(/aria-expanded="false"/g)).toHaveLength(3);
+		const detail = body.indexOf(`id="${controls}"`);
+		expect(detail).toBeGreaterThan(body.indexOf('>ETH<'));
+		expect(detail).toBeLessThan(body.indexOf('>SOL<'));
+		expect(body).toContain('Funding turned negative');
 	});
 });

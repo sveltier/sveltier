@@ -14,5 +14,6 @@ export const warnDuplicates: typeof On.warnDuplicates = () => {};
 export const warnOutsideList: typeof On.warnOutsideList = () => {};
 export const warnMenuItems: typeof On.warnMenuItems = () => {};
 export const warnPinned: typeof On.warnPinned = () => {};
+export const warnDetail: typeof On.warnDetail = () => {};
 export const warnUnthemed: typeof On.warnUnthemed = () => {};
 export const warnUnstuck: typeof On.warnUnstuck = () => {};
