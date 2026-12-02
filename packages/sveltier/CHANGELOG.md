@@ -5,6 +5,7 @@
 ### Patch Changes
 
 - 2fab167: Chip takes `offVariant`, the variant of a filter chip while it is off. It stays `'outlined'` by default; `offVariant="text"` gives a quiet off state with no outline and no fill, for a long row of filters, while the chips that are on keep their variant and check. Set it app-wide with `defaults={{ Chip: { offVariant: 'text' } }}`.
+- 5e8ad7b: A filter Chip calls `onchange` with the state a press asks for. Bound through a getter and a setter, as when the app decides the state, a refused change used to report the old state. The docs show how to own the state of a row of filters, such as one where exactly one is on: `bind:selected={() => status === 'fired', (on) => on && (status = 'fired')}`.
 - 6269b0b: The Table docs say that a column lines up by its value, not by the text `format` makes of it: a timestamp shown as a date still lines up at the end like a number, so give that column `align: 'start'`.
 - ae3d788: Tabs take `mark`: `'underline'`, the default, or `'background'`, a wash of the tab's colour behind the selected tab on a list with no hairline, for tabs that read as a set of choices. The wash slides between tabs as the underline does. The values are exported as `TABS_MARKS`, and `defaults={{ Tabs: { mark: 'background' } }}` sets it app-wide.
 
