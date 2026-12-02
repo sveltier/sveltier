@@ -96,6 +96,33 @@
 		transform: scaleX(1);
 	}
 
+	/*
+	 * The background mark: a wash of the colour behind the selected tab, the shape of a control,
+	 * on a list with no hairline. The tab's text takes the tonal mix of the colour, as a tonal fill
+	 * does, so it keeps its contrast on the wash.
+	 */
+	.sv-tabs--background > .sv-tabs__list {
+		gap: var(--sv-space-3);
+		box-shadow: none;
+	}
+
+	.sv-tabs--background .sv-tabs__tab {
+		isolation: isolate;
+		border-radius: var(--sv-radius-md);
+	}
+
+	.sv-tabs--background .sv-tabs__tab::after {
+		inset-block: 0;
+		z-index: -1;
+		block-size: auto;
+		border-radius: inherit;
+		background-color: color-mix(in oklch, var(--sv-color) var(--sv-tonal-wash), transparent);
+	}
+
+	.sv-tabs--background .sv-tabs__tab:is([aria-selected='true'], [aria-current='page']) {
+		color: color-mix(in oklch, var(--sv-color) var(--sv-tonal-text-mix), var(--sv-color-text));
+	}
+
 	.sv-tabs__panel {
 		min-inline-size: 0;
 	}

@@ -417,7 +417,14 @@ export {
 	type TableStack,
 	type TableValueColumn
 } from './components/Table/index.js';
-export { Tabs, type TabsDefaults, type TabsItem, type TabsProps } from './components/Tabs/index.js';
+export {
+	TABS_MARKS,
+	Tabs,
+	type TabsDefaults,
+	type TabsItem,
+	type TabsMark,
+	type TabsProps
+} from './components/Tabs/index.js';
 export {
 	Textarea,
 	type TextareaDefaults,

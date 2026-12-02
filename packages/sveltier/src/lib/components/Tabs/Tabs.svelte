@@ -1,14 +1,16 @@
 <script lang="ts" generics="T extends string | number">
 	// Tabs and the selected tab's panel. See TabsProps for the props.
+	import { checkValue, DEV } from '#dev';
 	import { useDefaults } from '../../core/defaults/context.js';
 	import { sharedClasses } from '../../core/props/classes.js';
 	import { rovingFocus } from '../../primitives/focus/roving-focus.js';
 	import { motion } from '../../primitives/motion/motion.js';
 	import './tabs.css';
-	import type { TabsDefaults, TabsItem, TabsProps } from './types.js';
+	import { TABS_MARKS, type TabsDefaults, type TabsItem, type TabsProps } from './types.js';
 
 	let {
 		color,
+		mark,
 		size,
 		density,
 		grow,
@@ -28,11 +30,12 @@
 
 	const resolve = useDefaults<TabsDefaults>('Tabs', {
 		color: 'primary',
+		mark: 'underline',
 		size: 'md',
 		density: 'default',
 		grow: false
 	});
-	const p = $derived(resolve({ color, size, density, grow }));
+	const p = $derived(resolve({ color, mark, size, density, grow }));
 	const base = $props.id();
 	const prefix = $derived(id ?? base);
 
@@ -46,8 +49,8 @@
 	});
 	const selected = $derived(items[index]);
 
-	// The underline slides from the tab that was selected to the new one: it starts over the old
-	// tab, moved between the centres and scaled between the widths.
+	// The mark slides from the tab that was selected to the new one: it starts over the old tab,
+	// moved between the centres and scaled between the widths.
 	let list = $state<HTMLElement>();
 	let last: Element | undefined;
 	$effect(() => {
@@ -66,11 +69,15 @@
 				{ duration: normal, easing: ease, pseudoElement: '::after' }
 			);
 		}
-		// Links on a page that is none of theirs: the underline goes, even mid-slide.
+		// Links on a page that is none of theirs: the mark goes, even mid-slide.
 		if (!tab)
 			for (const animation of last?.getAnimations({ subtree: true }) ?? []) animation.cancel();
 		last = tab;
 	});
+
+	if (DEV) {
+		$effect(() => checkValue('Tabs', 'mark', p.mark, TABS_MARKS));
+	}
 
 	function select(item: TabsItem<T>) {
 		if (item.disabled || item.value === selected?.value) return;
@@ -86,6 +93,7 @@
 	class={[
 		'sv-tabs',
 		sharedClasses(p, 'Tabs'),
+		p.mark === 'background' && 'sv-tabs--background',
 		p.grow && 'sv-tabs--grow',
 		fill && 'sv-tabs--fill',
 		className

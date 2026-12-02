@@ -3,13 +3,27 @@ import type { HTMLAttributes } from 'svelte/elements';
 import type { ElementProps } from '../../core/props/element.js';
 import type { Color, Density, Size } from '../../core/props/types.js';
 
+/**
+ * How the selected tab is marked: `underline`, a bar under it over the hairline of the list;
+ * `background`, a wash of the colour behind it, with no hairline, for a row of tabs that reads
+ * as a set of choices.
+ */
+export const TABS_MARKS = ['underline', 'background'] as const;
+export type TabsMark = (typeof TABS_MARKS)[number];
+
 /** The Tabs props that `DefaultsProvider` and `UIProvider` can set for a subtree. */
 export interface TabsDefaults {
 	/**
-	 * The colour of the selected tab and its underline.
+	 * The colour of the selected tab and its mark.
 	 * @default 'primary'
 	 */
 	color: Color;
+	/**
+	 * How the selected tab is marked: a bar under it, or a wash of the colour behind it. Either
+	 * slides to the tab that is selected next.
+	 * @default 'underline'
+	 */
+	mark: TabsMark;
 	/**
 	 * Height and text size of the tabs.
 	 * @default 'md'

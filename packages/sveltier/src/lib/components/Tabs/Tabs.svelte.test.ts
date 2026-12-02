@@ -69,6 +69,28 @@ describe('Tabs', () => {
 		expect(underline('Activity')).toBe('matrix(0, 0, 0, 1, 0, 0)');
 	});
 
+	it('marks the selected tab with a wash behind it, on a list with no hairline', async () => {
+		await render(TabsHarness, { mark: 'background' });
+		const list = tablist().element();
+		expect(getComputedStyle(list).boxShadow).toBe('none');
+		const ground = (name: string) => getComputedStyle(tabElement(name), '::after');
+		await expect.poll(() => ground('Overview').transform).toBe('matrix(1, 0, 0, 1, 0, 0)');
+		expect(ground('Activity').transform).toBe('matrix(0, 0, 0, 1, 0, 0)');
+		// The wash fills the tab, behind its label, in the corners of a control.
+		expect(Number.parseFloat(ground('Overview').height)).toBeCloseTo(
+			tabElement('Overview').getBoundingClientRect().height,
+			1
+		);
+		expect(ground('Overview').backgroundColor).not.toBe('rgba(0, 0, 0, 0)');
+		expect(
+			Number.parseFloat(getComputedStyle(tabElement('Overview')).borderTopLeftRadius)
+		).toBeGreaterThan(0);
+		// Its label keeps its contrast on the wash: not the plain colour of the underline mark.
+		expect(getComputedStyle(tabElement('Overview')).color).not.toBe(
+			getComputedStyle(tabElement('Activity')).color
+		);
+	});
+
 	it('renders no panel without a panel snippet', async () => {
 		await render(TabsHarness, { withPanel: false });
 		expect(page.getByRole('tabpanel').query()).toBeNull();

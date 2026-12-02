@@ -327,7 +327,7 @@ export default [
 		// slower and loop periods too (0.02 KB).
 		name: 'Tabs',
 		code: "export { Tabs } from '@sveltier/ui';",
-		limit: '3.05 KB',
+		limit: '3.2 KB',
 		external: [/\/core\//]
 	},
 	{
@@ -662,7 +662,7 @@ export default [
 		name: 'index (everything)',
 		code: "export * from '@sveltier/ui';",
 		external: [/fallback\.js$/],
-		limit: '90.8 KB'
+		limit: '91 KB'
 	},
 	{
 		// What a typical app loads first: the root provider with a theme pack, a button, two
