@@ -6,11 +6,17 @@ import type { Color, Density, Rounded, Size, Variant } from '../../core/props/ty
 /** The Chip props that `DefaultsProvider` and `UIProvider` can set for a subtree. */
 export interface ChipDefaults {
 	/**
-	 * Visual weight. A filter chip (`selected` set) is `outlined` while off and takes this
-	 * variant while on.
+	 * Visual weight. A filter chip (`selected` set) takes it while on, and `offVariant` while off.
 	 * @default 'tonal'
 	 */
 	variant: Variant;
+	/**
+	 * The variant of a filter chip while off: an outline by default, so on and off read by shape
+	 * and not only by a louder fill. `'text'` gives a quiet off state with no outline and no fill,
+	 * for a row of many filters; the check still marks the ones that are on.
+	 * @default 'outlined'
+	 */
+	offVariant: Variant;
 	/**
 	 * Height and text size.
 	 * @default 'sm'
@@ -59,7 +65,7 @@ export type ChipProps = ElementProps<
 	Partial<ChipDefaults> & {
 		/**
 		 * Makes the chip a toggle button (`aria-pressed`) that flips it when pressed: a filter.
-		 * Bindable. Off, it is outlined; on, it takes its `variant` and shows a check.
+		 * Bindable. Off, it takes its `offVariant` (outlined); on, its `variant` and a check.
 		 */
 		selected?: boolean;
 		/** Called with the new state when the user toggles a filter chip; not when `selected` is set. */

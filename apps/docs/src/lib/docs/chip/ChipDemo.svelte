@@ -1,5 +1,5 @@
 <script lang="ts">
-	// Filters that toggle, removable tags, and a few colours.
+	// Filters that toggle, the same with a quiet off state, removable tags, and a few colours.
 	import { Chip, type Color } from '@sveltier/ui';
 
 	const FILTERS = ['Card', 'Transfer', 'Direct debit', 'Refund'];
@@ -8,6 +8,13 @@
 		Transfer: false,
 		'Direct debit': false,
 		Refund: false
+	});
+	const MARKETS = ['Spot', 'Futures', 'Options', 'Margin'];
+	let markets = $state<Record<string, boolean>>({
+		Spot: true,
+		Futures: true,
+		Options: false,
+		Margin: false
 	});
 	let tags = $state(['EUR', 'GBP', 'JPY', 'USD']);
 	const STATUSES: Array<{ label: string; color: Color }> = [
@@ -28,6 +35,11 @@
 	<p class="docs-dim" aria-live="polite">
 		{count} of {FILTERS.length} transaction types shown.
 	</p>
+	<div class="docs-actions" role="group" aria-label="Markets">
+		{#each MARKETS as market (market)}
+			<Chip offVariant="text" bind:selected={markets[market]}>{market}</Chip>
+		{/each}
+	</div>
 	<div class="docs-actions" role="group" aria-label="Watched currencies">
 		{#each tags as tag (tag)}
 			<Chip

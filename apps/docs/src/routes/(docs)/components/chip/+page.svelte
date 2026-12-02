@@ -26,6 +26,13 @@
 		so a row of active filters stays calm and the state does not rely on colour alone.
 	</p>
 	<Code title="Filters.svelte" code={chipFilter} />
+	<p>
+		The outline while off is the chip's <code>offVariant</code>. For a long row of filters, where
+		every outline adds noise, <code>offVariant="text"</code> leaves the chips that are off with no
+		outline and no fill; the ones that are on keep their fill and their check. Set it once for the
+		app with <code>{"defaults={{ Chip: { offVariant: 'text' } }}"}</code> on the
+		<code>UIProvider</code>.
+	</p>
 
 	<h2 id="closable">Removable tags</h2>
 	<p>

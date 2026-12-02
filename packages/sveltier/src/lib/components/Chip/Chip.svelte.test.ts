@@ -47,6 +47,17 @@ describe('Chip', () => {
 		expect(chip().classList).toContain('sv-color-primary');
 	});
 
+	it('takes a quiet off state from offVariant: no outline, no fill, until it is on', async () => {
+		const screen = await render(ChipHarness, { selected: false, offVariant: 'text' });
+		expect(chip().classList).toContain('sv-variant-text');
+		const style = getComputedStyle(chip());
+		expect(style.borderTopColor).toBe('rgba(0, 0, 0, 0)');
+		expect(style.backgroundColor).toBe('rgba(0, 0, 0, 0)');
+		await screen.rerender({ selected: true });
+		expect(chip().classList).toContain('sv-variant-tonal');
+		expect(chip().querySelector('svg')).not.toBeNull();
+	});
+
 	it('replaces its prepend with the check while selected', async () => {
 		const screen = await render(ChipHarness, { selected: false, withPrepend: true });
 		expect(page.getByTestId('prepend').query()).not.toBeNull();
