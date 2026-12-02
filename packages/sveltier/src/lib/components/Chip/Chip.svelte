@@ -16,6 +16,7 @@
 		rounded,
 		disabled,
 		selected = $bindable(),
+		hideCheck = false,
 		onchange,
 		closable = false,
 		closeLabel,
@@ -97,7 +98,7 @@
 	]}
 	onclick={action ? click : undefined}
 >
-	{#if selected}
+	{#if selected && !hideCheck}
 		<span class="sv-chip__prepend">
 			<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={CHECK} /></svg>
 		</span>
