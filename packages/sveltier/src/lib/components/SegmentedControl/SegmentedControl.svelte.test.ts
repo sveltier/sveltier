@@ -3,6 +3,8 @@ import { page, userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-svelte';
 import SegmentedHarness from '../../../tests/fixtures/SegmentedHarness.svelte';
 import SegmentedOwnedHarness from '../../../tests/fixtures/SegmentedOwnedHarness.svelte';
+import TextField from '../TextField/TextField.svelte';
+import SegmentedControl from './SegmentedControl.svelte';
 
 const group = () => page.getByRole('radiogroup', { name: 'Chart range' });
 const option = (name: string) => group().getByRole('radio', { name, exact: true });
@@ -163,5 +165,55 @@ describe('SegmentedControl option tooltips', () => {
 		const group = page.getByRole('radiogroup', { name: 'Language' }).element();
 		expect(group.querySelectorAll('[role="radio"]')).toHaveLength(2);
 		expect(group.querySelectorAll('[role="radio"][tabindex="0"]')).toHaveLength(1);
+	});
+});
+
+describe('SegmentedControl with a label', () => {
+	const options = [
+		{ value: 'grid', label: 'Grid' },
+		{ value: 'trend', label: 'Trend' }
+	];
+
+	it('shows the label above the group, as a field does, and names the group with it', async () => {
+		await render(SegmentedControl, {
+			label: 'Style',
+			hint: 'How the bot trades',
+			options,
+			value: 'grid',
+			class: 'mine',
+			style: 'inline-size: 20rem'
+		});
+		const group = page.getByRole('radiogroup', { name: 'Style' });
+		await expect.element(group).toHaveAccessibleDescription('How the bot trades');
+		const field = group.element().parentElement!;
+		expect(field.classList).toContain('sv-segmented-field');
+		expect(field.classList).toContain('mine');
+		expect(field.style.inlineSize).toBe('20rem');
+		expect(group.element().classList).not.toContain('mine');
+		const label = field.firstElementChild!;
+		expect(label.classList).toContain('sv-field__label');
+		// The group sits under its label and keeps its own width.
+		const top = label.getBoundingClientRect().bottom;
+		expect(group.element().getBoundingClientRect().top).toBeGreaterThanOrEqual(top);
+		expect(group.element().getBoundingClientRect().width).toBeLessThan(320);
+	});
+
+	it("speaks in a field's label voice, so it lines up with a text field beside it", async () => {
+		await render(TextField, { label: 'Symbol' });
+		await render(SegmentedControl, { label: 'Style', options, value: 'grid' });
+		const field = page.getByText('Symbol').element();
+		const ours = page.getByText('Style').element();
+		for (const property of ['font-size', 'font-weight', 'line-height', 'margin-block-end']) {
+			expect(getComputedStyle(ours).getPropertyValue(property)).toBe(
+				getComputedStyle(field).getPropertyValue(property)
+			);
+		}
+	});
+
+	it('puts the class on the group itself without a label or a hint', async () => {
+		await render(SegmentedControl, { 'aria-label': 'Style', options, class: 'mine' });
+		const group = page.getByRole('radiogroup', { name: 'Style' }).element();
+		expect(group.classList).toContain('mine');
+		expect(group.parentElement!.classList).not.toContain('sv-segmented-field');
 	});
 });

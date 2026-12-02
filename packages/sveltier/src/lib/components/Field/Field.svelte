@@ -3,6 +3,7 @@
 	import { useDefaults } from '../../core/defaults/context.js';
 	import { readError } from '../../core/form/field.svelte.js';
 	import { sharedClasses } from '../../core/props/classes.js';
+	import '../../styles/field-text.css';
 	import './field.css';
 	import { FIELD_VARIANTS, type FieldDefaults, type FieldProps } from './types.js';
 

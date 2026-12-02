@@ -2,6 +2,21 @@
 
 @layer sv.components {
 	/*
+	 * A group with a label or a hint: the label above, as a field's, so it lines up with the fields
+	 * beside it in a row; the group keeps its own width.
+	 */
+	.sv-segmented-field {
+		display: flex;
+		flex-direction: column;
+		min-inline-size: 0;
+		font-family: var(--sv-font-ui);
+	}
+
+	.sv-segmented-field > .sv-segmented {
+		align-self: flex-start;
+	}
+
+	/*
 	 * Segments share the width of the widest, so the thumb moves one segment per step with
 	 * translate alone. The selected segment is painted by the variant classes.
 	 */

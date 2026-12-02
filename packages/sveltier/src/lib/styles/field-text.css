@@ -1,0 +1,42 @@
+/*
+ * The text around a control: its label in the theme's label voice, the mark of a required one,
+ * its hint and its error. Field and the controls that carry a label of their own import this
+ * file, so their labels read alike and change together.
+ */
+@layer sv.tokens, sv.base, sv.components, sv.utilities;
+
+@layer sv.components {
+	/* The theme's label voice: Heritage and Maison set it in tracked capitals. */
+	.sv-field__label {
+		align-self: flex-start;
+		margin-block-end: var(--sv-space-8);
+		color: var(--sv-color-text);
+		font-size: var(--sv-label-size);
+		font-weight: var(--sv-weight-medium);
+		line-height: var(--sv-leading-snug);
+		letter-spacing: var(--sv-label-tracking);
+		text-transform: var(--sv-label-transform);
+	}
+
+	.sv-field__required {
+		margin-inline-start: 0.236em;
+		color: var(--sv-color-error);
+	}
+
+	/* Padding, not margin: an app's paragraph reset (p { margin: 0 }) would win over a layer. */
+	.sv-field__hint,
+	.sv-field__error {
+		margin: 0;
+		padding-block-start: var(--sv-space-5);
+		font-size: var(--sv-text-xs);
+		line-height: var(--sv-leading-snug);
+	}
+
+	.sv-field__hint {
+		color: var(--sv-color-text-muted);
+	}
+
+	.sv-field__error {
+		color: var(--sv-color-error);
+	}
+}

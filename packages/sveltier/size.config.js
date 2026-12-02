@@ -288,7 +288,7 @@ export default [
 		// (a hairline for outlined, none for text and plain) took it past 2.6 KB.
 		name: 'SegmentedControl',
 		code: "export { SegmentedControl } from '@sveltier/ui';",
-		limit: '2.65 KB',
+		limit: '3.2 KB',
 		external: [/\/core\//, /\/components\/Tooltip\//]
 	},
 	{

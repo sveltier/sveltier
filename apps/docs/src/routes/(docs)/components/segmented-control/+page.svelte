@@ -4,7 +4,8 @@
 	import Code from '#lib/docs/Code.svelte';
 	import DocPage from '#lib/docs/DocPage.svelte';
 	import SegmentedDemo from '#lib/docs/segmented/SegmentedDemo.svelte';
-	import { segmentedLanguage, segmentedUsage } from '#lib/snippets/components.js';
+	import SegmentedForm from '#lib/examples/components/SegmentedForm.svelte';
+	import { segmentedForm, segmentedLanguage, segmentedUsage } from '#lib/snippets/components.js';
 	import SEGMENTED_PROPS from 'virtual:sveltier-api/SegmentedControlProps';
 	import SEGMENTED_OPTION from 'virtual:sveltier-api/SegmentedControlOption';
 </script>
@@ -29,6 +30,19 @@
 	</p>
 	<SegmentedDemo />
 	<Code title="ChartRange.svelte" code={segmentedUsage} />
+
+	<h2 id="form">In a form</h2>
+	<p>
+		Beside fields, give it a <code>label</code>: it shows above the group in the theme's label
+		voice, as a field's does, and names the group, so leave out <code>aria-label</code>. A
+		<code>hint</code> goes under it, read as the group's description. In a row, line the controls up
+		at their ends (<code>align-items: end</code>): boxes, groups and buttons are the same height, so
+		they share a bottom edge. A hint under one of them breaks that line, so put hints where a row
+		can spare them. With a label or a hint, <code>class</code> and <code>style</code> go to the field
+		around the group.
+	</p>
+	<div class="docs-demo"><SegmentedForm /></div>
+	<Code title="BotForm.svelte" code={segmentedForm} />
 
 	<h2 id="wrap">Many options</h2>
 	<p>
@@ -68,7 +82,8 @@
 			It is a radio group: one stop in the tab order, on the selected option. The arrow keys move
 			and select, following the writing direction, and skip disabled options; with
 			<code>activation="manual"</code> they move and Enter or Space selects, so moving never changes
-			the page. Name it with <code>aria-label</code>.
+			the page. Name it with <code>label</code>, or with <code>aria-label</code> where the page names
+			it on screen already.
 		</li>
 		<li>
 			For actions rather than a choice, use a <a href={resolve('components/button-group')}

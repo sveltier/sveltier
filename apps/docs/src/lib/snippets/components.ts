@@ -56,6 +56,7 @@ export { default as buttonGroupUsage } from '../examples/components/ButtonGroupU
 
 export { default as segmentedUsage } from '../examples/components/SegmentedUsage.svelte?raw';
 export { default as segmentedLanguage } from '../examples/components/SegmentedLanguage.svelte?raw';
+export { default as segmentedForm } from '../examples/components/SegmentedForm.svelte?raw';
 
 export { default as accordionUsage } from '../examples/components/AccordionUsage.svelte?raw';
 

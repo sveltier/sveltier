@@ -65,11 +65,14 @@ export interface SegmentedControlOption<T extends string | number = string> {
 
 /**
  * One choice among a few options, side by side, as a radio group with one tab stop. Name it
- * with `aria-label`.
+ * with `label`, shown above it as a field's label is, so it lines up with the fields beside it
+ * in a form row; or with `aria-label` where the context names it on screen. `class` and `style`
+ * apply to the root (the field around the group when it has a `label` or a `hint`); `ref` and
+ * every other attribute go to the radio group.
  *
  * @example
  * <SegmentedControl
- *   aria-label="Chart range"
+ *   label="Chart range"
  *   options={[{ value: '1W', label: '1W' }, { value: '1M', label: '1M' }, { value: '1Y', label: '1Y' }]}
  *   bind:value={range}
  * />
@@ -80,6 +83,15 @@ export type SegmentedControlProps<T extends string | number = string> = ElementP
 	Partial<SegmentedControlDefaults> & {
 		/** The choices, in order. */
 		options: readonly SegmentedControlOption<T>[];
+		/**
+		 * The group's visible name, above it in the theme's label voice, as a field's label is. It
+		 * names the radio group too, so leave out `aria-label`.
+		 */
+		label?: string;
+		/** A line of help under the group, which screen readers read as its description. */
+		hint?: string;
+		/** Inline style of the root: the field around the group when it has a `label` or a `hint`. */
+		style?: string | null;
 		/** The chosen value. Bindable. */
 		value?: T;
 		/** Called with the value the user picks. */
