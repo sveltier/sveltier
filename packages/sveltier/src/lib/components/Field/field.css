@@ -14,23 +14,6 @@
 		font-family: var(--sv-font-ui);
 	}
 
-	/* The theme's label voice: Heritage and Maison set it in tracked capitals. */
-	.sv-field__label {
-		align-self: flex-start;
-		margin-block-end: var(--sv-space-8);
-		color: var(--sv-color-text);
-		font-size: var(--sv-label-size);
-		font-weight: var(--sv-weight-medium);
-		line-height: var(--sv-leading-snug);
-		letter-spacing: var(--sv-label-tracking);
-		text-transform: var(--sv-label-transform);
-	}
-
-	.sv-field__required {
-		margin-inline-start: 0.236em;
-		color: var(--sv-color-error);
-	}
-
 	.sv-field__box {
 		position: relative;
 		isolation: isolate;
@@ -144,23 +127,6 @@
 	:where(.sv-field__prepend, .sv-field__append) > svg {
 		inline-size: 1.272em;
 		block-size: 1.272em;
-	}
-
-	/* Padding, not margin: an app's paragraph reset (p { margin: 0 }) would win over a layer. */
-	.sv-field__hint,
-	.sv-field__error {
-		margin: 0;
-		padding-block-start: var(--sv-space-5);
-		font-size: var(--sv-text-xs);
-		line-height: var(--sv-leading-snug);
-	}
-
-	.sv-field__hint {
-		color: var(--sv-color-text-muted);
-	}
-
-	.sv-field__error {
-		color: var(--sv-color-error);
 	}
 
 	/*

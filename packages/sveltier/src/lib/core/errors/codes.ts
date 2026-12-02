@@ -197,6 +197,20 @@ export const ERROR_CODES = {
 			'`hideOnScroll` slides a bar that stays in the window out of the way while the page is read on. A bar without `sticky` scrolls away with the page by itself, so there is nothing to hide and nothing happens. An `AppFooter` is not sticky unless it says so.',
 		fix: 'Add `sticky` beside `hideOnScroll`, as in `<AppFooter sticky hideOnScroll="md">`, or set both in the defaults: `defaults={{ AppFooter: { sticky: true, hideOnScroll: \'md\' } }}`.'
 	},
+	SV4013: {
+		kind: 'warning',
+		title: 'A table row that opens its detail and also goes somewhere',
+		cause:
+			"With `detail`, a press on a row opens its detail under it: the row's name is the button that does it. `rowHref` and `onrowclick` give the same press to a link or a callback, so a row cannot do both, and the detail wins.",
+		fix: 'Keep `detail` and put the link or the action inside it, such as a `Button` with `href`, or leave out `detail` and show the item where `onrowclick` puts it.'
+	},
+	SV4014: {
+		kind: 'warning',
+		title: 'A table with a detail but no itemKey',
+		cause:
+			'`open` holds the `itemKey` values of the open rows, so a row stays open while the items are replaced by fresh copies, as live data is, and while the table sorts. Without `itemKey`, a row is known by its item, and the detail closes when a copy replaces it.',
+		fix: 'Give the table the property that tells items apart, such as `itemKey="id"`, and keep that value in `open`.'
+	},
 	SV5001: {
 		kind: 'warning',
 		title: 'Field, dialog or table without an accessible name',

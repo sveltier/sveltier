@@ -1,5 +1,12 @@
 # @sveltier/ui
 
+## 0.1.3
+
+### Patch Changes
+
+- 597fd0f: SegmentedControl takes `label` and `hint`. The label shows above the group in the theme's label voice, as a field's label does, and names the radio group; the hint goes under it as its description. A segmented control in a form row now lines up with the fields beside it. With a label or a hint, `class` and `style` go to the field around the group.
+- ac6e284: Table rows can open a detail right under themselves. Give the table a `detail` snippet: the row's name becomes a button with a caret, a press on the row opens its detail across the table (or under its block on a stacked table), and `close()` closes it and gives the focus back to the row. `open` holds the `itemKey` value of the open row, so it stays open while the table sorts and while live items are replaced; `multiple` lets several rows be open at once. New dev warnings: SV4013 (a detail with `rowHref` or `onrowclick`) and SV4014 (a detail without `itemKey`).
+
 ## 0.1.2
 
 ### Patch Changes

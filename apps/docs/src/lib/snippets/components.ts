@@ -56,6 +56,7 @@ export { default as buttonGroupUsage } from '../examples/components/ButtonGroupU
 
 export { default as segmentedUsage } from '../examples/components/SegmentedUsage.svelte?raw';
 export { default as segmentedLanguage } from '../examples/components/SegmentedLanguage.svelte?raw';
+export { default as segmentedForm } from '../examples/components/SegmentedForm.svelte?raw';
 
 export { default as accordionUsage } from '../examples/components/AccordionUsage.svelte?raw';
 
@@ -95,3 +96,4 @@ export { default as tableSharedCell } from '../examples/components/TableSharedCe
 export { default as tablePinned } from '../examples/components/TablePinned.svelte?raw';
 export { default as tableStacked } from '../examples/components/TableStacked.svelte?raw';
 export { default as tableRowLink } from '../examples/components/TableRowLink.svelte?raw';
+export { default as tableDetail } from '../examples/components/TableDetail.svelte?raw';

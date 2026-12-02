@@ -288,7 +288,7 @@ export default [
 		// (a hairline for outlined, none for text and plain) took it past 2.6 KB.
 		name: 'SegmentedControl',
 		code: "export { SegmentedControl } from '@sveltier/ui';",
-		limit: '2.65 KB',
+		limit: '3.2 KB',
 		external: [/\/core\//, /\/components\/Tooltip\//]
 	},
 	{
@@ -363,7 +363,7 @@ export default [
 		// wash on the row, once more for each width, 0.5 KB.
 		name: 'Table',
 		code: "export { Table } from '@sveltier/ui';",
-		limit: '6.4 KB',
+		limit: '7.5 KB',
 		external: [/\/core\//]
 	},
 	{
@@ -662,7 +662,7 @@ export default [
 		name: 'index (everything)',
 		code: "export * from '@sveltier/ui';",
 		external: [/fallback\.js$/],
-		limit: '89 KB'
+		limit: '90.8 KB'
 	},
 	{
 		// What a typical app loads first: the root provider with a theme pack, a button, two
@@ -676,6 +676,6 @@ export default [
 		name: 'typical app (UIProvider, monolith, Button, TextField, Select, Table, Dialog, toasts)',
 		code: "export { UIProvider, Button, TextField, Select, Table, Dialog, useToast } from '@sveltier/ui';\nexport { monolith } from '@sveltier/ui/themes/monolith';",
 		external: [/fallback\.js$/, /\/core\/toast\/ToastOutlet/],
-		limit: '24.35 KB'
+		limit: '25.4 KB'
 	}
 ];

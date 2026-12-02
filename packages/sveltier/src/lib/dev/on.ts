@@ -131,6 +131,29 @@ export function warnPinned(component: string, labels: readonly string[]): void {
 }
 
 /**
+ * Warns about a table's `detail` that cannot work as written: on rows that are also links or call
+ * `onrowclick`, whose press the detail takes, or without the `itemKey` that `open` holds.
+ */
+export function warnDetail(
+	component: string,
+	table: { itemKey: unknown; rowHref: unknown; onrowclick: unknown }
+): void {
+	if (table.rowHref !== undefined || table.onrowclick !== undefined) {
+		const prop = table.rowHref !== undefined ? 'rowHref' : 'onrowclick';
+		warn(
+			'SV4013',
+			`<${component}> has detail and ${prop}: a press on a row opens its detail, so ${prop} is left out. Put the link or the action inside the detail, or leave out detail.`
+		);
+	}
+	if (table.itemKey === undefined) {
+		warn(
+			'SV4014',
+			`<${component}> has detail but no itemKey: open holds the itemKey values of the open rows, and a row closes when a fresh copy of its item replaces it. Add itemKey, such as itemKey="id".`
+		);
+	}
+}
+
+/**
  * Warns about the items of a menu that do not say what they show: radios that are not one choice
  * of their group (the items between two headings or separators, when the group also has other
  * items or checks more than one radio), links that are checked or radios, and a `current` item

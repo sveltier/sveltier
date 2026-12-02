@@ -5,6 +5,7 @@
 	import Tooltip from '../Tooltip/Tooltip.svelte';
 	import type { TriggerAttributes } from '../../core/overlay/types.js';
 	import { rovingFocus } from '../../primitives/focus/roving-focus.js';
+	import '../../styles/field-text.css';
 	import './segmented-control.css';
 	import type {
 		SegmentedControlDefaults,
@@ -19,15 +20,24 @@
 		density,
 		rounded,
 		options,
+		label,
+		hint,
 		value = $bindable(),
 		onchange,
 		activation = 'automatic',
 		disabled = false,
 		wrap = false,
 		class: className,
+		style,
 		ref = $bindable(null),
+		'aria-labelledby': labelledBy,
+		'aria-describedby': describedBy,
 		...rest
 	}: SegmentedControlProps<T> = $props();
+
+	const uid = $props.id();
+	// With a label or a hint, the group sits in a field that carries them, and the class and style.
+	const field = $derived(label !== undefined || hint !== undefined);
 
 	const resolve = useDefaults<SegmentedControlDefaults>('SegmentedControl', {
 		variant: 'elevated',
@@ -49,11 +59,11 @@
 </script>
 
 <!-- No optional parameter: Svelte 5.40 leaves its `?` in the compiled snippet. -->
-{#snippet radio(option: SegmentedControlOption<T>, hint: TriggerAttributes | undefined)}
+{#snippet radio(option: SegmentedControlOption<T>, tip: TriggerAttributes | undefined)}
 	<button
 		{...option.attributes}
-		{...hint}
-		aria-describedby={[hint?.['aria-describedby'], option.attributes?.['aria-describedby']]
+		{...tip}
+		aria-describedby={[tip?.['aria-describedby'], option.attributes?.['aria-describedby']]
 			.filter(Boolean)
 			.join(' ') || undefined}
 		type="button"
@@ -69,28 +79,44 @@
 	</button>
 {/snippet}
 
-<div
-	bind:this={ref}
-	{...rest}
-	role="radiogroup"
-	class={[
-		'sv-segmented',
-		sharedClasses(p, 'SegmentedControl'),
-		wrap && 'sv-segmented--wrap',
-		className
-	]}
-	style:--sv-segments={options.length}
-	style:--sv-segment={index}
-	{@attach rovingFocus({ orientation: wrap ? 'both' : 'horizontal' })}
->
-	{#if index >= 0 && !wrap}<span class="sv-segmented__thumb" aria-hidden="true"></span>{/if}
-	{#each options as option (option.value)}
-		{#if option.tooltip}
-			<Tooltip text={option.tooltip}>
-				{#snippet trigger(hint)}{@render radio(option, hint)}{/snippet}
-			</Tooltip>
-		{:else}
-			{@render radio(option, undefined)}
-		{/if}
-	{/each}
-</div>
+{#snippet group()}
+	<div
+		bind:this={ref}
+		{...rest}
+		role="radiogroup"
+		aria-labelledby={labelledBy ?? (label ? `${uid}-label` : undefined)}
+		aria-describedby={[describedBy, hint ? `${uid}-hint` : undefined].filter(Boolean).join(' ') ||
+			undefined}
+		class={[
+			'sv-segmented',
+			sharedClasses(p, 'SegmentedControl'),
+			wrap && 'sv-segmented--wrap',
+			!field && className
+		]}
+		style={field ? undefined : style}
+		style:--sv-segments={options.length}
+		style:--sv-segment={index}
+		{@attach rovingFocus({ orientation: wrap ? 'both' : 'horizontal' })}
+	>
+		{#if index >= 0 && !wrap}<span class="sv-segmented__thumb" aria-hidden="true"></span>{/if}
+		{#each options as option (option.value)}
+			{#if option.tooltip}
+				<Tooltip text={option.tooltip}>
+					{#snippet trigger(tip)}{@render radio(option, tip)}{/snippet}
+				</Tooltip>
+			{:else}
+				{@render radio(option, undefined)}
+			{/if}
+		{/each}
+	</div>
+{/snippet}
+
+{#if field}
+	<div class={['sv-segmented-field', className]} {style}>
+		{#if label}<span class="sv-field__label" id="{uid}-label">{label}</span>{/if}
+		{@render group()}
+		{#if hint}<p class="sv-field__hint" id="{uid}-hint">{hint}</p>{/if}
+	</div>
+{:else}
+	{@render group()}
+{/if}

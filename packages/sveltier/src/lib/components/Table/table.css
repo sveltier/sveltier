@@ -94,7 +94,8 @@
 		border-inline-end-color: var(--sv-color-border-soft);
 	}
 
-	.sv-table__table > tbody > tr:last-child > * {
+	/* The last row has no line under it; a table with details has a row group per item. */
+	.sv-table__table > tbody:last-of-type > tr:last-child > * {
 		border-block-end: 0;
 	}
 
@@ -253,6 +254,69 @@
 	}
 
 	/*
+	 * A row with a detail: its name opens it, after a caret that turns down while it is open. The
+	 * open row takes the wash of the current row in the table's colour, and its detail sits right
+	 * under it on a raised surface of its own, with no line between them.
+	 */
+	.sv-table__toggle {
+		display: inline-flex;
+		gap: var(--sv-space-5);
+		align-items: center;
+	}
+
+	.sv-table__caret {
+		flex: none;
+		inline-size: 1.1278em;
+		block-size: 1.1278em;
+		color: var(--sv-color-text-muted);
+		transform: rotate(-90deg);
+		transition: transform var(--sv-duration-fast) var(--sv-ease);
+	}
+
+	:where([dir='rtl']) .sv-table__caret {
+		transform: rotate(90deg);
+	}
+
+	.sv-table__toggle[aria-expanded='true'] > .sv-table__caret {
+		color: var(--sv-color);
+		transform: none;
+	}
+
+	.sv-table__table > tbody > .sv-table__row--open > * {
+		--sv-table-wash: color-mix(in oklch, var(--sv-color) var(--sv-state-hover), transparent);
+		border-block-end-color: transparent;
+		background-image: linear-gradient(var(--sv-table-wash), var(--sv-table-wash));
+	}
+
+	.sv-table__table > tbody > tr.sv-table__detail {
+		background-color: var(--sv-color-surface-raised);
+	}
+
+	.sv-table__detail-cell {
+		padding: calc(var(--sv-space-13) * var(--sv-density))
+			calc(var(--sv-size-height) * var(--sv-density) * 0.382);
+		border-block-end: var(--sv-hairline) solid var(--sv-color-border-soft);
+		text-align: start;
+		white-space: normal;
+		vertical-align: top;
+	}
+
+	.sv-table__detail-content {
+		flex: 1 1 100%;
+		min-inline-size: 0;
+	}
+
+	/*
+	 * In a table wider than its box, the detail keeps to the box's width (--sv-table-box, set by
+	 * the table) and stays in view while the rows scroll across, as the caption does.
+	 */
+	.sv-table--across .sv-table__detail-content {
+		position: sticky;
+		inset-inline-start: calc(var(--sv-size-height) * var(--sv-density) * 0.382);
+		max-inline-size: calc(var(--sv-table-box) - var(--sv-size-height) * var(--sv-density) * 0.764);
+	}
+
+	/*
 	 * Stacked: below the width that `stack` names, measured on the box itself, each row is a
 	 * block. Its name and its primary figures share the first line, a column for each figure (the
 	 * table counts them in --sv-table-primaries); secondary columns follow under the name, across the
@@ -345,7 +409,7 @@
 			border-block-end: var(--sv-hairline) solid var(--sv-color-border-soft);
 		}
 
-		.sv-table--stack-sm > .sv-table__table > tbody > tr:last-child {
+		.sv-table--stack-sm > .sv-table__table > tbody:last-of-type > tr:last-child {
 			border-block-end: 0;
 		}
 
@@ -427,6 +491,20 @@
 			> * {
 			background-image: none;
 			box-shadow: none;
+		}
+
+		.sv-table--stack-sm > .sv-table__table > tbody > .sv-table__row--open {
+			--sv-table-wash: color-mix(in oklch, var(--sv-color) var(--sv-state-hover), transparent);
+			border-block-end-color: transparent;
+			background-image: linear-gradient(var(--sv-table-wash), var(--sv-table-wash));
+		}
+
+		.sv-table--stack-sm > .sv-table__table > tbody > .sv-table__row--open > * {
+			background-image: none;
+		}
+
+		.sv-table--stack-sm > .sv-table__table > tbody > .sv-table__detail {
+			padding-block: calc(var(--sv-space-13) * var(--sv-density));
 		}
 
 		@media (hover: hover) {
@@ -512,7 +590,7 @@
 			border-block-end: var(--sv-hairline) solid var(--sv-color-border-soft);
 		}
 
-		.sv-table--stack-md > .sv-table__table > tbody > tr:last-child {
+		.sv-table--stack-md > .sv-table__table > tbody:last-of-type > tr:last-child {
 			border-block-end: 0;
 		}
 
@@ -594,6 +672,20 @@
 			> * {
 			background-image: none;
 			box-shadow: none;
+		}
+
+		.sv-table--stack-md > .sv-table__table > tbody > .sv-table__row--open {
+			--sv-table-wash: color-mix(in oklch, var(--sv-color) var(--sv-state-hover), transparent);
+			border-block-end-color: transparent;
+			background-image: linear-gradient(var(--sv-table-wash), var(--sv-table-wash));
+		}
+
+		.sv-table--stack-md > .sv-table__table > tbody > .sv-table__row--open > * {
+			background-image: none;
+		}
+
+		.sv-table--stack-md > .sv-table__table > tbody > .sv-table__detail {
+			padding-block: calc(var(--sv-space-13) * var(--sv-density));
 		}
 
 		@media (hover: hover) {
@@ -679,7 +771,7 @@
 			border-block-end: var(--sv-hairline) solid var(--sv-color-border-soft);
 		}
 
-		.sv-table--stack-lg > .sv-table__table > tbody > tr:last-child {
+		.sv-table--stack-lg > .sv-table__table > tbody:last-of-type > tr:last-child {
 			border-block-end: 0;
 		}
 
@@ -761,6 +853,20 @@
 			> * {
 			background-image: none;
 			box-shadow: none;
+		}
+
+		.sv-table--stack-lg > .sv-table__table > tbody > .sv-table__row--open {
+			--sv-table-wash: color-mix(in oklch, var(--sv-color) var(--sv-state-hover), transparent);
+			border-block-end-color: transparent;
+			background-image: linear-gradient(var(--sv-table-wash), var(--sv-table-wash));
+		}
+
+		.sv-table--stack-lg > .sv-table__table > tbody > .sv-table__row--open > * {
+			background-image: none;
+		}
+
+		.sv-table--stack-lg > .sv-table__table > tbody > .sv-table__detail {
+			padding-block: calc(var(--sv-space-13) * var(--sv-density));
 		}
 
 		@media (hover: hover) {

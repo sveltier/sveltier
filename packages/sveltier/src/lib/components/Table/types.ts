@@ -159,8 +159,9 @@ export type TableColumn<T> = TableKeyColumn<T> | TableValueColumn<T>;
  * A table of items, one row each, in the columns you describe. Headers stay in view while it
  * scrolls, a `pinned` column stays in view while it scrolls across, numbers line up at the end,
  * and a column with `sort` sorts by its header. With `stack`, rows show as blocks on a narrow
- * box; with `rowHref` or `onrowclick`, a whole row is pressed. Name it with `caption`,
- * `aria-label` or `aria-labelledby`, which go to the `<table>`.
+ * box; with `rowHref` or `onrowclick`, a whole row is pressed; with `detail`, a row opens its
+ * detail right under itself. Name it with `caption`, `aria-label` or `aria-labelledby`, which go
+ * to the `<table>`.
  *
  * @example
  * <script lang="ts">
@@ -176,8 +177,15 @@ export type TableColumn<T> = TableKeyColumn<T> | TableValueColumn<T>;
  * </script>
  *
  * <Table caption="Positions" {columns} items={positions} itemKey="symbol" />
+ *
+ * <Table caption="Signals" {columns} items={signals} itemKey="id" bind:open={openSignal}>
+ * 	{#snippet detail(signal, close)}
+ * 		<p>{signal.reason}</p>
+ * 		<Button onclick={close}>Done</Button>
+ * 	{/snippet}
+ * </Table>
  */
-export type TableProps<T> = ElementProps<
+export type TableProps<T, K extends keyof T = keyof T> = ElementProps<
 	HTMLDivElement,
 	HTMLAttributes<HTMLDivElement>,
 	Partial<TableDefaults> & {
@@ -189,7 +197,7 @@ export type TableProps<T> = ElementProps<
 		 * The property that tells items apart, so a row keeps its element when the items are
 		 * replaced by fresh copies, as live data is. Without it, rows follow the items themselves.
 		 */
-		itemKey?: keyof T;
+		itemKey?: K;
 		/**
 		 * The column the rows are sorted by, and which way. Bindable. Clicking a header sorts
 		 * ascending, then descending, then back to the order of `items`.
@@ -235,5 +243,25 @@ export type TableProps<T> = ElementProps<
 		 * has a link.
 		 */
 		onrowclick?: (item: T) => void;
+		/**
+		 * The detail of an item, shown right under its row, across the table, as tall as its
+		 * content; on a stacked table, a block under the row's block. The row's name becomes a
+		 * button that opens and closes it, and a press anywhere else on the row presses it, as
+		 * with `onrowclick`, which it replaces. Receives the item and a function that closes the
+		 * detail and gives the focus back to the row. Needs `itemKey`, which `open` holds.
+		 */
+		detail?: Snippet<[item: T, close: () => void]>;
+		/**
+		 * The `itemKey` value of the row whose `detail` is open, or `null` for none; with
+		 * `multiple`, a list of them. Bindable.
+		 * @default null
+		 */
+		open?: T[K] | null | T[K][];
+		/**
+		 * Lets several rows be open at once, and `open` is then a list. One row opens at a time
+		 * without it: opening one closes the other.
+		 * @default false
+		 */
+		multiple?: boolean;
 	}
 >;

@@ -2,12 +2,14 @@
 	import ApiTable from '#lib/docs/ApiTable.svelte';
 	import Code from '#lib/docs/Code.svelte';
 	import DocPage from '#lib/docs/DocPage.svelte';
+	import TableDetail from '#lib/examples/components/TableDetail.svelte';
 	import TableDemo from '#lib/docs/table/TableDemo.svelte';
 	import TablePinnedDemo from '#lib/docs/table/TablePinnedDemo.svelte';
 	import TableStackedDemo from '#lib/docs/table/TableStackedDemo.svelte';
 	import {
 		tableColumns,
 		tableDense,
+		tableDetail,
 		tableEmpty,
 		tableLive,
 		tablePinned,
@@ -140,6 +142,25 @@
 		<code>cell</code> snippet.
 	</p>
 
+	<h2 id="row-detail">A row's detail under it</h2>
+	<p>
+		With a <code>detail</code> snippet, a row opens its detail right under itself, across the table,
+		as tall as its content: a reason, a form, a chart. On a stacked table it is a block under the
+		row's block. The row's name becomes a button with a caret that opens and closes it, and a press
+		anywhere else on the row presses it, as with <code>onrowclick</code>, which it replaces. The
+		open row takes the wash of the table's <code>color</code>, and its detail sits on a raised
+		surface. Opening it scrolls it into view.
+	</p>
+	<p>
+		The snippet receives the item and <code>close</code>, which closes the detail and gives the
+		focus back to the row's button. <code>open</code> holds the <code>itemKey</code> value of the
+		open row, or <code>null</code>, so the row stays open while the table sorts and while fresh
+		copies of the items arrive; bind it to open a row from elsewhere. One row opens at a time; with
+		<code>multiple</code>, any number do, and <code>open</code> is a list.
+	</p>
+	<div class="docs-demo"><TableDetail /></div>
+	<Code title="Signals.svelte" code={tableDetail} />
+
 	<h2 id="row-height">Row height</h2>
 	<p>
 		A row is a control of the table's <code>size</code> tall, times its <code>density</code>; the
@@ -184,6 +205,11 @@
 			A row that is pressed has one link or button, its name, in the tab order and named by it; the
 			press on the rest of the row is a larger target for the pointer, not another stop for the
 			keyboard.
+		</li>
+		<li>
+			A row with a detail names it by its button, which has <code>aria-expanded</code> and, while
+			open, <code>aria-controls</code> pointing at the detail. <kbd>Enter</kbd> or
+			<kbd>Space</kbd> opens and closes it, and <code>close</code> brings the focus back to it.
 		</li>
 		<li>The loading bar is hidden from assistive technology; the table's busy state is not.</li>
 	</ul>
