@@ -44,6 +44,12 @@
 		<a href={resolve('components/segmented-control')}>SegmentedControl</a> is the radio group that says
 		so to screen readers.
 	</p>
+	<p>
+		In such a row the fill already says which chip is on, so <code>hideCheck</code> leaves out its
+		check. Keep the chip's <code>variant</code> and <code>offVariant</code> apart, so on and off
+		still differ by more than colour; screen readers hear the state from
+		<code>aria-pressed</code>.
+	</p>
 
 	<h2 id="closable">Removable tags</h2>
 	<p>

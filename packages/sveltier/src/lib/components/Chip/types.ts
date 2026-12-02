@@ -71,6 +71,14 @@ export type ChipProps = ElementProps<
 		 * `bind:selected={() => status === 'fired', (on) => on && (status = 'fired')}`.
 		 */
 		selected?: boolean;
+		/**
+		 * Leaves out the check a filter chip shows while on, for a row where exactly one is on,
+		 * such as Waiting / Fired / All: there the chip's fill already says which. The chip that is
+		 * on keeps its `prepend`, if any. Keep its `variant` and `offVariant` apart, so on and off
+		 * still differ by more than colour; screen readers hear the state from `aria-pressed`.
+		 * @default false
+		 */
+		hideCheck?: boolean;
 		/** Called with the new state when the user toggles a filter chip; not when `selected` is set. */
 		onchange?: (selected: boolean) => void;
 		/**

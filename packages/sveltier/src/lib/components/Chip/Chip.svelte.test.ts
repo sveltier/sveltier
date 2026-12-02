@@ -74,6 +74,14 @@ describe('Chip', () => {
 		expect(page.getByTestId('reported').element().textContent).toBe('All false, Fired true');
 	});
 
+	it('leaves out the check with hideCheck, keeping its prepend and its state', async () => {
+		await render(ChipHarness, { selected: true, hideCheck: true, withPrepend: true });
+		expect(chip().getAttribute('aria-pressed')).toBe('true');
+		expect(chip().classList).toContain('sv-variant-tonal');
+		expect(chip().querySelector('[data-testid="prepend"]')).not.toBeNull();
+		expect(chip().querySelectorAll('svg')).toHaveLength(1);
+	});
+
 	it('replaces its prepend with the check while selected', async () => {
 		const screen = await render(ChipHarness, { selected: false, withPrepend: true });
 		expect(page.getByTestId('prepend').query()).not.toBeNull();
