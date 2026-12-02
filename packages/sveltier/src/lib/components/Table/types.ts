@@ -72,7 +72,9 @@ export interface TableColumnBase<T> {
 	/**
 	 * Lines up the header and the cells. Numbers line up at the end unless this says otherwise,
 	 * read from the column's first value; a table that starts empty has none to read, so give its
-	 * number columns `'end'`.
+	 * number columns `'end'`. The value counts, not its text: a number shown as words by `format`,
+	 * such as a timestamp shown as a date, still lines up at the end, so give that column
+	 * `'start'`.
 	 */
 	align?: TableAlign;
 	/** A CSS width for the column, such as `'8rem'` or `'20%'`. */

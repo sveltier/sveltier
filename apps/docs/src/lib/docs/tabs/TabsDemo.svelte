@@ -1,5 +1,6 @@
 <script lang="ts">
-	// Account sections as tabs, with a panel for the selected one.
+	// Account sections as tabs, with a panel for the selected one; then the same tabs marked with a
+	// wash behind the selected one.
 	import { Tabs, type TabsItem } from '@sveltier/ui';
 
 	const ITEMS: TabsItem[] = [
@@ -14,6 +15,7 @@
 		statements: 'September is ready. October closes on the 31st.'
 	};
 	let section = $state('overview');
+	let range = $state('activity');
 </script>
 
 <div class="docs-demo">
@@ -22,4 +24,7 @@
 			<p class="docs-tabs-panel">{CONTENT[item.value]}</p>
 		{/snippet}
 	</Tabs>
+</div>
+<div class="docs-demo">
+	<Tabs aria-label="Sections" mark="background" items={ITEMS} bind:value={range} />
 </div>

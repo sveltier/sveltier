@@ -19,6 +19,12 @@
 		<code>grow</code> shares the width equally. Choosing a tab slides the underline over from the tab
 		that was selected.
 	</p>
+	<p>
+		<code>mark="background"</code> marks the selected tab with a wash of its colour behind it, in
+		the corners of a control, on a list with no hairline, for tabs that read as a set of choices in
+		a toolbar. The wash slides as the underline does. Set it once for the app with
+		<code>{"defaults={{ Tabs: { mark: 'background' } }}"}</code> on the <code>UIProvider</code>.
+	</p>
 	<TabsDemo />
 	<Code title="Account.svelte" code={tabsUsage} />
 

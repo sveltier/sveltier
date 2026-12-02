@@ -1,2 +1,8 @@
 export { default as Tabs } from './Tabs.svelte';
-export type { TabsDefaults, TabsItem, TabsProps } from './types.js';
+export {
+	TABS_MARKS,
+	type TabsDefaults,
+	type TabsItem,
+	type TabsMark,
+	type TabsProps
+} from './types.js';

@@ -51,7 +51,9 @@
 		<li>
 			Numbers line up at the end, read from the column's first value; <code>align</code> says
 			otherwise. A table that starts empty has nothing to read yet: give its number columns
-			<code>align: 'end'</code>, so their headers stay put when the rows arrive. Figures are
+			<code>align: 'end'</code>, so their headers stay put when the rows arrive. The value counts,
+			not its text: a number that <code>format</code> shows as words, such as a timestamp shown as a
+			date, still lines up at the end, so give its column <code>align: 'start'</code>. Figures are
 			tabular, so digits stand in columns.
 		</li>
 		<li>

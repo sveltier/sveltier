@@ -1,17 +1,20 @@
 <script lang="ts">
 	// Account tabs with a panel per tab, in a themed scope, with the bound value shown.
 	import Tabs from '../../lib/components/Tabs/Tabs.svelte';
+	import type { TabsMark } from '../../lib/components/Tabs/types.js';
 	import ThemeProvider from '../../lib/core/theme/ThemeProvider.svelte';
 	import { monolith } from '../../lib/themes/monolith.js';
 
 	let {
 		value = $bindable(),
 		activation = 'automatic',
-		withPanel = true
+		withPanel = true,
+		mark
 	}: {
 		value?: string;
 		activation?: 'automatic' | 'manual';
 		withPanel?: boolean;
+		mark?: TabsMark;
 	} = $props();
 
 	const items = [
@@ -33,6 +36,7 @@
 		{items}
 		bind:value
 		{activation}
+		{mark}
 		panel={withPanel ? content : undefined}
 	/>
 	<span data-testid="value">{value ?? ''}</span>

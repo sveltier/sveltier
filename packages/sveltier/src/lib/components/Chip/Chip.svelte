@@ -9,6 +9,7 @@
 
 	let {
 		variant,
+		offVariant,
 		size,
 		density,
 		color,
@@ -31,17 +32,18 @@
 
 	const resolve = useDefaults<ChipDefaults>('Chip', {
 		variant: 'tonal',
+		offVariant: 'outlined',
 		size: 'sm',
 		density: 'default',
 		color: 'neutral',
 		rounded: true,
 		disabled: false
 	});
-	const p = $derived(resolve({ variant, size, density, color, rounded, disabled }));
+	const p = $derived(resolve({ variant, offVariant, size, density, color, rounded, disabled }));
 	const locale = useLocale();
 
-	// A filter chip is outlined while off and takes its variant while on, with its check: the
-	// selection reads by shape and mark, not only by a louder fill.
+	// A filter chip takes its off variant (an outline) while off and its variant while on, with
+	// its check: the selection reads by shape and mark, not only by a louder fill.
 	const toggle = $derived(selected !== undefined);
 	const tag = $derived.by(() => {
 		const element = href != null ? 'a' : toggle || onclick ? 'button' : 'span';
@@ -61,9 +63,12 @@
 			event.preventDefault();
 			return;
 		}
+		// The state asked for, reported as asked: an owner that keeps its own value through a
+		// getter and setter binding may refuse it, and then `selected` reads back unchanged.
 		if (toggle) {
-			selected = !selected;
-			onchange?.(selected);
+			const next = !selected;
+			selected = next;
+			onchange?.(next);
 		}
 		(onclick as ((event: MouseEvent) => void) | null | undefined)?.(event);
 	}
@@ -85,7 +90,7 @@
 	aria-pressed={toggle ? selected : undefined}
 	class={[
 		'sv-chip',
-		sharedClasses({ ...p, variant: toggle && !selected ? 'outlined' : p.variant }, 'Chip'),
+		sharedClasses({ ...p, variant: toggle && !selected ? p.offVariant : p.variant }, 'Chip'),
 		action && 'sv-chip--action',
 		p.disabled && 'sv-chip--disabled',
 		className
