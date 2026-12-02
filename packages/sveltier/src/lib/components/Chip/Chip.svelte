@@ -63,9 +63,12 @@
 			event.preventDefault();
 			return;
 		}
+		// The state asked for, reported as asked: an owner that keeps its own value through a
+		// getter and setter binding may refuse it, and then `selected` reads back unchanged.
 		if (toggle) {
-			selected = !selected;
-			onchange?.(selected);
+			const next = !selected;
+			selected = next;
+			onchange?.(next);
 		}
 		(onclick as ((event: MouseEvent) => void) | null | undefined)?.(event);
 	}

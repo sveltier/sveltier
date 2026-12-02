@@ -3,6 +3,7 @@ import { page, userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-svelte';
 import ChipHarness from '../../../tests/fixtures/ChipHarness.svelte';
 import ChipHintHarness from '../../../tests/fixtures/ChipHintHarness.svelte';
+import ChipOwnedHarness from '../../../tests/fixtures/ChipOwnedHarness.svelte';
 
 const chip = () => page.getByTestId('chip').element() as HTMLElement;
 const state = () => page.getByTestId('state').element().textContent;
@@ -56,6 +57,21 @@ describe('Chip', () => {
 		await screen.rerender({ selected: true });
 		expect(chip().classList).toContain('sv-variant-tonal');
 		expect(chip().querySelector('svg')).not.toBeNull();
+	});
+
+	it('shows only the state its owner keeps, through a getter and setter binding', async () => {
+		await render(ChipOwnedHarness, {});
+		const button = (name: string) => page.getByRole('button', { name, exact: true });
+		await expect.element(button('All')).toHaveAttribute('aria-pressed', 'true');
+		// Pressed while on, it asks to be off; its owner keeps it on, and so does it.
+		await button('All').click();
+		await expect.element(button('All')).toHaveAttribute('aria-pressed', 'true');
+		expect(page.getByTestId('reported').element().textContent).toBe('All false');
+		await button('Fired').click();
+		await expect.element(button('Fired')).toHaveAttribute('aria-pressed', 'true');
+		await expect.element(button('All')).toHaveAttribute('aria-pressed', 'false');
+		expect(page.getByTestId('status').element().textContent).toBe('Fired');
+		expect(page.getByTestId('reported').element().textContent).toBe('All false, Fired true');
 	});
 
 	it('replaces its prepend with the check while selected', async () => {

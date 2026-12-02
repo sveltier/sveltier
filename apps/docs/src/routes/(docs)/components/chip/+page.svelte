@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import ApiTable from '#lib/docs/ApiTable.svelte';
 	import Code from '#lib/docs/Code.svelte';
 	import DocPage from '#lib/docs/DocPage.svelte';
@@ -32,6 +33,16 @@
 		outline and no fill; the ones that are on keep their fill and their check. Set it once for the
 		app with <code>{"defaults={{ Chip: { offVariant: 'text' } }}"}</code> on the
 		<code>UIProvider</code>.
+	</p>
+	<p>
+		A press flips a chip's <code>selected</code>, even one passed one way. When the app decides, as
+		for a row of status filters of which exactly one is on, bind it through a getter and a setter: a
+		press calls the setter with the state it asks for, as <code>onchange</code> does, and the chip
+		shows only what the getter returns, so pressing the chip that is on can keep it on:
+		<code>{"bind:selected={() => status === 'fired', (on) => on && (status = 'fired')}"}</code>. For
+		one choice among a few, a
+		<a href={resolve('components/segmented-control')}>SegmentedControl</a> is the radio group that says
+		so to screen readers.
 	</p>
 
 	<h2 id="closable">Removable tags</h2>

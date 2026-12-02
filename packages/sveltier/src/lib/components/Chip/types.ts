@@ -65,7 +65,10 @@ export type ChipProps = ElementProps<
 	Partial<ChipDefaults> & {
 		/**
 		 * Makes the chip a toggle button (`aria-pressed`) that flips it when pressed: a filter.
-		 * Bindable. Off, it takes its `offVariant` (outlined); on, its `variant` and a check.
+		 * Bindable. Off, it takes its `offVariant` (outlined); on, its `variant` and a check. A
+		 * value passed one way is flipped by a press all the same; when the app decides, bind it
+		 * through a getter and a setter, and the chip shows only what the getter returns:
+		 * `bind:selected={() => status === 'fired', (on) => on && (status = 'fired')}`.
 		 */
 		selected?: boolean;
 		/** Called with the new state when the user toggles a filter chip; not when `selected` is set. */
