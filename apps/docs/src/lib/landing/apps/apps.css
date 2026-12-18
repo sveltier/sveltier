@@ -1,0 +1,216 @@
+/*
+ * The examples block and the app screens in it: whole screens built from the components, in a
+ * framed window under the hero. Layout only; every colour comes from the active theme.
+ */
+
+.examples {
+	inline-size: 100%;
+	max-inline-size: 90rem;
+	margin-inline: auto;
+	padding-inline: max(var(--sv-space-21), env(safe-area-inset-left, 0px));
+}
+
+/* The tab strip sits centred over the window, and scrolls on a phone. */
+.examples .sv-tabs__list {
+	justify-content: safe center;
+	max-inline-size: 100%;
+	margin-inline: auto;
+	margin-block-end: var(--sv-space-21);
+}
+
+.examples__frame {
+	overflow: hidden;
+	border: var(--sv-hairline) solid var(--sv-color-border);
+	border-radius: calc(var(--sv-radius-xl) + 4px);
+	background-color: var(--sv-color-background);
+	box-shadow:
+		0 1px 2px oklch(0 0 0 / 0.04),
+		0 34px 89px -34px oklch(0.2 0.01 260 / 0.28);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.examples__frame {
+		animation: examples-in var(--sv-duration-normal) var(--sv-ease);
+	}
+}
+
+@keyframes examples-in {
+	from {
+		opacity: 0;
+		transform: translateY(8px);
+	}
+}
+
+.examples__frame--agent {
+	border-color: transparent;
+	background: none;
+	box-shadow: none;
+}
+
+.examples__agent {
+	display: grid;
+	gap: var(--sv-space-13);
+	max-inline-size: 68rem;
+	margin-inline: auto;
+	background: none;
+}
+
+.examples__note {
+	color: var(--sv-color-text-subtle);
+	font-size: var(--sv-text-xs);
+	text-align: center;
+}
+
+/* An app screen */
+
+.app {
+	display: grid;
+	gap: var(--sv-space-21);
+	padding: var(--sv-space-21);
+}
+
+@media (min-width: 48rem) {
+	.app {
+		padding: var(--sv-space-34);
+	}
+}
+
+.app-head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--sv-space-13);
+}
+
+.app-title {
+	font: var(--sv-weight-display) var(--sv-text-title) / var(--sv-leading-tight)
+		var(--sv-font-display);
+	letter-spacing: var(--sv-tracking-display);
+}
+
+.app-sub {
+	margin: 0;
+	color: var(--sv-color-text-subtle);
+	font-size: var(--sv-text-sm);
+}
+
+.app-tools {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--sv-space-8);
+}
+
+.app-kpis {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+	gap: var(--sv-space-13);
+}
+
+.app-figure {
+	margin: 0;
+	font: var(--sv-weight-display) var(--sv-text-headline) / 1.1 var(--sv-font-display);
+	letter-spacing: var(--sv-tracking-display);
+	font-variant-numeric: tabular-nums;
+}
+
+.app-grid {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--sv-space-13);
+}
+
+@media (min-width: 64rem) {
+	.app-grid {
+		grid-template-columns: minmax(0, 1.618fr) minmax(0, 1fr);
+	}
+}
+
+.app-grid > *,
+.app-kpis > * {
+	min-inline-size: 0;
+}
+
+.app-form {
+	display: grid;
+	gap: var(--sv-space-13);
+}
+
+.app-form--wide {
+	max-inline-size: 30rem;
+}
+
+.app-asset {
+	display: grid;
+	line-height: 1.3;
+}
+
+.app-asset span {
+	color: var(--sv-color-text-subtle);
+	font-size: var(--sv-text-xs);
+	font-weight: var(--sv-weight-regular);
+}
+
+.app-payee {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--sv-space-8);
+}
+
+.app-bars {
+	display: grid;
+	gap: var(--sv-space-13);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.app-bars li {
+	display: grid;
+	grid-template-columns: 1fr auto;
+	gap: var(--sv-space-5) var(--sv-space-8);
+	font-size: var(--sv-text-sm);
+}
+
+.app-bars li > :last-child {
+	grid-column: 1 / -1;
+}
+
+.app-chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--sv-space-5);
+}
+
+.app-foot {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--sv-space-13);
+}
+
+.app-settings {
+	display: grid;
+	gap: var(--sv-space-21);
+	align-items: start;
+}
+
+@media (min-width: 48rem) {
+	.app-settings {
+		grid-template-columns: 13rem minmax(0, 1fr);
+	}
+}
+
+.app-progress {
+	display: grid;
+	grid-template-columns: minmax(4rem, 1fr) 2.5rem;
+	gap: var(--sv-space-8);
+	align-items: center;
+	min-inline-size: 8rem;
+	color: var(--sv-color-text-muted);
+	font-size: var(--sv-text-xs);
+	font-variant-numeric: tabular-nums;
+	text-align: end;
+}

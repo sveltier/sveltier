@@ -2,11 +2,10 @@
 	import { asset } from '$app/paths';
 	import { page } from '$app/state';
 	import AgentReady from '#lib/landing/AgentReady.svelte';
-	import DesignSystem from '#lib/landing/DesignSystem.svelte';
+	import Examples from '#lib/landing/Examples.svelte';
 	import Hero from '#lib/landing/Hero.svelte';
 	import SameCode from '#lib/landing/SameCode.svelte';
-	import Showcase from '#lib/landing/Showcase.svelte';
-	import SizeBudget from '#lib/landing/SizeBudget.svelte';
+	import Stats from '#lib/landing/Stats.svelte';
 	import TryAgent from '#lib/landing/TryAgent.svelte';
 	import { Button } from '@sveltier/ui';
 	import '#lib/landing/landing.css';
@@ -32,13 +31,14 @@
 </svelte:head>
 
 <main class="landing" id="main">
-	<Hero />
+	<div class="landing-top">
+		<Hero />
+		<Examples />
+	</div>
 	<div class="landing-wrap landing-body">
+		<Stats />
 		<AgentReady />
-		<Showcase />
-		<DesignSystem />
 		<SameCode />
-		<SizeBudget />
 		<TryAgent />
 		<section class="landing-join" aria-labelledby="join-title">
 			<div class="hero__grid" aria-hidden="true"></div>

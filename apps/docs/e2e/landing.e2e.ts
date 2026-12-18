@@ -1,8 +1,21 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import config from '../../../packages/sveltier/size.config.js';
 
-// The landing page: the agent replay, how agents use Sveltier, the design system figures and
-// the theme packs.
+// The landing page: the hero, the example apps and the agent replay under it, the figures, how
+// agents use Sveltier and the theme packs.
+
+/** Opens one of the example apps under the hero. */
+async function example(page: Page, name: string) {
+	await page.goto('/');
+	const tab = page.getByRole('tablist', { name: 'Example apps' }).getByRole('tab', { name });
+	// Retried until hydration has wired the tabs.
+	await expect(async () => {
+		await tab.click();
+		await expect(tab).toHaveAttribute('aria-selected', 'true', { timeout: 1000 });
+	}).toPass();
+	// The replay plays once it is on screen.
+	await page.locator('.examples__frame').scrollIntoViewIfNeeded();
+}
 
 test('the hero says what Sveltier is and where to start', async ({ page }) => {
 	await page.goto('/');
@@ -27,7 +40,7 @@ test.describe('the agent replay', () => {
 	test.use({ reducedMotion: 'no-preference' });
 
 	test('types the prompt, streams the source and shows the real component', async ({ page }) => {
-		await page.goto('/');
+		await example(page, 'Agent session');
 		const replay = page.locator('.replay');
 		await expect(replay.getByText('svelte-check: 0 errors')).toBeVisible({ timeout: 15_000 });
 		await expect(replay.getByRole('region', { name: 'Portfolio.svelte' })).toContainText(
@@ -41,7 +54,7 @@ test.describe('the agent replay', () => {
 	});
 
 	test('switching the example rebuilds it', async ({ page }) => {
-		await page.goto('/');
+		await example(page, 'Agent session');
 		await page
 			.getByRole('radiogroup', { name: 'Example' })
 			.getByRole('radio', { name: 'Deploy' })
@@ -53,9 +66,9 @@ test.describe('the agent replay', () => {
 		).toBeVisible();
 	});
 
-	// An endless animation keeps the browser redrawing the hero, which made scrolling past it slow.
-	test('leaves the hero still once it has played', async ({ page }) => {
-		await page.goto('/');
+	// An endless animation keeps the browser redrawing the replay, which made scrolling past it slow.
+	test('leaves the replay still once it has played', async ({ page }) => {
+		await example(page, 'Agent session');
 		// Once hydrated, the replay starts over; every step is done when it ends.
 		const replay = page.locator('.replay[data-live]');
 		await expect(replay).toBeVisible();
@@ -63,7 +76,7 @@ test.describe('the agent replay', () => {
 			timeout: 15_000
 		});
 		const running = await page.evaluate(() => {
-			const hero = document.querySelector('.hero');
+			const hero = document.querySelector('.examples');
 			return document
 				.getAnimations()
 				.filter((animation) => animation.playState === 'running')
@@ -77,7 +90,7 @@ test.describe('the agent replay', () => {
 
 test('reduced motion shows the finished replay at once', async ({ page }) => {
 	await page.emulateMedia({ reducedMotion: 'reduce' });
-	await page.goto('/');
+	await example(page, 'Agent session');
 	const replay = page.locator('.replay');
 	await expect(replay.getByText('svelte-check: 0 errors')).toBeVisible();
 	const lines = await replay.locator('.replay__line').count();
@@ -87,7 +100,7 @@ test('reduced motion shows the finished replay at once', async ({ page }) => {
 });
 
 test('the replay preview switches between light and dark', async ({ page }) => {
-	await page.goto('/');
+	await example(page, 'Agent session');
 	const frame = page.locator('.replay__frame');
 	await expect(frame).toHaveAttribute('data-sv-theme', 'monolith-light');
 	await page
@@ -110,27 +123,54 @@ test('a theme pack previews the same card and can theme the whole site', async (
 	await expect(page.locator('html')).toHaveAttribute('data-sv-theme', 'heritage-light');
 });
 
-test('the design system figures come from the live theme and the size config', async ({ page }) => {
+test('the figures come from the size config', async ({ page }) => {
 	await page.goto('/');
-	const contrast = page.getByRole('row').filter({ hasText: 'Text on background' });
-	await expect(contrast.getByRole('cell').first()).toHaveText(/^\d+\.\d\d:1$/);
-	await page.getByText('Every budget').click();
-	const budget = page.getByRole('row', { name: /^Button\b/ }).filter({ hasText: 'KB' });
-	const button = config.find((entry: { name: string }) => entry.name === 'Button');
-	await expect(budget.getByRole('cell').first()).toHaveText(
-		button?.limit ?? 'missing Button budget'
-	);
+	const stats = page.getByRole('definition');
+	const components = config.filter((entry: { name: string }) => /^[A-Z]/.test(entry.name));
+	const typical = config.find((entry: { name: string }) => entry.name.startsWith('typical app'));
+	await expect(stats.nth(1)).toHaveText(typical?.limit ?? 'missing typical app budget');
+	await expect(stats.nth(2)).toHaveText(String(components.length));
 });
 
-test('the live kit works on the page: a payment sends with an undo', async ({ page }) => {
+test('the dashboard works on the page: an invite sends with an undo', async ({ page }) => {
 	await page.goto('/');
-	const send = page.getByRole('button', { name: 'Send $250.00' });
-	await send.scrollIntoViewIfNeeded();
+	const form = page
+		.locator('form')
+		.filter({ has: page.getByRole('button', { name: 'Send invite' }) });
+	await form.scrollIntoViewIfNeeded();
 	// Retried until hydration has wired the form.
 	await expect(async () => {
-		await send.click();
+		await form.getByRole('textbox', { name: 'Email' }).fill('kai@example.com');
+		await form.getByRole('button', { name: 'Send invite' }).click();
 		await expect(
-			page.getByRole('listitem').filter({ hasText: '$250.00 sent to Ana Lima' })
+			page.getByRole('listitem').filter({ hasText: 'Invite sent to kai@example.com' })
 		).toBeVisible({ timeout: 1000 });
 	}).toPass();
+});
+
+test('the tasks example filters, searches and pages', async ({ page }) => {
+	await example(page, 'Tasks');
+	const table = page.getByRole('table', { name: 'Tasks' });
+	await expect(table.getByRole('row')).toHaveCount(7);
+	await page.getByRole('group', { name: 'Status' }).getByRole('button', { name: 'Done' }).click();
+	await expect(page.getByText('8 tasks', { exact: true })).toBeVisible();
+	await page.getByRole('group', { name: 'Status' }).getByRole('button', { name: 'All' }).click();
+	await page.getByRole('searchbox', { name: 'Search tasks' }).fill('safari');
+	await expect(table.getByRole('rowheader')).toHaveText([
+		'Fix the sign-up form on Safari',
+		'Fix the sign-up form on Safari (follow-up)'
+	]);
+});
+
+test('the settings example switches sections and confirms before deleting', async ({ page }) => {
+	await example(page, 'Settings');
+	await page
+		.getByRole('navigation', { name: 'Settings' })
+		.getByRole('button', { name: 'Delete workspace' })
+		.click();
+	await page.getByRole('button', { name: 'Delete workspace' }).last().click();
+	const dialog = page.getByRole('dialog', { name: 'Delete this workspace?' });
+	await expect(dialog).toBeVisible();
+	await dialog.getByRole('button', { name: 'Keep it' }).click();
+	await expect(dialog).toBeHidden();
 });

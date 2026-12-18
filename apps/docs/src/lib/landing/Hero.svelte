@@ -1,10 +1,8 @@
 <script lang="ts">
-	// The opening: what Sveltier is, where to start, and the agent replay as the one dark window
-	// on a page that otherwise follows the site's theme.
+	// The opening, centred: what Sveltier is and where to start. The examples under it show it.
 	import { resolve } from '$app/paths';
-	import { Button, Icon, ThemeProvider } from '@sveltier/ui';
+	import { Button, Icon } from '@sveltier/ui';
 	import { pageHref } from '#lib/docs/href.js';
-	import AgentReplay from './AgentReplay.svelte';
 	import './hero.css';
 
 	const INSTALL = 'pnpm add @sveltier/ui';
@@ -12,7 +10,6 @@
 	const COPY =
 		'M19 21H8V7h11m0-2H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2m-3-4H4a2 2 0 0 0-2 2v14h2V3h12z';
 	const CHECK = 'M21 7 9 19l-5.5-5.5 1.41-1.41L9 16.17 19.59 5.59z';
-	const FACTS = ['Svelte 5 runes', 'Zero runtime dependencies', 'WAI-ARIA, tested in 3 engines'];
 
 	let copied = $state(false);
 
@@ -80,18 +77,6 @@
 					<Icon path={copied ? CHECK : COPY} size="xs" />
 				</button>
 			</div>
-			<ul class="hero__facts" aria-label="At a glance">
-				{#each FACTS as fact (fact)}<li>{fact}</li>{/each}
-			</ul>
-		</div>
-		<div class="hero__stage">
-			<ThemeProvider theme="monolith-dark" class="hero__window">
-				<AgentReplay />
-			</ThemeProvider>
-			<p class="hero__note">
-				A scripted replay: no model runs in your browser. The preview is the real component
-				rendering the code beside it.
-			</p>
 		</div>
 	</div>
 </section>
