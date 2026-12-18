@@ -18,6 +18,7 @@ export const NAV: NavGroup[] = [
 		items: [
 			{ title: 'Installation', path: 'getting-started/installation' },
 			{ title: 'Quick start', path: 'getting-started/quick-start' },
+			{ title: 'Templates', path: 'getting-started/templates' },
 			{ title: 'SvelteKit', path: 'getting-started/sveltekit' },
 			{ title: 'Vite', path: 'getting-started/vite' },
 			{ title: 'Fonts', path: 'getting-started/fonts' },
