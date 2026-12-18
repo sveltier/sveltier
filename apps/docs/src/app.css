@@ -46,7 +46,8 @@ pre {
 	font-size: 0.9em;
 }
 
-a {
+/* Not the library's own links: an unlayered rule would beat their colours in @layer. */
+a:not([class*='sv-']) {
 	color: inherit;
 }
 
