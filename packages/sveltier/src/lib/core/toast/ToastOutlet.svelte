@@ -4,10 +4,11 @@
 	// shows the toasts. ToastLive reads them out.
 	import { flip } from 'svelte/animate';
 	import { on } from 'svelte/events';
-	import { easing, fade, motion, rise } from '../../primitives/motion/motion.js';
+	import { easing, fade, motion } from '../../primitives/motion/motion.js';
 	import { useLocale } from '../locale/locale.js';
 	import { sharedClasses } from '../props/classes.js';
 	import './toast.css';
+	import '../../styles/state-layer.css';
 	import type { ToastEntry, Toasts } from './toast.svelte.js';
 
 	let {
@@ -119,6 +120,22 @@
 		toasts.dismiss(toast.id);
 	}
 
+	// A new toast comes up from its own height below its place, at the bottom of the screen,
+	// over the slow duration (at most 400ms), fading in as it does.
+	function arrive(node: Element) {
+		const timing = motion(node);
+		return {
+			duration: Math.min(timing.slow, 400),
+			easing: easing(timing.ease),
+			css: (t: number, u: number) => `opacity: ${t}; transform: translateY(${u * 100}%)`
+		};
+	}
+
+	// A toast that goes fades a step quicker than it came.
+	function depart(node: Element) {
+		return fade(node, { duration: motion(node).fast });
+	}
+
 	// Toasts below one that leaves move into its place with the theme's timing.
 	function move(node: Element, rects: { from: DOMRect; to: DOMRect }) {
 		const timing = motion(node);
@@ -156,19 +173,23 @@
 							'Toast'
 						)
 					]}
-					in:rise
-					out:fade
+					in:arrive
+					out:depart
 					animate:move
 				>
 					<p class="sv-toast__message">{toast.message}</p>
 					{#if toast.action}
-						<button type="button" class="sv-toast__action" onclick={() => act(toast)}>
+						<button
+							type="button"
+							class="sv-toast__action sv-state-layer"
+							onclick={() => act(toast)}
+						>
 							{toast.action.label}
 						</button>
 					{/if}
 					<button
 						type="button"
-						class="sv-toast__close"
+						class="sv-toast__close sv-state-layer"
 						aria-label={locale.t('close')}
 						onclick={() => close(toast)}
 					>

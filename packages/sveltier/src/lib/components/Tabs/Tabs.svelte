@@ -49,8 +49,9 @@
 	});
 	const selected = $derived(items[index]);
 
-	// The mark slides from the tab that was selected to the new one: it starts over the old tab,
-	// moved between the centres and scaled between the widths.
+	// The mark slides from the tab that was selected to the new one: it starts where it is, over
+	// the old tab or wherever a slide still running has got to, moved between the centres and
+	// scaled between the widths. A slide cut short is cancelled, so no mark stays behind on it.
 	let list = $state<HTMLElement>();
 	let last: Element | undefined;
 	$effect(() => {
@@ -58,11 +59,21 @@
 		if (last && tab && last !== tab && last.isConnected) {
 			const a = last.getBoundingClientRect();
 			const b = tab.getBoundingClientRect();
+			let centre = a.x + a.width / 2;
+			let width = a.width;
+			const sliding = last.getAnimations({ subtree: true });
+			if (sliding.length > 0) {
+				// The mark's box is the tab's, scaled around its centre.
+				const now = new DOMMatrix(getComputedStyle(last, '::after').transform);
+				centre += now.e;
+				width *= now.a;
+				for (const animation of sliding) animation.cancel();
+			}
 			const { normal, ease } = motion(tab);
 			tab.animate(
 				{
 					transform: [
-						`translateX(${a.x + a.width / 2 - b.x - b.width / 2}px) scaleX(${a.width / b.width})`,
+						`translateX(${centre - b.x - b.width / 2}px) scaleX(${width / b.width})`,
 						'none'
 					]
 				},

@@ -24,7 +24,7 @@ const shared = {
 	'surface-blur': '0px',
 	backdrop: 'none',
 	ornament: 'transparent',
-	ease: 'cubic-bezier(0.236, 0, 0, 1)',
+	ease: 'cubic-bezier(0.236, 1, 0.382, 1)',
 	'duration-fast': '144ms',
 	'duration-normal': '233ms',
 	'duration-slow': '377ms',

@@ -35,7 +35,7 @@
 		stroke-linecap: round;
 		stroke-linejoin: round;
 		color: var(--sv-color-text-muted);
-		transition: transform var(--sv-duration-normal) var(--sv-ease);
+		transition: transform var(--sv-duration-fast) var(--sv-ease);
 	}
 
 	.sv-select--open .sv-select__caret {

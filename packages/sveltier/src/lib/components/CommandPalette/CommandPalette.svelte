@@ -196,6 +196,7 @@
 	placement="center"
 	panelClass={['sv-command-palette__panel', sharedClasses(p, 'CommandPalette')]}
 	enter={pop}
+	instant
 	class={['sv-command-palette', className]}
 	trigger={trigger && opener}
 	returnFocus={returnTo}

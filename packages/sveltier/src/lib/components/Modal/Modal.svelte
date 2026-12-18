@@ -10,9 +10,10 @@
 	import ToastOutlet from '../../core/toast/ToastOutlet.svelte';
 	import { focusTrap } from '../../primitives/focus/focus-trap.js';
 	import { dismissable } from '../../primitives/layer/dismissable.js';
-	import { fade } from '../../primitives/motion/motion.js';
+	import { backdrop } from '../../primitives/motion/motion.js';
 	import { scrollLock } from '../../primitives/scroll-lock/scroll-lock.js';
 	import './modal.css';
+	import '../../styles/state-layer.css';
 	import type { ModalProps } from './types.js';
 
 	let {
@@ -20,6 +21,7 @@
 		placement,
 		panelClass,
 		enter,
+		instant = false,
 		open = $bindable(false),
 		title,
 		children,
@@ -109,7 +111,7 @@
 		{@attach focusTrap({ returnFocus: returnFocus ?? opener ?? true })}
 		oncancel={cancel}
 		onclose={() => close(escaped ? 'escape' : 'action')}
-		transition:fade
+		transition:backdrop={{ duration: instant ? 0 : undefined }}
 	>
 		<!-- The scrim is the dialog itself, so a press beside the panel is a press outside it. -->
 		<div
@@ -120,7 +122,10 @@
 				outside: !persistent,
 				inside: () => [toastRegion]
 			})}
-			transition:enter={{ from: () => returnFocus ?? opener ?? focused }}
+			transition:enter={{
+				from: () => returnFocus ?? opener ?? focused,
+				duration: instant ? 0 : undefined
+			}}
 		>
 			{#if title || closable}
 				<header class="sv-modal__header">
@@ -128,7 +133,7 @@
 					{#if closable}
 						<button
 							type="button"
-							class="sv-modal__close"
+							class="sv-modal__close sv-state-layer"
 							aria-label={closeLabel ?? locale.t('close')}
 							onclick={() => close('action')}
 						>

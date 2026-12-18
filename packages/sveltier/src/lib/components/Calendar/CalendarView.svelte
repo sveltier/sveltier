@@ -5,6 +5,7 @@
 	import { tick } from 'svelte';
 	import type { HTMLAttributes } from 'svelte/elements';
 	import { useLocale } from '../../core/locale/locale.js';
+	import { motion } from '../../primitives/motion/motion.js';
 	import Button from '../Button/Button.svelte';
 	import {
 		addDays,
@@ -114,6 +115,25 @@
 
 	let grid = $state<HTMLTableElement | null>(null);
 
+	// A step to the month before or after, from its button: the new weeks slide in a little from
+	// the side they come from. Keys that change the month (Page Up, the arrows) do not move it,
+	// so stepping fast with them stays instant.
+	async function step(months: -1 | 1) {
+		focused = addMonths(focused, months);
+		await tick();
+		const body = grid?.tBodies[0];
+		if (!body) return;
+		const { fast, ease } = motion(body);
+		const side = getComputedStyle(body).direction === 'rtl' ? -months : months;
+		body.animate(
+			[
+				{ opacity: 0.382, transform: `translateX(${side * 8}px)` },
+				{ opacity: 1, transform: 'none' }
+			],
+			{ duration: fast, easing: ease }
+		);
+	}
+
 	async function moveTo(date: PlainDate) {
 		focused = date;
 		if (range && start && !end) pointed = date;
@@ -165,7 +185,7 @@
 			size="sm"
 			aria-label={locale.t('previousMonth')}
 			class="sv-calendar__step"
-			onclick={() => (focused = addMonths(focused, -1))}
+			onclick={() => step(-1)}
 		>
 			<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
 				<path d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4-4.6-4.6z" />
@@ -179,7 +199,7 @@
 			size="sm"
 			aria-label={locale.t('nextMonth')}
 			class="sv-calendar__step"
-			onclick={() => (focused = addMonths(focused, 1))}
+			onclick={() => step(1)}
 		>
 			<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
 				<path d="M8.6 7.4 10 6l6 6-6 6-1.4-1.4 4.6-4.6z" />

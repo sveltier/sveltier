@@ -100,12 +100,6 @@
 		cursor: pointer;
 	}
 
-	@media (hover: hover) {
-		.sv-modal__close:hover {
-			background-color: color-mix(in oklch, currentColor var(--sv-state-hover), transparent);
-		}
-	}
-
 	.sv-modal__close svg {
 		inline-size: 1.272rem;
 		block-size: 1.272rem;

@@ -30,12 +30,6 @@
 		display: none;
 	}
 
-	@media (hover: hover) {
-		.sv-accordion__header:not([aria-disabled='true']):hover {
-			background-color: color-mix(in oklch, currentColor var(--sv-state-hover), transparent);
-		}
-	}
-
 	.sv-accordion__header[aria-disabled='true'] {
 		color: var(--sv-color-text-muted);
 		cursor: not-allowed;
@@ -52,7 +46,7 @@
 		inline-size: 1.272em;
 		block-size: 1.272em;
 		color: var(--sv-color-text-muted);
-		transition: transform var(--sv-duration-normal) var(--sv-ease);
+		transition: transform var(--sv-duration-fast) var(--sv-ease);
 	}
 
 	.sv-accordion__item[open] > .sv-accordion__header .sv-accordion__icon {

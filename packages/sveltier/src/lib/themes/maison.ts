@@ -26,7 +26,7 @@ const shared = {
 	ornament: 'transparent',
 	bevel: 'oklch(1 0 0 / 0)',
 	shadow: '0 0 0 oklch(0 0 0 / 0)',
-	ease: 'cubic-bezier(0.382, 0, 0.236, 1)',
+	ease: 'cubic-bezier(0.382, 0.764, 0, 1)',
 	'duration-fast': '233ms',
 	'duration-normal': '377ms',
 	'duration-slow': '610ms',

@@ -72,13 +72,20 @@ export interface TransitionOptions {
 	delay?: number;
 }
 
+// Something that goes, as the system's answer to the user, goes a step quicker than it came.
 function themed(
 	node: Element,
 	{ duration, delay = 0 }: TransitionOptions,
-	css: (t: number, u: number) => string
+	css: (t: number, u: number) => string,
+	leaving = false
 ): TransitionConfig {
 	const timing = motion(node);
-	return { delay, duration: duration ?? timing.normal, easing: easing(timing.ease), css };
+	return {
+		delay,
+		duration: duration ?? (leaving ? timing.fast : timing.normal),
+		easing: easing(timing.ease),
+		css
+	};
 }
 
 /**
@@ -89,6 +96,17 @@ function themed(
  */
 export function fade(node: Element, options: TransitionOptions = {}): TransitionConfig {
 	return themed(node, options, (t) => `opacity: ${t}`);
+}
+
+/**
+ * The scrim behind a modal panel: fades in at the normal duration and out at the fast one, with
+ * the panel. Not exported from the package.
+ */
+export function backdrop(
+	node: Element,
+	options: TransitionOptions = {}
+): (options?: { direction?: 'in' | 'out' }) => TransitionConfig {
+	return ({ direction } = {}) => themed(node, options, (t) => `opacity: ${t}`, direction === 'out');
 }
 
 /**
@@ -134,7 +152,8 @@ export interface GrowOptions extends TransitionOptions {
 
 /**
  * Grows out of what opened it while fading in, and shrinks back into it as it goes, with the
- * theme's timing. It scales about the source's centre, from the source's size up to 94.4%
+ * theme's timing: in at the normal duration, out at the fast one, so a closing menu gets out of
+ * the way. It scales about the source's centre, from the source's size up to 94.4%
  * (1 − φ⁻⁶), never from less than 38.2% (φ⁻²). Without a source it pops in place.
  *
  * @example
@@ -143,9 +162,9 @@ export interface GrowOptions extends TransitionOptions {
 export function grow(
 	node: Element,
 	{ from, ...options }: GrowOptions = {}
-): () => TransitionConfig {
+): (options?: { direction?: 'in' | 'out' }) => TransitionConfig {
 	// Deferred, so it measures once the element is shown and placed.
-	return () => {
+	return ({ direction } = {}) => {
 		const source = from?.();
 		const box = node.getBoundingClientRect();
 		let rect: DOMRect | undefined;
@@ -165,7 +184,8 @@ export function grow(
 			node,
 			options,
 			(t) =>
-				`opacity: ${t}; transform-origin: ${origin}; transform: scale(${scale + (1 - scale) * t})`
+				`opacity: ${t}; transform-origin: ${origin}; transform: scale(${scale + (1 - scale) * t})`,
+			direction === 'out'
 		);
 	};
 }

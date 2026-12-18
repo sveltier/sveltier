@@ -62,7 +62,7 @@
 	}
 
 	.sv-button:where(:not(.sv-button--inert)):active {
-		transform: translateY(var(--sv-press-offset));
+		transform: scale(var(--sv-press-scale));
 	}
 
 	.sv-button--inert {

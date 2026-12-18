@@ -59,8 +59,10 @@
 		transform: scale(0.618);
 	}
 
+	/* The hover and press layer fades, as a Button's does. */
 	.sv-checkbox__box::after {
 		background-color: var(--sv-color-text);
+		transition: opacity var(--sv-duration-fast) var(--sv-ease);
 	}
 
 	.sv-checkbox__mark {

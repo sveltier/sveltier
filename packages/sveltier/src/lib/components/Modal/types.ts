@@ -52,7 +52,12 @@ export type ModalProps = ElementProps<
 		/** The shared-prop classes of the panel. */
 		panelClass: ClassValue;
 		/** How the panel comes in and goes: a dialog grows out of `from`, a sheet slides. */
-		enter: (node: Element, options: GrowOptions) => TransitionConfig | (() => TransitionConfig);
+		enter: (
+			node: Element,
+			options: GrowOptions
+		) => TransitionConfig | ((options?: { direction?: 'in' | 'out' }) => TransitionConfig);
+		/** Opens and closes at once, with no motion, for a surface the keyboard opens many times a day. */
+		instant?: boolean;
 		/** The panel fills the screen. */
 		fullscreen?: boolean;
 		/**

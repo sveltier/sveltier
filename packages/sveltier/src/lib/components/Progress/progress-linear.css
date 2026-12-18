@@ -25,11 +25,11 @@
 		transform-origin: right;
 	}
 
-	/* Indeterminate: a φ⁻² long bar crosses the track. */
+	/* Indeterminate: a φ⁻² long bar crosses the track at a constant speed, so it never seems to stall at the end. */
 	.sv-progress-linear--indeterminate .sv-progress-linear__bar {
 		inset-inline-end: auto;
 		inline-size: 38.2%;
-		animation: sv-progress-cross var(--sv-duration-loop) var(--sv-ease) infinite;
+		animation: sv-progress-cross var(--sv-duration-loop) linear infinite;
 		transition: none;
 	}
 

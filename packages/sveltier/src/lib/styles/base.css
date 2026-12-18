@@ -42,7 +42,7 @@
 			--sv-duration-slow: 0.01ms;
 			--sv-duration-slower: 0.01ms;
 			--sv-duration-loop: 4236ms;
-			--sv-press-offset: 0px;
+			--sv-press-scale: 1;
 		}
 	}
 }

@@ -61,8 +61,10 @@
 		transition: opacity var(--sv-duration-fast) var(--sv-ease);
 	}
 
+	/* The hover and press layer fades, as a Button's does. */
 	.sv-switch__track::after {
 		background-color: var(--sv-color-text);
+		transition: opacity var(--sv-duration-fast) var(--sv-ease);
 	}
 
 	.sv-switch__thumb {

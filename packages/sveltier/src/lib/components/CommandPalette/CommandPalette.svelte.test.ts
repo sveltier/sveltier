@@ -52,18 +52,16 @@ describe('CommandPalette', () => {
 		await expect.element(page.getByRole('button', { name: 'Search' })).toHaveFocus();
 	});
 
-	it('takes focus into the search box when its shortcut opens it while it is still closing', async () => {
+	it('opens and closes at once, with no motion, and opens again from its shortcut', async () => {
 		await render(CommandPaletteHarness);
 		const mod = /Mac|iPhone|iPad/.test(navigator.userAgent) ? 'Meta' : 'Control';
 		await userEvent.keyboard(`{${mod}>}k{/${mod}}`);
 		await expect.element(search()).toHaveFocus();
-		const element = palette().element();
-		await expect.poll(() => element.getAnimations({ subtree: true }).length).toBe(0);
-		// The closing transition makes it inert, which takes focus out of it to the page.
+		// A surface the keyboard opens many times a day does not make the user wait for it.
+		expect(palette().element().getAnimations({ subtree: true })).toHaveLength(0);
 		await userEvent.keyboard('{Escape}');
-		await expect.poll(() => document.activeElement, { interval: 5 }).toBe(document.body);
+		await expect.poll(() => document.querySelector('dialog')).toBeNull();
 		await userEvent.keyboard(`{${mod}>}k{/${mod}}`);
-		expect(palette().element()).toBe(element);
 		await expect.element(search()).toHaveFocus();
 	});
 

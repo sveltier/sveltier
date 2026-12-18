@@ -124,13 +124,13 @@ export default [
 		// place of a label.
 		name: 'Accordion',
 		code: "export { Accordion } from '@sveltier/ui';",
-		limit: '1.85 KB',
+		limit: '1.95 KB',
 		external: [/\/core\//]
 	},
 	{
 		name: 'Alert',
 		code: "export { Alert } from '@sveltier/ui';",
-		limit: '2 KB',
+		limit: '2.75 KB',
 		external: [/\/core\//]
 	},
 	{
@@ -154,7 +154,7 @@ export default [
 		// it past 2.4 KB.
 		name: 'BottomNavigation',
 		code: "export { BottomNavigation } from '@sveltier/ui';",
-		limit: '2.45 KB',
+		limit: '2.5 KB',
 		external: [/\/core\//]
 	},
 	{
@@ -163,7 +163,7 @@ export default [
 		// in it leaves the page; the primitives the shell stands on are measured apart.
 		name: 'NavigationDrawer',
 		code: "export { NavigationDrawer } from '@sveltier/ui';",
-		limit: '4.1 KB',
+		limit: '4.3 KB',
 		external: [/\/core\//, /\/primitives\//]
 	},
 	{
@@ -176,7 +176,7 @@ export default [
 		// Count, cap, dot and the spoken label; includes the shared visually hidden rule.
 		name: 'Badge',
 		code: "export { Badge } from '@sveltier/ui';",
-		limit: '1.4 KB',
+		limit: '2.15 KB',
 		external: [/\/core\//]
 	},
 	{
@@ -203,7 +203,7 @@ export default [
 		// A tag, a toggle, an action and a link in one, with a close button and its own state layer.
 		name: 'Chip',
 		code: "export { Chip } from '@sveltier/ui';",
-		limit: '2.3 KB',
+		limit: '3.1 KB',
 		external: [/\/core\//]
 	},
 	{
@@ -213,7 +213,7 @@ export default [
 		// measured in their own entries.
 		name: 'Dialog',
 		code: "export { Dialog } from '@sveltier/ui';",
-		limit: '2.9 KB',
+		limit: '3.05 KB',
 		external: [/\/core\//, /\/primitives\//]
 	},
 	{
@@ -228,7 +228,7 @@ export default [
 		// of field variants it hands to the development checks adds the last few bytes.
 		name: 'Field',
 		code: "export { Field } from '@sveltier/ui';",
-		limit: '2.55 KB',
+		limit: '3.25 KB',
 		external: [/\/core\//]
 	},
 	{
@@ -295,7 +295,7 @@ export default [
 		// The same modal shell as Dialog, against an edge; the primitives are measured apart.
 		name: 'Sheet',
 		code: "export { Sheet } from '@sveltier/ui';",
-		limit: '3.2 KB',
+		limit: '3.4 KB',
 		external: [/\/core\//, /\/primitives\//]
 	},
 	{
@@ -327,7 +327,7 @@ export default [
 		// slower and loop periods too (0.02 KB).
 		name: 'Tabs',
 		code: "export { Tabs } from '@sveltier/ui';",
-		limit: '3.2 KB',
+		limit: '3.25 KB',
 		external: [/\/core\//]
 	},
 	{
@@ -403,7 +403,7 @@ export default [
 		// apart.
 		name: 'Calendar',
 		code: "export { Calendar } from '@sveltier/ui';",
-		limit: '4.4 KB',
+		limit: '4.55 KB',
 		external: [/\/core\//, /\/components\/Button\//]
 	},
 	{
@@ -413,7 +413,7 @@ export default [
 		// measured apart.
 		name: 'DatePicker',
 		code: "export { DatePicker } from '@sveltier/ui';",
-		limit: '6.2 KB',
+		limit: '6.3 KB',
 		external: [/\/core\//, /\/components\/(Field|Popover|Button)\//]
 	},
 	{
@@ -421,7 +421,7 @@ export default [
 		// the other without leaving the field.
 		name: 'DateRangePicker',
 		code: "export { DateRangePicker } from '@sveltier/ui';",
-		limit: '7 KB',
+		limit: '7.15 KB',
 		external: [/\/core\//, /\/components\/(Field|Popover|Button)\//]
 	},
 	{
@@ -574,7 +574,7 @@ export default [
 		// path or a component) and shortcuts.
 		name: 'CommandPalette',
 		code: "export { CommandPalette } from '@sveltier/ui';",
-		limit: '6 KB',
+		limit: '6.2 KB',
 		external: [/\/core\//, /\/primitives\//]
 	},
 	{
@@ -608,7 +608,7 @@ export default [
 		// styles. The motion primitives are measured apart.
 		name: 'Toast region (loaded apart)',
 		code: "export { default } from '@sveltier/ui/core/toast/ToastOutlet.svelte';",
-		limit: '2.6 KB',
+		limit: '2.75 KB',
 		external: [/\/core\/(?!toast\/)/, /\/primitives\//]
 	},
 	{
@@ -616,7 +616,7 @@ export default [
 		// Placement and the layer stack are primitives, measured apart.
 		name: 'Tooltip',
 		code: "export { Tooltip } from '@sveltier/ui';",
-		limit: '1.65 KB',
+		limit: '1.7 KB',
 		external: [/\/core\//, /\/primitives\//]
 	},
 	{
@@ -662,7 +662,7 @@ export default [
 		name: 'index (everything)',
 		code: "export * from '@sveltier/ui';",
 		external: [/fallback\.js$/],
-		limit: '91 KB'
+		limit: '91.5 KB'
 	},
 	{
 		// What a typical app loads first: the root provider with a theme pack, a button, two
@@ -676,6 +676,6 @@ export default [
 		name: 'typical app (UIProvider, monolith, Button, TextField, Select, Table, Dialog, toasts)',
 		code: "export { UIProvider, Button, TextField, Select, Table, Dialog, useToast } from '@sveltier/ui';\nexport { monolith } from '@sveltier/ui/themes/monolith';",
 		external: [/fallback\.js$/, /\/core\/toast\/ToastOutlet/],
-		limit: '25.4 KB'
+		limit: '25.5 KB'
 	}
 ];

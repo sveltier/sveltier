@@ -25,10 +25,15 @@
 		-webkit-tap-highlight-color: transparent;
 	}
 
-	/* Pressable chips use the same state layer as Button. */
+	/* Pressable chips use the same state layer and the same press as Button. */
 	.sv-chip--action {
 		cursor: pointer;
 		user-select: none;
+		transition: transform var(--sv-duration-fast) var(--sv-ease);
+	}
+
+	.sv-chip--action:where(:not(.sv-chip--disabled)):active {
+		transform: scale(var(--sv-press-scale));
 	}
 
 	.sv-chip--action::before {
@@ -86,12 +91,6 @@
 		background: transparent;
 		color: inherit;
 		cursor: pointer;
-	}
-
-	@media (hover: hover) {
-		.sv-chip__close:hover {
-			background-color: color-mix(in oklch, currentColor var(--sv-state-hover), transparent);
-		}
 	}
 
 	.sv-chip__close svg {

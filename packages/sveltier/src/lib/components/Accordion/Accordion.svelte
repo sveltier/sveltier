@@ -4,6 +4,7 @@
 	import { useDefaults } from '../../core/defaults/context.js';
 	import { sharedClasses } from '../../core/props/classes.js';
 	import './accordion.css';
+	import '../../styles/state-layer.css';
 	import type { AccordionDefaults, AccordionItem, AccordionProps } from './types.js';
 
 	let {
@@ -68,7 +69,7 @@
 		>
 			<!-- A disabled header takes focus and is announced, but does not toggle. -->
 			<summary
-				class="sv-accordion__header"
+				class="sv-accordion__header sv-state-layer"
 				aria-disabled={item.disabled || undefined}
 				onclick={(event) => item.disabled && event.preventDefault()}
 			>

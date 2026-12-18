@@ -126,16 +126,6 @@
 		block-size: 1.272em;
 	}
 
-	@media (hover: hover) {
-		:is(.sv-toast__action, .sv-toast__close):hover {
-			background-color: color-mix(in oklch, currentColor var(--sv-state-hover), transparent);
-		}
-	}
-
-	:is(.sv-toast__action, .sv-toast__close):active {
-		background-color: color-mix(in oklch, currentColor var(--sv-state-press), transparent);
-	}
-
 	/* The ring takes the toast's own text colour, which contrasts with it in every colour. */
 	.sv-toast :focus-visible {
 		outline-color: currentColor;

@@ -4,7 +4,7 @@
  * take the string directly.
  *
  * @example
- * const standard = cubicBezier(0.236, 0, 0, 1);
+ * const standard = cubicBezier(0.236, 1, 0.382, 1);
  */
 export function cubicBezier(x1: number, y1: number, x2: number, y2: number): (t: number) => number {
 	// Polynomial coefficients of x(s) and y(s) for the curve parameter s.

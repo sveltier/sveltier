@@ -2,6 +2,7 @@
 	// A count or a dot on its content, or alone in a line. See BadgeProps for the props.
 	import { useDefaults } from '../../core/defaults/context.js';
 	import { sharedClasses } from '../../core/props/classes.js';
+	import { fade, motion, pop } from '../../primitives/motion/motion.js';
 	import '../../styles/visually-hidden.css';
 	import './badge.css';
 	import type { BadgeDefaults, BadgeProps } from './types.js';
@@ -28,6 +29,15 @@
 	);
 	// Screen readers hear the real count, with what it counts.
 	const spoken = $derived(dot ? label : [content, label].filter((part) => part != null).join(' '));
+
+	// A badge that appears pops in from φ⁻¹ of its size; one that goes fades out. A count that
+	// changes does not move: it is data.
+	function arrive(node: Element) {
+		return pop(node, { scale: 0.618, duration: motion(node).fast });
+	}
+	function leave(node: Element) {
+		return fade(node, { duration: motion(node).fast });
+	}
 </script>
 
 <span
@@ -44,7 +54,9 @@
 					'sv-badge__badge',
 					sharedClasses({ variant: 'flat', color: p.color }, 'Badge'),
 					dot && 'sv-badge__badge--dot'
-				]}>{dot ? '' : shown}</span
+				]}
+				in:arrive
+				out:leave>{dot ? '' : shown}</span
 			>
 		</span>
 		<!-- With an id, the content can point at this text: aria-describedby="{id}-label". -->

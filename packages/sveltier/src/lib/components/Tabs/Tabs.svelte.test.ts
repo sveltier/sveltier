@@ -169,6 +169,16 @@ describe('Tabs underline', () => {
 		expect(Number(scale)).toBeCloseTo(from.width / to.width, 2);
 	});
 
+	it('turns mid-slide from where it is, leaving no mark behind', async () => {
+		await render(TabsHarness, {});
+		await tab('Settings').click();
+		await tab('Activity').click();
+		await twoFrames();
+		// The cut-short slide is gone; one slide runs, into the tab now selected.
+		expect(tabElement('Settings').getAnimations({ subtree: true })).toHaveLength(0);
+		expect(tabElement('Activity').getAnimations({ subtree: true })).toHaveLength(1);
+	});
+
 	it('does not move on first render', async () => {
 		await render(TabsHarness, { value: 'activity' });
 		expect(scripted()).toHaveLength(0);

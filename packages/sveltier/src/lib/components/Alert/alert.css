@@ -65,12 +65,6 @@
 		cursor: pointer;
 	}
 
-	@media (hover: hover) {
-		.sv-alert__close:hover {
-			background-color: color-mix(in oklch, currentColor var(--sv-state-hover), transparent);
-		}
-	}
-
 	.sv-alert__close svg {
 		inline-size: 1em;
 		block-size: 1em;

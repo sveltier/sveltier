@@ -55,9 +55,13 @@
 	let timer: ReturnType<typeof setTimeout> | undefined;
 	// A press on the control hides the tooltip until the pointer leaves it.
 	let pressed = false;
+	// Shown with no fade: from the keyboard, or right after another tooltip, as the pointer sweeps
+	// along a toolbar. Waiting and fading belong to the first one only.
+	let instant = $state(false);
 
-	function show() {
+	function show(now = false) {
 		clearTimeout(timer);
+		instant = now;
 		open = true;
 	}
 
@@ -74,8 +78,9 @@
 	// Touch has no hover: a tap is a press, and a long press belongs to the platform.
 	function enter(event: PointerEvent) {
 		if (event.pointerType === 'touch' || pressed) return;
-		if (open || performance.now() < warmUntil) show();
-		else later(show, p.delay);
+		if (open) show(instant);
+		else if (performance.now() < warmUntil) show(true);
+		else later(() => show(), p.delay);
 	}
 
 	function leave() {
@@ -90,7 +95,7 @@
 
 	// Keyboard focus shows it at once; a click that focuses the control does not.
 	function focus(event: FocusEvent) {
-		if ((event.currentTarget as HTMLElement).matches(':focus-visible')) show();
+		if ((event.currentTarget as HTMLElement).matches(':focus-visible')) show(true);
 	}
 
 	const control: Attachment<HTMLElement> = (node) => {
@@ -154,6 +159,7 @@
 	role="tooltip"
 	popover="manual"
 	class={['sv-tooltip', className]}
+	data-sv-instant={instant ? '' : undefined}
 	{@attach popover}
 	{@attach place}
 	{@attach layer}
