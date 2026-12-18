@@ -232,25 +232,13 @@
 	}
 
 	/*
-	 * The row whose details show elsewhere, marked by rowAttributes with aria-current: a bar at
-	 * its start, and a wash light enough that every theme's text colours, the up and down ones
-	 * among them, keep 4.5:1 on it.
+	 * The row whose details show elsewhere, marked by rowAttributes with aria-current: a wash of
+	 * the table's colour, told apart from the neutral hover wash by its hue, and light enough that
+	 * every theme's text colours, the up and down ones among them, keep 4.5:1 on it.
 	 */
 	.sv-table__table > tbody > tr[aria-current]:not([aria-current='false']) > * {
 		--sv-table-wash: color-mix(in oklch, var(--sv-color) var(--sv-state-hover), transparent);
 		background-image: linear-gradient(var(--sv-table-wash), var(--sv-table-wash));
-	}
-
-	.sv-table__table > tbody > tr[aria-current]:not([aria-current='false']) > :first-child {
-		box-shadow: inset 2px 0 0 var(--sv-color);
-	}
-
-	:where([dir='rtl'])
-		.sv-table__table
-		> tbody
-		> tr[aria-current]:not([aria-current='false'])
-		> :first-child {
-		box-shadow: inset -2px 0 0 var(--sv-color);
 	}
 
 	/*
@@ -473,15 +461,6 @@
 		.sv-table--stack-sm > .sv-table__table > tbody > tr[aria-current]:not([aria-current='false']) {
 			--sv-table-wash: color-mix(in oklch, var(--sv-color) var(--sv-state-hover), transparent);
 			background-image: linear-gradient(var(--sv-table-wash), var(--sv-table-wash));
-			box-shadow: inset 2px 0 0 var(--sv-color);
-		}
-
-		:where([dir='rtl'])
-			.sv-table--stack-sm
-			> .sv-table__table
-			> tbody
-			> tr[aria-current]:not([aria-current='false']) {
-			box-shadow: inset -2px 0 0 var(--sv-color);
 		}
 
 		.sv-table--stack-sm
@@ -654,15 +633,6 @@
 		.sv-table--stack-md > .sv-table__table > tbody > tr[aria-current]:not([aria-current='false']) {
 			--sv-table-wash: color-mix(in oklch, var(--sv-color) var(--sv-state-hover), transparent);
 			background-image: linear-gradient(var(--sv-table-wash), var(--sv-table-wash));
-			box-shadow: inset 2px 0 0 var(--sv-color);
-		}
-
-		:where([dir='rtl'])
-			.sv-table--stack-md
-			> .sv-table__table
-			> tbody
-			> tr[aria-current]:not([aria-current='false']) {
-			box-shadow: inset -2px 0 0 var(--sv-color);
 		}
 
 		.sv-table--stack-md
@@ -835,15 +805,6 @@
 		.sv-table--stack-lg > .sv-table__table > tbody > tr[aria-current]:not([aria-current='false']) {
 			--sv-table-wash: color-mix(in oklch, var(--sv-color) var(--sv-state-hover), transparent);
 			background-image: linear-gradient(var(--sv-table-wash), var(--sv-table-wash));
-			box-shadow: inset 2px 0 0 var(--sv-color);
-		}
-
-		:where([dir='rtl'])
-			.sv-table--stack-lg
-			> .sv-table__table
-			> tbody
-			> tr[aria-current]:not([aria-current='false']) {
-			box-shadow: inset -2px 0 0 var(--sv-color);
 		}
 
 		.sv-table--stack-lg

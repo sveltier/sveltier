@@ -438,8 +438,7 @@ a {
 .docs-sidebar a[aria-current='page'] {
 	color: var(--sv-color-text);
 	font-weight: var(--sv-weight-medium);
-	background-color: color-mix(in oklch, var(--sv-color-primary) 10%, transparent);
-	box-shadow: inset 2px 0 0 var(--sv-color-primary);
+	background-color: color-mix(in oklch, var(--sv-color-text) 6%, transparent);
 }
 
 .docs-content {
@@ -469,8 +468,6 @@ a {
 .docs-toc a {
 	display: block;
 	padding-block: var(--sv-space-3);
-	padding-inline-start: var(--sv-space-13);
-	border-inline-start: var(--sv-hairline) solid var(--sv-color-border-soft);
 	font-size: var(--sv-text-xs);
 	color: var(--sv-color-text-subtle);
 	text-decoration: none;
@@ -481,7 +478,6 @@ a {
 }
 
 .docs-toc a[aria-current='location'] {
-	border-inline-start-color: var(--sv-color-primary);
 	color: var(--sv-color-text);
 }
 

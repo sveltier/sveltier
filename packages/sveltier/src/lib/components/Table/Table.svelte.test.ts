@@ -412,7 +412,8 @@ describe('Table stack', () => {
 		});
 		const fpt = getComputedStyle(row('FPT'));
 		expect(fpt.backgroundImage).toContain('gradient');
-		expect(fpt.boxShadow).toMatch(/inset/);
+		// A wash, with no bar at its start.
+		expect(fpt.boxShadow).toBe('none');
 		expect(getComputedStyle(cell('FPT', 0)).backgroundImage).toBe('none');
 	});
 
