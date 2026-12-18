@@ -25,7 +25,8 @@
 		opacity: 0;
 		transform: scale(0.944);
 		transition-property: opacity, transform, display, overlay;
-		transition-duration: var(--sv-duration-fast);
+		/* It goes quicker than it comes, a φ step under the fast duration. */
+		transition-duration: calc(var(--sv-duration-fast) * 0.618);
 		transition-timing-function: var(--sv-ease);
 		transition-behavior: allow-discrete;
 	}
@@ -33,6 +34,7 @@
 	.sv-tooltip:popover-open {
 		opacity: 1;
 		transform: none;
+		transition-duration: var(--sv-duration-fast);
 	}
 
 	@starting-style {
@@ -40,5 +42,11 @@
 			opacity: 0;
 			transform: scale(0.944);
 		}
+	}
+
+	/* From the keyboard, or right after another one: it shows and goes at once. */
+	.sv-tooltip[data-sv-instant],
+	.sv-tooltip[data-sv-instant]:popover-open {
+		transition-duration: 0s;
 	}
 }

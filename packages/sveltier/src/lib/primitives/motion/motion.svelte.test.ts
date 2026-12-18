@@ -55,6 +55,13 @@ describe('motion', () => {
 		expect(grow(scope(), { duration: 89 })().duration).toBe(89);
 	});
 
+	it('goes quicker than it comes', async () => {
+		await render(MotionHarness, { shown: true });
+		expect(grow(scope())({ direction: 'in' }).duration).toBe(233);
+		expect(grow(scope())({ direction: 'out' }).duration).toBe(144);
+		expect(grow(scope(), { duration: 89 })({ direction: 'out' }).duration).toBe(89);
+	});
+
 	it('moves an item from its old box, or not at all with no duration', async () => {
 		await render(MotionHarness);
 		const rects = { from: new DOMRect(0, 40, 10, 10), to: new DOMRect(5, 0, 10, 10) };
