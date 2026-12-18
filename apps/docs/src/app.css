@@ -206,7 +206,7 @@ a {
 }
 
 .docs-button:active {
-	transform: translateY(var(--sv-press-offset));
+	transform: scale(var(--sv-press-scale));
 }
 
 .docs-button--primary,

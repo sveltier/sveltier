@@ -79,7 +79,7 @@
 		--sv-focus-width: 2px;
 		--sv-focus-offset: 2px;
 
-		/* Pressed controls move down by this much; never scale. */
-		--sv-press-offset: 1px;
+		/* Pressed controls shrink to this scale, so a press is felt. 1 under reduced motion. */
+		--sv-press-scale: 0.97;
 	}
 }
