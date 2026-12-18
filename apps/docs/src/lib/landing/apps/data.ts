@@ -108,3 +108,67 @@ export const TASKS: readonly Task[] = Array.from({ length: 24 }, (_, index) => (
 	priority: PRIORITIES[(index * 5 + 1) % 3]!,
 	due: `2027-01-${String(4 + ((index * 11) % 26)).padStart(2, '0')}`
 }));
+
+export interface Message {
+	id: string;
+	from: Person;
+	subject: string;
+	preview: string;
+	body: string;
+	time: string;
+	unread: boolean;
+	label: 'Team' | 'Product' | 'Customers';
+}
+
+export const MESSAGES: readonly Message[] = [
+	{
+		id: 'm1',
+		from: PEOPLE[2],
+		subject: 'Help centre is live',
+		preview: 'The new getting-started guide went out this morning…',
+		body: 'The new getting-started guide went out this morning. Search traffic is already up, and the support queue is shorter than last week. Can we link it from the onboarding emails?',
+		time: '9:41',
+		unread: true,
+		label: 'Product'
+	},
+	{
+		id: 'm2',
+		from: PEOPLE[0],
+		subject: 'Pricing page review',
+		preview: 'I left comments on the annual toggle and the FAQ…',
+		body: 'I left comments on the annual toggle and the FAQ. The comparison table reads well on a phone now. One open question: do we show the price per seat or per workspace?',
+		time: '8:15',
+		unread: true,
+		label: 'Team'
+	},
+	{
+		id: 'm3',
+		from: PEOPLE[4],
+		subject: 'Feedback from Northwind',
+		preview: 'They love the exports, and asked for a dark mode…',
+		body: 'They love the exports, and asked for a dark mode for the reports. Their team works late shifts. I told them it is on the roadmap for the next quarter.',
+		time: 'Yesterday',
+		unread: false,
+		label: 'Customers'
+	},
+	{
+		id: 'm4',
+		from: PEOPLE[3],
+		subject: 'API rate limits',
+		preview: 'Draft of the per-key limits is in the doc…',
+		body: 'Draft of the per-key limits is in the doc. I propose 600 requests a minute by default, with a header that says how many are left.',
+		time: 'Yesterday',
+		unread: false,
+		label: 'Product'
+	},
+	{
+		id: 'm5',
+		from: PEOPLE[1],
+		subject: 'Build 4.2 is out',
+		preview: 'Crash-free sessions at 99.8% after the first day…',
+		body: 'Crash-free sessions at 99.8% after the first day. Thanks to everyone who tested the beta over the weekend.',
+		time: 'Mon',
+		unread: false,
+		label: 'Team'
+	}
+];

@@ -3,11 +3,10 @@
 	import { page } from '$app/state';
 	import AgentReady from '#lib/landing/AgentReady.svelte';
 	import Examples from '#lib/landing/Examples.svelte';
+	import Logo from '#lib/brand/Logo.svelte';
 	import Hero from '#lib/landing/Hero.svelte';
 	import { reveal, spotlight } from '#lib/landing/reveal.js';
-	import SameCode from '#lib/landing/SameCode.svelte';
 	import Stats from '#lib/landing/Stats.svelte';
-	import TryAgent from '#lib/landing/TryAgent.svelte';
 	import { Button } from '@sveltier/ui';
 	import '#lib/landing/landing.css';
 
@@ -32,22 +31,23 @@
 </svelte:head>
 
 <main class="landing" id="main" {@attach reveal} {@attach spotlight}>
-	<div class="landing-top">
-		<Hero />
-		<Examples />
-	</div>
-	<div class="landing-wrap landing-body">
+	<Hero />
+	<div class="landing-wrap">
 		<Stats />
+	</div>
+	<Examples />
+	<div class="landing-wrap landing-body">
 		<AgentReady />
-		<SameCode />
-		<TryAgent />
 		<section class="landing-join" aria-labelledby="join-title" data-reveal>
+			<div class="landing-join__glow" aria-hidden="true"></div>
 			<div class="hero__grid" aria-hidden="true"></div>
-			<h2 id="join-title">Build it with us</h2>
+			<div class="landing-join__mark" aria-hidden="true"><Logo wordmark={false} /></div>
+			<h2 id="join-title">Ship the interface your agent writes</h2>
 			<p>
 				Sveltier is built in the open. Tell us which components your agents reach for first, where
 				they still get it wrong, and what would help them get it right.
 			</p>
+			<p class="landing-join__install"><span aria-hidden="true">$</span> pnpm add @sveltier/ui</p>
 			<div class="hero__actions">
 				<Button href="https://github.com/sveltier/sveltier" rel="external">Star on GitHub</Button>
 				<Button

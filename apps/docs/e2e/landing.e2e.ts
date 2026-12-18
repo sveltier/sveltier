@@ -1,8 +1,8 @@
 import { expect, test, type Page } from '@playwright/test';
 import config from '../../../packages/sveltier/size.config.js';
 
-// The landing page: the hero, the example apps and the agent replay under it, the figures, how
-// agents use Sveltier and the theme packs.
+// The landing page: the hero with the agent replay, the figures, the workbench of example apps
+// with its theme controls, the chapters on how agents use Sveltier, and the closing call.
 
 /** Opens one of the example apps under the hero. */
 async function example(page: Page, name: string) {
@@ -13,7 +13,6 @@ async function example(page: Page, name: string) {
 		await tab.click();
 		await expect(tab).toHaveAttribute('aria-selected', 'true', { timeout: 1000 });
 	}).toPass();
-	// The replay plays once it is on screen.
 	await page.locator('.examples__frame').scrollIntoViewIfNeeded();
 }
 
@@ -40,7 +39,7 @@ test.describe('the agent replay', () => {
 	test.use({ reducedMotion: 'no-preference' });
 
 	test('types the prompt, streams the source and shows the real component', async ({ page }) => {
-		await example(page, 'Agent session');
+		await page.goto('/');
 		const replay = page.locator('.replay');
 		await expect(replay.getByText('svelte-check: 0 errors')).toBeVisible({ timeout: 15_000 });
 		await expect(replay.getByRole('region', { name: 'Traffic.svelte' })).toContainText(
@@ -54,7 +53,7 @@ test.describe('the agent replay', () => {
 	});
 
 	test('switching the example rebuilds it', async ({ page }) => {
-		await example(page, 'Agent session');
+		await page.goto('/');
 		await page
 			.getByRole('radiogroup', { name: 'Example' })
 			.getByRole('radio', { name: 'Deploy' })
@@ -66,17 +65,17 @@ test.describe('the agent replay', () => {
 		).toBeVisible();
 	});
 
-	// An endless animation keeps the browser redrawing the replay, which made scrolling past it slow.
+	// An endless animation keeps the browser redrawing the hero, which made scrolling past it slow.
 	test('leaves the replay still once it has played', async ({ page }) => {
-		await example(page, 'Agent session');
+		await page.goto('/');
 		// Once hydrated, the replay starts over; every step is done when it ends.
 		const replay = page.locator('.replay[data-live]');
 		await expect(replay).toBeVisible();
-		await expect(replay.locator('.replay__step[data-state="done"]')).toHaveCount(4, {
+		await expect(replay.locator('.replay__step[data-state="done"]')).toHaveCount(6, {
 			timeout: 15_000
 		});
 		const running = await page.evaluate(() => {
-			const hero = document.querySelector('.examples');
+			const hero = document.querySelector('.hero');
 			return document
 				.getAnimations()
 				.filter((animation) => animation.playState === 'running')
@@ -90,7 +89,7 @@ test.describe('the agent replay', () => {
 
 test('reduced motion shows the finished replay at once', async ({ page }) => {
 	await page.emulateMedia({ reducedMotion: 'reduce' });
-	await example(page, 'Agent session');
+	await page.goto('/');
 	const replay = page.locator('.replay');
 	await expect(replay.getByText('svelte-check: 0 errors')).toBeVisible();
 	const lines = await replay.locator('.replay__line').count();
@@ -100,7 +99,7 @@ test('reduced motion shows the finished replay at once', async ({ page }) => {
 });
 
 test('the replay preview switches between light and dark', async ({ page }) => {
-	await example(page, 'Agent session');
+	await page.goto('/');
 	const frame = page.locator('.replay__frame');
 	await expect(frame).toHaveAttribute('data-sv-theme', 'monolith-light');
 	await page
@@ -112,13 +111,20 @@ test('the replay preview switches between light and dark', async ({ page }) => {
 	await expect(page.locator('html')).toHaveAttribute('data-sv-theme', 'system');
 });
 
-test('a theme pack previews the same card and can theme the whole site', async ({ page }) => {
+test('the workbench restyles the running app and can theme the whole site', async ({ page }) => {
 	await page.goto('/');
+	const frame = page.locator('.examples__frame');
+	await frame.scrollIntoViewIfNeeded();
+	await expect(frame).toHaveAttribute('data-sv-theme', 'monolith-dark');
 	await page
-		.getByRole('radiogroup', { name: 'Theme pack' })
+		.getByRole('radiogroup', { name: 'App theme pack' })
 		.getByRole('radio', { name: 'Heritage' })
 		.click();
-	await expect(page.locator('.landing-pack')).toHaveAttribute('data-sv-theme', 'heritage-light');
+	await page
+		.getByRole('radiogroup', { name: 'App mode' })
+		.getByRole('radio', { name: 'Light' })
+		.click();
+	await expect(frame).toHaveAttribute('data-sv-theme', 'heritage-light');
 	await page.getByRole('button', { name: 'Use Heritage on this site' }).click();
 	await expect(page.locator('html')).toHaveAttribute('data-sv-theme', 'heritage-light');
 });
@@ -185,4 +191,19 @@ test('sections below the fold come in as they are reached, the first screen neve
 	await join.scrollIntoViewIfNeeded();
 	await expect(join).toHaveAttribute('data-revealed', '');
 	await expect(join).toHaveCSS('opacity', '1');
+});
+
+test('the inbox example opens, archives and undoes', async ({ page }) => {
+	await example(page, 'Inbox');
+	const messages = page.getByRole('navigation', { name: 'Messages' });
+	await messages.getByRole('button', { name: /Sara Haddad/ }).click();
+	await expect(page.getByRole('heading', { name: 'Feedback from Northwind' })).toBeVisible();
+	await page.getByRole('button', { name: 'Archive' }).click();
+	await expect(messages.getByRole('button', { name: /Sara Haddad/ })).toHaveCount(0);
+	await page
+		.getByRole('listitem')
+		.filter({ hasText: 'Conversation archived' })
+		.getByRole('button', { name: 'Undo' })
+		.click();
+	await expect(messages.getByRole('button', { name: /Sara Haddad/ })).toBeVisible();
 });

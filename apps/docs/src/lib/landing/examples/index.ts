@@ -22,7 +22,14 @@ export interface Example {
 	picks: string;
 	component: Component;
 	source: string;
+	/**
+	 * The slip the agent makes on its first try and the type error that names the fix: the
+	 * literal unions list the valid values, so one read of the error is enough.
+	 */
+	slip: { wrote: string; error: string; fix: string };
 }
+
+const list = (values: readonly string[]) => values.map((value) => `"${value}"`).join(' | ');
 
 export const EXAMPLES: readonly Example[] = [
 	{
@@ -33,7 +40,12 @@ export const EXAMPLES: readonly Example[] = [
 			'Build a traffic card: this week’s visitors, the change from last week, a period switcher and the top three channels. Make it feel premium.',
 		picks: 'Card, Chip, SegmentedControl, List, Avatar',
 		component: Traffic,
-		source: trafficSource
+		source: trafficSource,
+		slip: {
+			wrote: 'color="green"',
+			error: `Type '"green"' is not assignable to type ${list(['primary', 'success', 'warning', 'error', 'info', 'up', 'down', 'neutral'])}.`,
+			fix: 'color="up"'
+		}
 	},
 	{
 		id: 'invite',
@@ -43,7 +55,12 @@ export const EXAMPLES: readonly Example[] = [
 			'Make a card to invite teammates: who is on the team with their roles, a note that invites expire, and a send button.',
 		picks: 'Card, List, Avatar, Chip, Alert, Button',
 		component: Invite,
-		source: inviteSource
+		source: inviteSource,
+		slip: {
+			wrote: 'variant="outline"',
+			error: `Type '"outline"' is not assignable to type ${list(['elevated', 'flat', 'tonal', 'outlined', 'text', 'plain'])}.`,
+			fix: 'variant="outlined"'
+		}
 	},
 	{
 		id: 'deploy',
@@ -53,6 +70,11 @@ export const EXAMPLES: readonly Example[] = [
 			'Show the production deployment: live status, rollout progress, the checks that passed, and buttons to promote or roll back.',
 		picks: 'Card, Tabs, ProgressLinear, List, Icon, Alert',
 		component: Deploy,
-		source: deploySource
+		source: deploySource,
+		slip: {
+			wrote: 'density="tight"',
+			error: `Type '"tight"' is not assignable to type ${list(['dense', 'compact', 'default', 'comfortable'])}.`,
+			fix: 'density="compact"'
+		}
 	}
 ];

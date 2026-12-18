@@ -1,20 +1,17 @@
 /*
- * Landing page: neutral, hairline surfaces that follow the active theme through --sv-* tokens.
- * Svelte orange is an accent, never a fill on a large area. Nothing marks a state with a bar at
- * its start edge: a state is a wash or a colour. Motion is transform and opacity only.
+ * Landing page: dark-first with a voice. Bevelled glass surfaces over soft coloured light, big
+ * type, each section a showcase; it follows the active theme through --sv-* tokens, light
+ * included. Colour lives in light and accents, never as a large flat fill. Nothing marks a state
+ * with a bar at its start edge. Motion is transform and opacity only.
  */
 
 .landing {
 	--landing-width: 76rem;
 	display: grid;
+	/* The section lights spill past the edges; they must never widen the page. */
+	overflow-x: clip;
 	gap: var(--sv-space-89);
 	padding-block-end: var(--sv-space-55);
-}
-
-/* The hero and the examples under it read as one opening. */
-.landing-top {
-	display: grid;
-	min-inline-size: 0;
 }
 
 .landing-wrap {
@@ -78,47 +75,8 @@
 	text-wrap: pretty;
 }
 
-/* Bento: twelve columns on a wide screen, one below. Cells say how many they span. */
-
-.landing-bento {
-	display: grid;
-	grid-template-columns: minmax(0, 1fr);
-	gap: var(--sv-space-13);
-}
-
-@media (min-width: 64rem) {
-	.landing-bento {
-		grid-template-columns: repeat(12, minmax(0, 1fr));
-	}
-
-	.landing-span-4 {
-		grid-column: span 4;
-	}
-
-	.landing-span-5 {
-		grid-column: span 5;
-	}
-
-	.landing-span-6 {
-		grid-column: span 6;
-	}
-
-	.landing-span-7 {
-		grid-column: span 7;
-	}
-
-	.landing-span-8 {
-		grid-column: span 8;
-	}
-
-	.landing-span-12 {
-		grid-column: span 12;
-	}
-}
-
 .landing-card {
 	display: grid;
-	grid-template-rows: auto 1fr;
 	min-inline-size: 0;
 	margin: 0;
 	overflow: hidden;
@@ -135,60 +93,6 @@
 	.landing-card:hover {
 		border-color: var(--sv-color-border);
 	}
-}
-
-/* The picture of a card: a sunken panel with the live thing in it. */
-.landing-card__visual {
-	position: relative;
-	display: grid;
-	align-content: center;
-	gap: var(--sv-space-13);
-	min-inline-size: 0;
-	min-block-size: 13rem;
-	padding: var(--sv-space-21);
-	border-block-end: var(--sv-hairline) solid var(--sv-color-border-soft);
-	background-color: var(--sv-color-background);
-}
-
-/* A dotted ground behind the picture, fading to the edges. */
-.landing-card__visual::before {
-	content: '';
-	position: absolute;
-	inset: 0;
-	z-index: 0;
-	background-image: radial-gradient(var(--sv-color-border) 1px, transparent 0);
-	background-size: 13px 13px;
-	mask-image: radial-gradient(ellipse at center, black 20%, transparent 78%);
-	pointer-events: none;
-}
-
-.landing-card__visual > * {
-	position: relative;
-	z-index: 1;
-	min-inline-size: 0;
-}
-
-.landing-card__body {
-	display: grid;
-	align-content: start;
-	gap: var(--sv-space-5);
-	padding: var(--sv-space-21);
-}
-
-.landing-card h3 {
-	font: var(--sv-weight-semibold) var(--sv-text-md) / var(--sv-leading-snug) var(--sv-font-ui);
-}
-
-.landing-card p {
-	color: var(--sv-color-text-muted);
-	font-size: var(--sv-text-sm);
-	text-wrap: pretty;
-}
-
-.landing-mono {
-	color: var(--sv-color-text-subtle);
-	font: var(--sv-text-xs) / 1.5 var(--sv-font-data);
-	overflow-wrap: anywhere;
 }
 
 /* Built for agents */
@@ -253,71 +157,101 @@
 	font: var(--sv-text-xs) / 1.4 var(--sv-font-data);
 }
 
-/* Figures */
+/* Proof: five bevelled figures over a slow ribbon of component names. */
+
+.landing-proof {
+	display: grid;
+	gap: var(--sv-space-21);
+}
 
 .landing-stats {
 	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+	gap: var(--sv-space-8);
 	margin: 0;
-	border-block: var(--sv-hairline) solid var(--sv-color-border-soft);
 }
 
 .landing-stats div {
 	display: grid;
 	gap: var(--sv-space-5);
-	padding: var(--sv-space-21) var(--sv-space-21) var(--sv-space-21) 0;
+	padding: var(--sv-space-21);
+	border: var(--sv-hairline) solid var(--sv-color-border-soft);
+	border-radius: var(--sv-radius-lg);
+	background: linear-gradient(
+		180deg,
+		color-mix(in oklch, var(--sv-color-surface-raised) 90%, transparent),
+		color-mix(in oklch, var(--sv-color-surface) 70%, transparent)
+	);
+	box-shadow:
+		inset 0 1px 0 oklch(1 0 0 / 0.08),
+		inset 0 -1px 0 oklch(0 0 0 / 0.16);
 }
 
 .landing-stats dt {
 	order: 2;
 	color: var(--sv-color-text-muted);
-	font-size: var(--sv-text-sm);
+	font-size: var(--sv-text-xs);
 }
 
 .landing-stats dd {
 	margin: 0;
-	font: var(--sv-weight-display) var(--sv-text-headline) / 1 var(--sv-font-display);
+	font: var(--sv-weight-display) calc(var(--sv-text-headline) * 1.272) / 1 var(--sv-font-display);
 	letter-spacing: var(--sv-tracking-display);
 	font-variant-numeric: tabular-nums;
 }
 
-/* Theming */
-
-.landing-theming__stage {
-	padding: var(--sv-space-34);
+.landing-stats div:first-child dd {
+	color: var(--brand-orange);
 }
 
-.landing-pack {
-	display: grid;
-	inline-size: 100%;
-	max-inline-size: 30rem;
-	margin-inline: auto;
-	padding: var(--sv-space-13);
-	border: var(--sv-hairline) solid var(--sv-color-border-soft);
-	border-radius: var(--sv-radius-xl);
-	box-shadow: var(--sv-shadow);
+.landing-ribbon {
+	overflow: hidden;
+	mask-image: linear-gradient(to right, transparent, black 13%, black 87%, transparent);
+	color: var(--sv-color-text-subtle);
+	font: var(--sv-weight-medium) var(--sv-text-sm) / 1 var(--sv-font-ui);
 }
 
-.landing-theming__controls {
-	align-content: center;
-	justify-items: start;
-	gap: var(--sv-space-13);
+.landing-ribbon__track {
+	display: flex;
+	inline-size: max-content;
 }
 
-@media (min-width: 64rem) {
-	.landing-theming {
-		grid-template-rows: none;
-		grid-template-columns: minmax(0, 1.618fr) minmax(0, 1fr);
+.landing-ribbon__set {
+	display: flex;
+	gap: var(--sv-space-34);
+	padding-inline-end: var(--sv-space-34);
+}
+
+.landing-ribbon__set span::before {
+	content: '';
+	display: inline-block;
+	inline-size: 0.375rem;
+	block-size: 0.375rem;
+	margin-inline-end: var(--sv-space-13);
+	border-radius: 1px;
+	background-color: color-mix(in oklch, var(--brand-orange) 70%, transparent);
+	transform: translateY(-0.1em) skewX(-10deg);
+}
+
+/* Half the track is one full set, so moving by half loops without a seam. */
+@media (prefers-reduced-motion: no-preference) {
+	.landing-ribbon__track {
+		animation: landing-ribbon 89s linear infinite;
 	}
 
-	.landing-theming__stage {
-		border-block-end: 0;
-		border-inline-end: var(--sv-hairline) solid var(--sv-color-border-soft);
+	.landing-ribbon:hover .landing-ribbon__track {
+		animation-play-state: paused;
 	}
+}
 
-	.landing-theming__controls {
-		padding: var(--sv-space-34);
+@keyframes landing-ribbon {
+	to {
+		transform: translateX(-50%);
 	}
+}
+
+[dir='rtl'] .landing-ribbon__track {
+	animation-direction: reverse;
 }
 
 .landing-scroll {
@@ -331,36 +265,7 @@
 	max-inline-size: none;
 }
 
-/* Try it */
-
-.landing-prompt {
-	grid-template-rows: none;
-}
-
-.landing-prompt__bar {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	padding: var(--sv-space-8) var(--sv-space-8) var(--sv-space-8) var(--sv-space-21);
-	border-block-end: var(--sv-hairline) solid var(--sv-color-border-soft);
-	background-color: var(--sv-color-background);
-}
-
-.landing-prompt p {
-	padding: var(--sv-space-21);
-	color: var(--sv-color-text);
-	font: var(--sv-text-sm) / 1.7 var(--sv-font-data);
-}
-
-.landing-try__links {
-	display: flex;
-	flex-wrap: wrap;
-	gap: var(--sv-space-5) var(--sv-space-21);
-	color: var(--sv-color-text-muted);
-	font-size: var(--sv-text-sm);
-}
-
-/* Join */
+/* Join: the mark, lit, and the way in. */
 
 .landing-join {
 	position: relative;
@@ -371,18 +276,82 @@
 	overflow: hidden;
 	padding: var(--sv-space-89) var(--sv-space-34);
 	border: var(--sv-hairline) solid var(--sv-color-border-soft);
-	border-radius: var(--sv-radius-xl);
-	background-color: var(--sv-color-surface);
+	border-radius: calc(var(--sv-radius-xl) + 10px);
+	background-color: color-mix(in oklch, var(--sv-color-surface) 60%, transparent);
+	box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.08);
 	text-align: center;
 }
 
+.landing-join__glow {
+	position: absolute;
+	inset: -20% 15% auto;
+	z-index: -2;
+	block-size: 80%;
+	border-radius: 50%;
+	background: radial-gradient(
+		closest-side,
+		color-mix(in oklch, var(--brand-orange) 34%, transparent),
+		transparent
+	);
+	pointer-events: none;
+}
+
 .landing-join .hero__grid {
-	mask-image: radial-gradient(ellipse 60% 70% at 50% 50%, black 10%, transparent 70%);
+	mask-image: radial-gradient(ellipse 60% 70% at 50% 40%, black 10%, transparent 70%);
+}
+
+/* The symbol on a bevelled tile, with a light that sweeps across it once it is seen. */
+.landing-join__mark {
+	position: relative;
+	display: grid;
+	place-items: center;
+	inline-size: 6.854rem;
+	block-size: 6.854rem;
+	overflow: hidden;
+	border-radius: 1.618rem;
+	background: linear-gradient(160deg, oklch(0.28 0.02 50), oklch(0.16 0.01 50));
+	box-shadow:
+		inset 0 1px 0 oklch(1 0 0 / 0.18),
+		inset 0 -2px 0 oklch(0 0 0 / 0.4),
+		0 21px 55px -13px color-mix(in oklch, var(--brand-orange) 55%, transparent);
+}
+
+.landing-join__mark .brand-logo__mark {
+	inline-size: 3.618rem;
+	block-size: 3.618rem;
+}
+
+.landing-join__mark::after {
+	content: '';
+	position: absolute;
+	inset: -50% auto -50% -60%;
+	inline-size: 40%;
+	background: linear-gradient(90deg, transparent, oklch(1 0 0 / 0.28), transparent);
+	opacity: 0;
+	transform: translateX(0) rotate(20deg);
+	pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.landing-join[data-revealed] .landing-join__mark::after,
+	.landing-join:hover .landing-join__mark::after {
+		animation: landing-shine 1597ms var(--sv-ease) 377ms;
+	}
+}
+
+@keyframes landing-shine {
+	from {
+		opacity: 1;
+		transform: translateX(0) rotate(20deg);
+	}
+	to {
+		opacity: 1;
+		transform: translateX(520%) rotate(20deg);
+	}
 }
 
 .landing-join h2 {
-	font: var(--sv-weight-display) var(--sv-text-headline) / var(--sv-leading-tight)
-		var(--sv-font-display);
+	font: var(--sv-weight-display) var(--sv-text-display) / 1.05 var(--sv-font-display);
 	letter-spacing: var(--sv-tracking-display);
 	text-wrap: balance;
 }
@@ -393,8 +362,152 @@
 	text-wrap: pretty;
 }
 
+.landing-join__install {
+	padding: var(--sv-space-8) var(--sv-space-13);
+	border: var(--sv-hairline) solid var(--sv-color-border-soft);
+	border-radius: var(--sv-radius-md);
+	background-color: var(--sv-color-surface-raised);
+	font: var(--sv-text-sm) / 1 var(--sv-font-data);
+}
+
+.landing-join__install span {
+	color: var(--brand-orange);
+}
+
 .landing-join .hero__actions {
 	justify-content: center;
+}
+
+/* Chapters: one idea each, text beside a glass card on its own light, alternating sides. */
+
+.chapters {
+	gap: var(--sv-space-89);
+}
+
+.chapter {
+	--chapter-light: var(--brand-orange);
+	position: relative;
+	display: grid;
+	gap: var(--sv-space-34);
+	align-items: center;
+}
+
+.chapter::before {
+	content: '';
+	position: absolute;
+	inset: -15% -5%;
+	z-index: -1;
+	background: radial-gradient(
+		closest-side,
+		color-mix(in oklch, var(--chapter-light) 22%, transparent),
+		transparent
+	);
+	pointer-events: none;
+}
+
+@media (min-width: 64rem) {
+	.chapter {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.272fr);
+		gap: var(--sv-space-55);
+	}
+
+	.chapter::before {
+		inset: -25% -10% -25% 30%;
+	}
+
+	.chapter--flip {
+		grid-template-columns: minmax(0, 1.272fr) minmax(0, 1fr);
+	}
+
+	.chapter--flip .chapter__text {
+		order: 2;
+	}
+
+	.chapter--flip::before {
+		inset: -25% 30% -25% -10%;
+	}
+}
+
+.chapter__text {
+	display: grid;
+	gap: var(--sv-space-13);
+	align-content: center;
+}
+
+.chapter__number {
+	color: var(--chapter-light);
+	font: var(--sv-weight-medium) var(--sv-text-sm) / 1 var(--sv-font-data);
+	letter-spacing: 0.08em;
+}
+
+.chapter h3 {
+	font: var(--sv-weight-display) var(--sv-text-headline) / 1.1 var(--sv-font-display);
+	letter-spacing: var(--sv-tracking-display);
+	text-wrap: balance;
+}
+
+.chapter__text p {
+	max-inline-size: 46ch;
+	color: var(--sv-color-text-muted);
+	font-size: var(--sv-text-lg);
+	line-height: var(--sv-leading-normal);
+	text-wrap: pretty;
+}
+
+.chapter__visual {
+	gap: var(--sv-space-13);
+	padding: var(--sv-space-21);
+	border-color: color-mix(in oklch, var(--chapter-light) 22%, var(--sv-color-border-soft));
+	background-color: color-mix(in oklch, var(--sv-color-surface) 72%, transparent);
+	box-shadow:
+		inset 0 1px 0 oklch(1 0 0 / 0.1),
+		inset 0 -1px 0 oklch(0 0 0 / 0.2),
+		0 34px 89px -34px color-mix(in oklch, var(--chapter-light) 45%, transparent);
+	-webkit-backdrop-filter: blur(24px) saturate(1.4);
+	backdrop-filter: blur(24px) saturate(1.4);
+}
+
+/* Keycaps that go down while their key is held in the demo beside them. */
+.chapter__caps {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--sv-space-8);
+}
+
+.keycap {
+	display: grid;
+	place-items: center;
+	min-inline-size: 2.75rem;
+	block-size: 2.75rem;
+	padding-inline: var(--sv-space-8);
+	border: var(--sv-hairline) solid var(--sv-color-border);
+	border-radius: 0.625rem;
+	background: linear-gradient(180deg, var(--sv-color-surface-raised), var(--sv-color-surface));
+	box-shadow:
+		inset 0 1px 0 oklch(1 0 0 / 0.14),
+		inset 0 -3px 0 oklch(0 0 0 / 0.25),
+		0 2px 3px oklch(0 0 0 / 0.2);
+	color: var(--sv-color-text-muted);
+	font: var(--sv-weight-medium) var(--sv-text-sm) / 1 var(--sv-font-ui);
+	transition:
+		transform 89ms var(--sv-ease),
+		color 89ms var(--sv-ease),
+		border-color 89ms var(--sv-ease);
+}
+
+.keycap--wide {
+	min-inline-size: 4.5rem;
+}
+
+.keycap.is-down {
+	border-color: var(--chapter-light);
+	color: var(--sv-color-text);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.keycap.is-down {
+		transform: translateY(2px);
+	}
 }
 
 /* Motion */

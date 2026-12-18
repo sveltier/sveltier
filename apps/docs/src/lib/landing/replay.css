@@ -156,6 +156,7 @@
 }
 
 .replay__code {
+	position: relative;
 	display: grid;
 	grid-template-rows: auto minmax(0, 1fr);
 	min-inline-size: 0;
@@ -163,6 +164,45 @@
 	border: var(--sv-hairline) solid var(--sv-color-border-soft);
 	border-radius: 0.8125rem;
 	background-color: var(--sv-color-background);
+}
+
+/*
+ * The failed type-check, over the foot of the source: the error names every valid value, which is
+ * what lets the agent fix it in one step. In, then out once the fix lands.
+ */
+.replay__error {
+	position: absolute;
+	inset-inline: 8px;
+	inset-block-end: 8px;
+	z-index: 1;
+	padding: 8px 11px;
+	border: var(--sv-hairline) solid color-mix(in oklch, var(--sv-color-error) 55%, transparent);
+	border-radius: 0.5rem;
+	background-color: color-mix(in oklch, var(--sv-color-error) 16%, var(--sv-color-background));
+	box-shadow: 0 13px 34px -13px oklch(0 0 0 / 0.6);
+	color: color-mix(in oklch, var(--brand-paper) 88%, transparent);
+	font: var(--sv-text-label) / 1.5 var(--sv-font-data);
+	opacity: 0;
+	transform: translateY(8px);
+	transition:
+		opacity 233ms var(--sv-ease),
+		transform 233ms var(--sv-ease);
+	pointer-events: none;
+}
+
+.replay__error b {
+	color: var(--sv-color-error);
+}
+
+.replay__error.is-shown {
+	opacity: 1;
+	transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.replay__error {
+		transform: none;
+	}
 }
 
 .replay__file {

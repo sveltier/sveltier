@@ -1,9 +1,13 @@
 <script lang="ts">
-	// The opening, centred: what Sveltier is and where to start. The examples under it show it.
+	// The opening: what Sveltier is and where to start, beside a tilted glass window where an agent
+	// builds a component, trips on a type error that lists the valid values, and fixes it.
 	import { resolve } from '$app/paths';
-	import { Button, Icon } from '@sveltier/ui';
+	import { Button, Icon, ThemeProvider } from '@sveltier/ui';
 	import { pageHref } from '#lib/docs/href.js';
+	import AgentReplay from './AgentReplay.svelte';
 	import './hero.css';
+
+	const AGENTS = ['Claude Code', 'Cursor', 'Codex', 'Copilot'];
 
 	const INSTALL = 'pnpm add @sveltier/ui';
 	const ARROW = 'M8.6 7.4 10 6l6 6-6 6-1.4-1.4 4.6-4.6z';
@@ -25,6 +29,7 @@
 </script>
 
 <section class="hero" aria-labelledby="hero-title">
+	<div class="hero__glow" aria-hidden="true"><i></i><i></i><i></i></div>
 	<div class="hero__grid" aria-hidden="true"></div>
 	<div class="hero__inner">
 		<div class="hero__copy">
@@ -43,11 +48,10 @@
 			</h1>
 			<p class="hero__lede">
 				The Svelte 5 UI framework for coding agents. One typed vocabulary they cannot misuse, docs
-				generated from the types they read, and errors that tell them the fix. What they build comes
-				out accessible, consistent and polished.
+				generated from the types they read, and errors that tell them the fix.
 			</p>
 			<div class="hero__actions">
-				<Button href={resolve('getting-started/installation')} variant="flat">
+				<Button href={resolve('getting-started/installation')} variant="flat" size="lg">
 					Get started
 					{#snippet append()}<Icon path={ARROW} />{/snippet}
 				</Button>
@@ -56,6 +60,7 @@
 					rel="external"
 					variant="outlined"
 					color="neutral"
+					size="lg"
 				>
 					GitHub
 				</Button>
@@ -77,6 +82,22 @@
 					<Icon path={copied ? CHECK : COPY} size="xs" />
 				</button>
 			</div>
+			<p class="hero__agents">
+				<span>Works with</span>
+				{#each AGENTS as agent (agent)}<kbd>{agent}</kbd>{/each}
+			</p>
+		</div>
+
+		<div class="hero__stage">
+			<div class="hero__window">
+				<ThemeProvider theme="monolith-dark" class="hero__replay">
+					<AgentReplay />
+				</ThemeProvider>
+			</div>
+			<p class="hero__note">
+				A scripted replay: no model runs in your browser. The preview is the real component
+				rendering the code beside it.
+			</p>
 		</div>
 	</div>
 </section>
