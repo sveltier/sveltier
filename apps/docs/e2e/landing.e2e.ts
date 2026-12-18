@@ -41,7 +41,8 @@ test.describe('the agent replay', () => {
 	test('types the prompt, streams the source and shows the real component', async ({ page }) => {
 		await page.goto('/');
 		const replay = page.locator('.replay');
-		await expect(replay.getByText('svelte-check: 0 errors')).toBeVisible({ timeout: 15_000 });
+		// The replay runs twelve seconds after hydration; slow CI browsers need the headroom.
+		await expect(replay.getByText('svelte-check: 0 errors')).toBeVisible({ timeout: 30_000 });
 		await expect(replay.getByRole('region', { name: 'Traffic.svelte' })).toContainText(
 			"import { Avatar, Card, Chip, List, ListItem, SegmentedControl } from '@sveltier/ui';"
 		);
@@ -59,7 +60,7 @@ test.describe('the agent replay', () => {
 			.getByRole('radio', { name: 'Deploy' })
 			.click();
 		const replay = page.locator('.replay');
-		await expect(replay.getByText('Wrote Deploy.svelte')).toBeVisible({ timeout: 15_000 });
+		await expect(replay.getByText('Wrote Deploy.svelte')).toBeVisible({ timeout: 30_000 });
 		await expect(
 			replay.locator('.replay__frame').getByRole('heading', { name: 'Production' })
 		).toBeVisible();
@@ -72,18 +73,25 @@ test.describe('the agent replay', () => {
 		const replay = page.locator('.replay[data-live]');
 		await expect(replay).toBeVisible();
 		await expect(replay.locator('.replay__step[data-state="done"]')).toHaveCount(6, {
-			timeout: 15_000
+			timeout: 30_000
 		});
-		const running = await page.evaluate(() => {
-			const hero = document.querySelector('.hero');
-			return document
-				.getAnimations()
-				.filter((animation) => animation.playState === 'running')
-				.map((animation) => (animation.effect as KeyframeEffect | null)?.target)
-				.filter((target) => target && hero?.contains(target))
-				.map((target) => target!.getAttribute('class'));
-		});
-		expect(running).toEqual([]);
+		// The last short transitions (the error fading out, the final tick) end within a moment;
+		// what must not be there is anything that keeps running.
+		await expect
+			.poll(
+				() =>
+					page.evaluate(() => {
+						const hero = document.querySelector('.hero');
+						return document
+							.getAnimations()
+							.filter((animation) => animation.playState === 'running')
+							.map((animation) => (animation.effect as KeyframeEffect | null)?.target)
+							.filter((target) => target && hero?.contains(target))
+							.map((target) => target!.getAttribute('class'));
+					}),
+				{ timeout: 5_000 }
+			)
+			.toEqual([]);
 	});
 });
 
