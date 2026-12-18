@@ -1,5 +1,11 @@
 # @sveltier/ui
 
+## 0.1.7
+
+### Patch Changes
+
+- 130e393: A current Table row (`aria-current` from `rowAttributes`) is marked by a wash of the table's colour alone, with no bar at its start. The neutral hover wash stays apart from it by hue.
+
 ## 0.1.6
 
 ### Patch Changes
