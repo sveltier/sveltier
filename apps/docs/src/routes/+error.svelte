@@ -9,7 +9,7 @@
 	<title>{missing ? 'Page not found' : 'Something went wrong'} · Sveltier</title>
 </svelte:head>
 
-<main class="docs-wrap docs-error" id="main">
+<div class="docs-wrap docs-error">
 	<p class="docs-label">Error {page.status}</p>
 	<h1>{missing ? 'This page does not exist' : 'Something went wrong'}</h1>
 	<p class="docs-lede">
@@ -21,4 +21,4 @@
 		<a class="docs-button docs-button--primary" href={resolve('/')}>Home</a>
 		<a class="docs-button" href={resolve('getting-started/installation')}>Installation</a>
 	</div>
-</main>
+</div>

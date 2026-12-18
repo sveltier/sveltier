@@ -30,7 +30,7 @@
 	<meta name="twitter:image" content={socialCard} />
 </svelte:head>
 
-<main class="landing" id="main" {@attach reveal} {@attach spotlight}>
+<div class="landing" {@attach reveal} {@attach spotlight}>
 	<Hero />
 	<div class="landing-wrap">
 		<Stats />
@@ -65,4 +65,4 @@
 			>
 		</footer>
 	</div>
-</main>
+</div>

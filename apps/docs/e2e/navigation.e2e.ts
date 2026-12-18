@@ -53,24 +53,24 @@ test.describe('on a phone', () => {
 
 	test('the menu button opens and closes the navigation', async ({ page }) => {
 		await page.goto('/theming');
-		const menu = page.getByRole('button', { name: 'Open navigation' });
+		await expect(page.locator('html')).toHaveAttribute('data-sv-theme', /.+/);
+		const menu = page.getByRole('button', { name: 'Navigation' });
 		const sidebar = page.getByRole('navigation', { name: 'Documentation' });
 		await expect(sidebar).toBeHidden();
 
 		await menu.click();
 		await expect(sidebar).toBeVisible();
-		// The drawer sits below the app bar and fills the rest of the screen.
-		const bar = await page.locator('.docs-bar').boundingBox();
-		const drawer = await sidebar.boundingBox();
-		expect(drawer!.y).toBeGreaterThanOrEqual(bar!.y + bar!.height - 1);
+		await expect(menu).toHaveAttribute('aria-expanded', 'true');
+		// The drawer runs the height of the screen, and its list scrolls to the last page.
+		const drawer = await page.getByRole('dialog', { name: 'Navigation' }).boundingBox();
 		expect(drawer!.y + drawer!.height).toBeCloseTo(844, 0);
-		await expect(page.getByRole('button', { name: 'Close navigation' }).first()).toHaveAttribute(
-			'aria-expanded',
-			'true'
-		);
+		const last = sidebar.getByRole('link').last();
+		await last.scrollIntoViewIfNeeded();
+		await expect(last).toBeInViewport();
 
 		await page.keyboard.press('Escape');
 		await expect(sidebar).toBeHidden();
+		await expect(menu).toBeFocused();
 
 		await menu.click();
 		await sidebar.getByRole('link', { name: 'Colours' }).click();

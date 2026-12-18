@@ -71,22 +71,6 @@ a:not([class*='sv-']) {
 	white-space: nowrap;
 }
 
-.docs-skip {
-	position: absolute;
-	inset-inline-start: var(--sv-space-13);
-	inset-block-start: var(--sv-space-8);
-	z-index: 50;
-	padding: var(--sv-space-8) var(--sv-space-13);
-	border-radius: var(--sv-radius-md);
-	background-color: var(--sv-color-primary);
-	color: var(--sv-on-primary);
-	transform: translateY(-200%);
-}
-
-.docs-skip:focus-visible {
-	transform: none;
-}
-
 .docs-wrap {
 	width: 100%;
 	max-width: 68.54rem; /* 10φ⁴ */
@@ -294,30 +278,18 @@ a:not([class*='sv-']) {
 	background-color: var(--ink);
 }
 
-/* App bar */
+/* App bar: the library's AppBar, frosted over the page, a little taller than its default. */
+
+.docs-shell {
+	--sv-app-bar-height: var(--docs-bar-height);
+}
 
 .docs-bar {
-	position: sticky;
-	inset-block-start: 0;
 	z-index: 30;
+	gap: var(--sv-space-21);
 	background-color: color-mix(in oklch, var(--sv-color-background) 88%, transparent);
 	-webkit-backdrop-filter: blur(13px);
 	backdrop-filter: blur(13px);
-	border-block-end: var(--sv-hairline) solid var(--sv-color-border-soft);
-}
-
-.docs-bar__inner {
-	display: flex;
-	align-items: center;
-	gap: var(--sv-space-21);
-	min-block-size: var(--docs-bar-height);
-	max-inline-size: var(--docs-max-width);
-	margin-inline: auto;
-	padding-inline: var(--sv-space-13);
-}
-
-.docs-bar__menu {
-	display: none;
 }
 
 .docs-brand {
@@ -358,28 +330,8 @@ a:not([class*='sv-']) {
 	fill: currentColor;
 }
 
-.docs-bar__nav {
-	display: flex;
-	gap: var(--sv-space-5);
+.docs-bar .sv-app-bar__nav {
 	margin-inline-end: auto;
-	font-size: var(--sv-text-sm);
-}
-
-.docs-bar__nav a {
-	padding: var(--sv-space-5) var(--sv-space-13);
-	border-radius: var(--sv-radius-md);
-	color: var(--sv-color-text-muted);
-	text-decoration: none;
-	transition: color var(--sv-duration-normal) var(--sv-ease);
-}
-
-.docs-bar__nav a:hover,
-.docs-bar__nav a[aria-current='page'] {
-	color: var(--sv-color-text);
-}
-
-.docs-bar__nav a[aria-current='page'] {
-	background-color: var(--sv-color-surface-raised);
 }
 
 .docs-bar__controls {
@@ -388,24 +340,25 @@ a:not([class*='sv-']) {
 	gap: var(--sv-space-8);
 }
 
-/* Docs layout: sidebar, content, table of contents */
+/* Docs layout: the library's drawer, then the content and the table of contents in Main */
+
+.docs-shell {
+	--sv-navigation-drawer-width: var(--docs-sidebar-width);
+}
 
 .docs-layout {
 	display: grid;
-	grid-template-columns: var(--docs-sidebar-width) minmax(0, 1fr) var(--docs-toc-width);
+	grid-template-columns: minmax(0, 1fr) var(--docs-toc-width);
 	gap: var(--sv-space-34);
-	max-width: var(--docs-max-width);
+	max-width: calc(var(--docs-max-width) - var(--docs-sidebar-width));
 	margin-inline: auto;
-	padding-inline: var(--sv-space-13);
+	padding-inline: var(--sv-space-34) var(--sv-space-13);
 }
 
-.docs-sidebar {
-	position: sticky;
-	inset-block-start: var(--docs-bar-height);
-	align-self: start;
-	max-block-size: calc(100vh - var(--docs-bar-height));
+.docs-sidebar .sv-navigation-drawer__content,
+.docs-sidebar .sv-navigation-drawer__modal {
 	overflow-y: auto;
-	padding-block: var(--sv-space-34);
+	padding: var(--sv-space-21) var(--sv-space-8) var(--sv-space-34);
 	overscroll-behavior: contain;
 }
 
@@ -414,8 +367,8 @@ a:not([class*='sv-']) {
 }
 
 .docs-sidebar__title {
-	margin-block-end: var(--sv-space-8);
-	padding-inline: var(--sv-space-8);
+	margin-block-end: var(--sv-space-5);
+	padding-inline: var(--sv-space-13);
 	font-family: var(--sv-font-ui);
 	font-size: var(--sv-label-size);
 	font-weight: var(--sv-weight-semibold);
@@ -424,34 +377,10 @@ a:not([class*='sv-']) {
 	color: var(--sv-color-text);
 }
 
-.docs-sidebar ul,
 .docs-toc ul {
 	margin: 0;
 	padding: 0;
 	list-style: none;
-}
-
-.docs-sidebar a {
-	display: block;
-	padding: var(--sv-space-5) var(--sv-space-13);
-	border-radius: var(--sv-radius-md);
-	font-size: var(--sv-text-sm);
-	color: var(--sv-color-text-muted);
-	text-decoration: none;
-	transition:
-		color var(--sv-duration-fast) var(--sv-ease),
-		background-color var(--sv-duration-fast) var(--sv-ease);
-}
-
-.docs-sidebar a:hover {
-	color: var(--sv-color-text);
-	background-color: var(--sv-color-surface-raised);
-}
-
-.docs-sidebar a[aria-current='page'] {
-	color: var(--sv-color-text);
-	font-weight: var(--sv-weight-medium);
-	background-color: color-mix(in oklch, var(--sv-color-text) 6%, transparent);
 }
 
 .docs-content {
@@ -494,82 +423,40 @@ a:not([class*='sv-']) {
 	color: var(--sv-color-text);
 }
 
-.docs-scrim {
-	display: none;
-}
-
 @media (max-width: 80rem) {
 	.docs-layout {
-		grid-template-columns: var(--docs-sidebar-width) minmax(0, 1fr);
+		grid-template-columns: minmax(0, 1fr);
 	}
 	.docs-aside {
 		display: none;
 	}
 }
 
+/* Below the drawer's breakpoint the bar's links go; the drawer opens from its menu button. */
 @media (max-width: 60rem) {
 	.docs-layout {
-		grid-template-columns: minmax(0, 1fr);
+		padding-inline: var(--sv-space-13);
 	}
-
-	.docs-bar__menu {
-		display: inline-grid;
-	}
-
-	.docs-bar__nav {
+	.docs-bar .sv-app-bar__nav {
 		display: none;
 	}
-
-	.docs-brand {
+	.docs-bar .sv-app-bar__prepend {
 		margin-inline-end: auto;
-	}
-
-	.docs-sidebar {
-		position: fixed;
-		inset-block: var(--docs-bar-height) 0;
-		inset-inline-start: 0;
-		/* With both insets set, align-self: start (from the sticky desktop layout) would size the
-		   drawer to its content instead of the viewport. */
-		align-self: stretch;
-		z-index: 25;
-		inline-size: min(21rem, 85vw);
-		max-block-size: none;
-		padding-inline: var(--sv-space-13);
-		background-color: var(--sv-color-background);
-		border-inline-end: var(--sv-hairline) solid var(--sv-color-border-soft);
-		box-shadow: var(--sv-shadow);
-		transform: translateX(-105%);
-		visibility: hidden;
-		transition:
-			transform var(--sv-duration-slow) var(--sv-ease),
-			visibility 0s var(--sv-duration-slow);
-	}
-
-	.docs-sidebar--open {
-		transform: none;
-		visibility: visible;
-		transition: transform var(--sv-duration-slow) var(--sv-ease);
-	}
-
-	.docs-scrim {
-		display: block;
-		position: fixed;
-		inset: var(--docs-bar-height) 0 0;
-		z-index: 20;
-		border: 0;
-		background-color: oklch(0 0 0 / 0.35);
 	}
 }
 
+/* On a phone the theme controls take a second row of the bar. */
 @media (max-width: 40rem) {
-	.docs-bar__inner {
+	.docs-bar {
 		flex-wrap: wrap;
 		align-content: center;
 		row-gap: var(--sv-space-8);
-		padding-block: var(--sv-space-5);
+	}
+	.docs-bar .sv-app-bar__actions {
+		order: 3;
+		inline-size: 100%;
 	}
 	.docs-bar__controls {
-		order: 3;
 		inline-size: 100%;
 		justify-content: space-between;
 	}
