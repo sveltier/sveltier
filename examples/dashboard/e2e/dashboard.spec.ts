@@ -2,6 +2,15 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 
 async function expectAccessible(page: Page) {
+	// Judge colours once entrances have finished: halfway through a fade, text is fainter.
+	await page.waitForFunction(() =>
+		document
+			.getAnimations()
+			.every(
+				(animation) =>
+					animation.playState !== 'running' || animation.effect?.getTiming().iterations === Infinity
+			)
+	);
 	const { violations } = await new AxeBuilder({ page }).analyze();
 	expect(violations.map((v) => `${v.id}: ${v.help}`)).toEqual([]);
 }
