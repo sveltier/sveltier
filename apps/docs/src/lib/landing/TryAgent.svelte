@@ -8,8 +8,8 @@
 	let copied = $state(false);
 
 	const prompt = $derived(
-		`Read ${docsUrl} first. Then build a portfolio card in Svelte 5 with Sveltier: ` +
-			`the total value, today's change, a period switcher and the top holdings. ` +
+		`Read ${docsUrl} first. Then build a traffic card in Svelte 5 with Sveltier: ` +
+			`this week's visitors, the change from last week, a period switcher and the top channels. ` +
 			`Use Card, Chip, SegmentedControl and List, and only the shared props ` +
 			`(variant, size, density, color, rounded) for styling.`
 	);
@@ -30,7 +30,7 @@
 </script>
 
 <section class="landing-section landing-try" aria-labelledby="try-title">
-	<header class="landing-head">
+	<header class="landing-head" data-reveal>
 		<p class="landing-kicker">Try it</p>
 		<h2 id="try-title">Run the replay with your own agent</h2>
 		<p>
@@ -39,7 +39,7 @@
 			generated from the same types your editor checks.
 		</p>
 	</header>
-	<figure class="landing-card landing-prompt">
+	<figure class="landing-card landing-prompt" data-reveal>
 		<figcaption class="landing-prompt__bar">
 			<span class="docs-label" id="try-prompt">Prompt</span>
 			<Button size="sm" variant="outlined" color="neutral" onclick={copy}>

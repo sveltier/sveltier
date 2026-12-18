@@ -43,12 +43,12 @@ test.describe('the agent replay', () => {
 		await example(page, 'Agent session');
 		const replay = page.locator('.replay');
 		await expect(replay.getByText('svelte-check: 0 errors')).toBeVisible({ timeout: 15_000 });
-		await expect(replay.getByRole('region', { name: 'Portfolio.svelte' })).toContainText(
+		await expect(replay.getByRole('region', { name: 'Traffic.svelte' })).toContainText(
 			"import { Avatar, Card, Chip, List, ListItem, SegmentedControl } from '@sveltier/ui';"
 		);
 		const preview = replay.locator('.replay__frame');
-		await expect(preview.getByRole('heading', { name: 'Portfolio' })).toBeVisible();
-		await expect(preview).toContainText('$248,190.35');
+		await expect(preview.getByRole('heading', { name: 'Traffic' })).toBeVisible();
+		await expect(preview).toContainText('48,210 visitors');
 		const lines = replay.locator('.replay__line');
 		await expect(replay.locator('.replay__line.is-in')).toHaveCount(await lines.count());
 	});
@@ -173,4 +173,16 @@ test('the settings example switches sections and confirms before deleting', asyn
 	await expect(dialog).toBeVisible();
 	await dialog.getByRole('button', { name: 'Keep it' }).click();
 	await expect(dialog).toBeHidden();
+});
+
+test('sections below the fold come in as they are reached, the first screen never waits', async ({
+	page
+}) => {
+	await page.goto('/');
+	const join = page.locator('.landing-join');
+	await expect(join).toHaveAttribute('data-reveal-pending', '');
+	await expect(page.locator('.hero [data-reveal-pending]')).toHaveCount(0);
+	await join.scrollIntoViewIfNeeded();
+	await expect(join).toHaveAttribute('data-revealed', '');
+	await expect(join).toHaveCSS('opacity', '1');
 });

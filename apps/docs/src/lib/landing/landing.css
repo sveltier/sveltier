@@ -396,3 +396,123 @@
 .landing-join .hero__actions {
 	justify-content: center;
 }
+
+/* Motion */
+
+/*
+ * Scroll reveal, set by reveal.ts: a rise, or a fade alone under reduced motion, so nothing moves
+ * for a reader who asked it not to. The animation fills backwards only, so once it ends the
+ * element is back to its own styles, hover included.
+ */
+.landing {
+	--landing-reveal: 610ms;
+	--landing-step: 89ms;
+	--landing-in: landing-fade;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.landing {
+		--landing-in: landing-rise;
+	}
+}
+
+@keyframes landing-fade {
+	from {
+		opacity: 0;
+	}
+}
+
+@keyframes landing-rise {
+	from {
+		opacity: 0;
+		transform: translateY(21px);
+	}
+}
+
+[data-reveal][data-reveal-pending]:not([data-revealed]),
+[data-reveal='stagger'][data-reveal-pending]:not([data-revealed]) > * {
+	opacity: 0;
+}
+
+[data-reveal][data-revealed]:not([data-reveal='stagger']),
+[data-reveal='stagger'][data-revealed] > * {
+	animation: var(--landing-in) var(--landing-reveal) var(--sv-ease) backwards;
+}
+
+[data-reveal='stagger'] > :nth-child(2) {
+	animation-delay: var(--landing-step);
+}
+
+[data-reveal='stagger'] > :nth-child(3) {
+	animation-delay: calc(var(--landing-step) * 2);
+}
+
+[data-reveal='stagger'] > :nth-child(4) {
+	animation-delay: calc(var(--landing-step) * 3);
+}
+
+[data-reveal='stagger'] > :nth-child(n + 5) {
+	animation-delay: calc(var(--landing-step) * 4);
+}
+
+/* A soft light follows the pointer over a card; spotlight() in reveal.ts moves it. */
+.landing-card,
+.examples__frame {
+	position: relative;
+	isolation: isolate;
+}
+
+.landing-card::after,
+.examples__frame::after {
+	content: '';
+	position: absolute;
+	inset-block-start: 0;
+	inset-inline-start: 0;
+	z-index: 1;
+	inline-size: 34rem;
+	block-size: 34rem;
+	margin: -17rem 0 0 -17rem;
+	border-radius: 50%;
+	background: radial-gradient(
+		closest-side,
+		color-mix(in oklch, var(--sv-color-primary) 7%, transparent),
+		transparent
+	);
+	opacity: 0;
+	transform: translate(var(--spot-x, 50%), var(--spot-y, 50%));
+	/* Fixed, not a theme duration: a fade is kept under reduced motion. */
+	transition: opacity 377ms var(--sv-ease);
+	pointer-events: none;
+}
+
+.examples__frame::after {
+	inline-size: 55rem;
+	block-size: 55rem;
+	margin: -27.5rem 0 0 -27.5rem;
+}
+
+[dir='rtl'] .landing-card::after,
+[dir='rtl'] .examples__frame::after {
+	inset-inline-start: auto;
+	left: 0;
+}
+
+@media (hover: hover) {
+	.landing-card:hover::after,
+	.examples__frame:hover::after {
+		opacity: 1;
+	}
+}
+
+/* A card lifts a little under the pointer. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+	.landing-card {
+		transition:
+			border-color var(--sv-duration-fast) var(--sv-ease),
+			transform var(--sv-duration-normal) var(--sv-ease);
+	}
+
+	.landing-card:hover {
+		transform: translateY(-3px);
+	}
+}

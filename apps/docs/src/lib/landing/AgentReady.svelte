@@ -33,7 +33,7 @@
 </script>
 
 <section class="landing-section" aria-labelledby="agents-title">
-	<header class="landing-head">
+	<header class="landing-head" data-reveal>
 		<p class="landing-kicker">Built for coding agents</p>
 		<h2 id="agents-title">Find it, get it right, fix it</h2>
 		<p>
@@ -42,7 +42,7 @@
 		</p>
 	</header>
 
-	<div class="landing-bento">
+	<div class="landing-bento" data-reveal="stagger">
 		<article class="landing-card landing-span-7">
 			<div class="landing-card__visual">
 				<!-- svelte-ignore a11y_no_noninteractive_tabindex -->

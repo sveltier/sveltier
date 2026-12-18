@@ -14,7 +14,7 @@
 	const typical = all.find((entry) => entry.name.startsWith('typical app'))?.limit ?? '';
 </script>
 
-<dl class="landing-stats" aria-label="At a glance">
+<dl class="landing-stats" aria-label="At a glance" data-reveal="stagger">
 	<div>
 		<dt>Runtime dependencies</dt>
 		<dd>0</dd>

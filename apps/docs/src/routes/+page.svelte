@@ -4,6 +4,7 @@
 	import AgentReady from '#lib/landing/AgentReady.svelte';
 	import Examples from '#lib/landing/Examples.svelte';
 	import Hero from '#lib/landing/Hero.svelte';
+	import { reveal, spotlight } from '#lib/landing/reveal.js';
 	import SameCode from '#lib/landing/SameCode.svelte';
 	import Stats from '#lib/landing/Stats.svelte';
 	import TryAgent from '#lib/landing/TryAgent.svelte';
@@ -30,7 +31,7 @@
 	<meta name="twitter:image" content={socialCard} />
 </svelte:head>
 
-<main class="landing" id="main">
+<main class="landing" id="main" {@attach reveal} {@attach spotlight}>
 	<div class="landing-top">
 		<Hero />
 		<Examples />
@@ -40,7 +41,7 @@
 		<AgentReady />
 		<SameCode />
 		<TryAgent />
-		<section class="landing-join" aria-labelledby="join-title">
+		<section class="landing-join" aria-labelledby="join-title" data-reveal>
 			<div class="hero__grid" aria-hidden="true"></div>
 			<h2 id="join-title">Build it with us</h2>
 			<p>

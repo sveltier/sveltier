@@ -3,7 +3,7 @@
 	// the whole site that pack. The card's code never changes.
 	import { Button, SegmentedControl, ThemeProvider, useTheme } from '@sveltier/ui';
 	import { PACKS, type PackId } from '../site.js';
-	import Portfolio from './examples/Portfolio.svelte';
+	import Traffic from './examples/Traffic.svelte';
 
 	// Captured here, under the root provider; inside the preview useTheme() would see the preview.
 	const root = useTheme();
@@ -14,7 +14,7 @@
 </script>
 
 <section class="landing-section" aria-labelledby="theming-title">
-	<header class="landing-head">
+	<header class="landing-head" data-reveal>
 		<p class="landing-kicker">Theming</p>
 		<h2 id="theming-title">Change the look, keep the code</h2>
 		<p>
@@ -22,10 +22,10 @@
 			its type, shape, colour and motion, while the code your agent wrote stays the same.
 		</p>
 	</header>
-	<div class="landing-card landing-theming">
+	<div class="landing-card landing-theming" data-reveal>
 		<div class="landing-card__visual landing-theming__stage">
 			<ThemeProvider theme="{pack}-light" withBackground class="landing-pack">
-				<Portfolio />
+				<Traffic />
 			</ThemeProvider>
 		</div>
 		<div class="landing-card__body landing-theming__controls">

@@ -178,22 +178,28 @@
 }
 
 /* Each piece of the hero comes up in turn on load. */
+/* The hero comes in piece by piece: a rise, or a fade alone under reduced motion. */
+.hero__copy > * {
+	animation: landing-fade 610ms var(--sv-ease) both;
+}
+
 @media (prefers-reduced-motion: no-preference) {
 	.hero__copy > * {
-		animation: hero-rise var(--sv-duration-slower) var(--sv-ease) both;
+		animation-name: hero-rise;
+		animation-duration: var(--sv-duration-slower);
 	}
+}
 
-	.hero__copy > :nth-child(2) {
-		animation-delay: 55ms;
-	}
+.hero__copy > :nth-child(2) {
+	animation-delay: 55ms;
+}
 
-	.hero__copy > :nth-child(3) {
-		animation-delay: 89ms;
-	}
+.hero__copy > :nth-child(3) {
+	animation-delay: 89ms;
+}
 
-	.hero__copy > :nth-child(n + 4) {
-		animation-delay: 144ms;
-	}
+.hero__copy > :nth-child(n + 4) {
+	animation-delay: 144ms;
 }
 
 @keyframes hero-rise {

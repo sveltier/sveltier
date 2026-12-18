@@ -30,7 +30,7 @@
 		{ value: 'dark', label: 'Dark' }
 	];
 
-	let exampleId = $state<ExampleId>('portfolio');
+	let exampleId = $state<ExampleId>('traffic');
 	let mode = $state<Mode>('light');
 	/** Position in the replay, 0 to 1. Finished on the server and under reduced motion. */
 	let t = $state(1);
