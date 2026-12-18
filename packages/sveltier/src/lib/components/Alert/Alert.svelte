@@ -4,6 +4,7 @@
 	import { useLocale } from '../../core/locale/locale.js';
 	import { sharedClasses } from '../../core/props/classes.js';
 	import './alert.css';
+	import '../../styles/state-layer.css';
 	import type { AlertDefaults, AlertProps } from './types.js';
 
 	let {
@@ -77,7 +78,7 @@
 		{#if closable}
 			<button
 				type="button"
-				class="sv-alert__close"
+				class="sv-alert__close sv-state-layer"
 				aria-label={closeLabel ?? locale.t('close')}
 				onclick={close}
 			>

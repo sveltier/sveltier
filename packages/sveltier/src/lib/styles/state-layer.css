@@ -1,0 +1,35 @@
+/*
+ * The hover and press wash of a small press target, such as a close button: its own text colour
+ * over it, of which only the opacity changes, so the wash fades in and out as a Button's does.
+ * Components that need it import this file, so it ships once and only with them.
+ */
+@layer sv.tokens, sv.base, sv.components, sv.utilities;
+
+@layer sv.components {
+	.sv-state-layer {
+		position: relative;
+		isolation: isolate;
+	}
+
+	.sv-state-layer::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		border-radius: inherit;
+		background-color: currentColor;
+		opacity: 0;
+		pointer-events: none;
+		transition: opacity var(--sv-duration-fast) var(--sv-ease);
+	}
+
+	@media (hover: hover) {
+		.sv-state-layer:where(:not(:disabled, [aria-disabled='true'])):hover::before {
+			opacity: var(--sv-state-hover);
+		}
+	}
+
+	.sv-state-layer:where(:not(:disabled, [aria-disabled='true'])):active::before {
+		opacity: var(--sv-state-press);
+	}
+}

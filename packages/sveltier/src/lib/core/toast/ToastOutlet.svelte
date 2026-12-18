@@ -8,6 +8,7 @@
 	import { useLocale } from '../locale/locale.js';
 	import { sharedClasses } from '../props/classes.js';
 	import './toast.css';
+	import '../../styles/state-layer.css';
 	import type { ToastEntry, Toasts } from './toast.svelte.js';
 
 	let {
@@ -162,13 +163,13 @@
 				>
 					<p class="sv-toast__message">{toast.message}</p>
 					{#if toast.action}
-						<button type="button" class="sv-toast__action" onclick={() => act(toast)}>
+						<button type="button" class="sv-toast__action sv-state-layer" onclick={() => act(toast)}>
 							{toast.action.label}
 						</button>
 					{/if}
 					<button
 						type="button"
-						class="sv-toast__close"
+						class="sv-toast__close sv-state-layer"
 						aria-label={locale.t('close')}
 						onclick={() => close(toast)}
 					>

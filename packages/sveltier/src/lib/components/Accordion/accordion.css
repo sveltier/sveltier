@@ -30,12 +30,6 @@
 		display: none;
 	}
 
-	@media (hover: hover) {
-		.sv-accordion__header:not([aria-disabled='true']):hover {
-			background-color: color-mix(in oklch, currentColor var(--sv-state-hover), transparent);
-		}
-	}
-
 	.sv-accordion__header[aria-disabled='true'] {
 		color: var(--sv-color-text-muted);
 		cursor: not-allowed;

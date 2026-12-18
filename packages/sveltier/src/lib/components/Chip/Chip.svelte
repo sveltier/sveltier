@@ -5,6 +5,7 @@
 	import { useLocale } from '../../core/locale/locale.js';
 	import { sharedClasses } from '../../core/props/classes.js';
 	import './chip.css';
+	import '../../styles/state-layer.css';
 	import type { ChipDefaults, ChipProps } from './types.js';
 
 	let {
@@ -110,7 +111,7 @@
 	{#if closable}
 		<button
 			type="button"
-			class="sv-chip__close"
+			class="sv-chip__close sv-state-layer"
 			aria-label={closeLabel ?? locale.t('close')}
 			disabled={p.disabled}
 			onclick={() => onclose?.()}

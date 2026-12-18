@@ -51,6 +51,8 @@
 	/* The icon sits in a pill, φ wide, which carries the state layer and marks the current one.
 	 * `rounded` sets its corners; `true` keeps the pill. */
 	.sv-bottom-navigation__icon {
+		position: relative;
+		isolation: isolate;
 		display: flex;
 		align-items: center;
 		justify-content: center;
@@ -73,14 +75,27 @@
 		white-space: nowrap;
 	}
 
+	/* Hover and press fade a wash of the text colour over the icon's marker, as on a Button. */
+	.sv-bottom-navigation__icon::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		border-radius: inherit;
+		background-color: currentColor;
+		opacity: 0;
+		pointer-events: none;
+		transition: opacity var(--sv-duration-fast) var(--sv-ease);
+	}
+
 	@media (hover: hover) {
-		.sv-bottom-navigation__item:hover > .sv-bottom-navigation__icon {
-			background-color: color-mix(in oklch, currentColor var(--sv-state-hover), transparent);
+		.sv-bottom-navigation__item:hover > .sv-bottom-navigation__icon::before {
+			opacity: var(--sv-state-hover);
 		}
 	}
 
-	.sv-bottom-navigation__item:active > .sv-bottom-navigation__icon {
-		background-color: color-mix(in oklch, currentColor var(--sv-state-press), transparent);
+	.sv-bottom-navigation__item:active > .sv-bottom-navigation__icon::before {
+		opacity: var(--sv-state-press);
 	}
 
 	/* The page shown: its label in the bar's colour, its icon on a wash of it. */

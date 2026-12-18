@@ -13,6 +13,7 @@
 	import { fade } from '../../primitives/motion/motion.js';
 	import { scrollLock } from '../../primitives/scroll-lock/scroll-lock.js';
 	import './modal.css';
+	import '../../styles/state-layer.css';
 	import type { ModalProps } from './types.js';
 
 	let {
@@ -128,7 +129,7 @@
 					{#if closable}
 						<button
 							type="button"
-							class="sv-modal__close"
+							class="sv-modal__close sv-state-layer"
 							aria-label={closeLabel ?? locale.t('close')}
 							onclick={() => close('action')}
 						>

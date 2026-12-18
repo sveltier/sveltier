@@ -88,12 +88,6 @@
 		cursor: pointer;
 	}
 
-	@media (hover: hover) {
-		.sv-chip__close:hover {
-			background-color: color-mix(in oklch, currentColor var(--sv-state-hover), transparent);
-		}
-	}
-
 	.sv-chip__close svg {
 		inline-size: 1em;
 		block-size: 1em;
