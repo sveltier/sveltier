@@ -65,6 +65,11 @@ jobs:
       - name: Size budgets
         run: pnpm size
 
+      # Each template's own Playwright checks (its flows and axe), on its production build. One at
+      # a time, so their preview servers and browsers do not compete.
+      - name: Test the templates
+        run: pnpm --filter "./examples/*" --workspace-concurrency=1 run test
+
       # Deployed once every job has passed on this commit.
       - name: Keep the docs build
         uses: actions/upload-artifact@v7
