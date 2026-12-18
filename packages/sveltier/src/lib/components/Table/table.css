@@ -907,7 +907,7 @@
 		inline-size: 38.2%;
 		block-size: 100%;
 		background-color: var(--sv-color);
-		animation: sv-table-cross var(--sv-duration-loop) var(--sv-ease) infinite;
+		animation: sv-table-cross var(--sv-duration-loop) linear infinite;
 	}
 
 	:where([dir='rtl']) .sv-table__progress::before {
