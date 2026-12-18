@@ -9,6 +9,17 @@ for (const path of PAGES) {
 			await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
 			await page.goto(path);
 			await expect(page.locator('html')).toHaveAttribute('data-sv-theme', 'system');
+			// Contrast is judged on what a reader sees once things settle: an entrance fade that is
+			// half way through would read as low contrast. Endless animations are left running.
+			await page.waitForFunction(() =>
+				document
+					.getAnimations()
+					.every(
+						(animation) =>
+							animation.playState !== 'running' ||
+							animation.effect?.getTiming().iterations === Infinity
+					)
+			);
 
 			const results = await new AxeBuilder({ page })
 				.withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])

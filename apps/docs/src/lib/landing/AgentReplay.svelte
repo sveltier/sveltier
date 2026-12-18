@@ -1,23 +1,29 @@
 <script lang="ts">
 	// A scripted replay of an agent building UI with Sveltier: the prompt types out, the steps tick
-	// by, the source streams in and the real component appears behind fading skeleton bands.
+	// by, the source streams in and the real component appears behind fading skeleton bands. The
+	// first type-check fails on a slip, the error lists the valid values, the agent fixes it.
 	// Server-rendered finished; with motion allowed, CSS shows the start state until hydration.
 	import { onMount } from 'svelte';
 	import { Button, Icon, ProgressCircular, SegmentedControl, ThemeProvider } from '@sveltier/ui';
 	import type { Mode } from '../site.js';
 	import { EXAMPLES, type ExampleId } from './examples/index.js';
 	import { highlight } from './highlight.js';
+	import './replay.css';
 
-	const DURATION = 9000;
-	const PROMPT_END = 0.22;
+	const DURATION = 12000;
+	const PROMPT_END = 0.17;
 	/** Start and end of each step, as fractions of the replay. */
 	const STEPS: ReadonlyArray<readonly [number, number]> = [
-		[0.22, 0.32],
-		[0.32, 0.41],
-		[0.41, 0.9],
-		[0.9, 1]
+		[0.17, 0.24],
+		[0.24, 0.3],
+		[0.3, 0.64],
+		[0.64, 0.71],
+		[0.71, 0.87],
+		[0.87, 0.95]
 	];
 	const CODE = STEPS[2]!;
+	/** The type error shows from the failed check until the fix is done. */
+	const ERROR: readonly [number, number] = [STEPS[3]![1], STEPS[4]![1]];
 	/** Equal bands, until the preview has been measured. */
 	const FALLBACK_BANDS = 6;
 	const CHECK = 'M3.5 12.6 5.3 10.8l4.1 4.1 9.3-9.3 1.8 1.8L9.4 18.5z';
@@ -29,7 +35,7 @@
 		{ value: 'dark', label: 'Dark' }
 	];
 
-	let exampleId = $state<ExampleId>('portfolio');
+	let exampleId = $state<ExampleId>('traffic');
 	let mode = $state<Mode>('light');
 	/** Position in the replay, 0 to 1. Finished on the server and under reduced motion. */
 	let t = $state(1);
@@ -57,8 +63,11 @@
 		{ active: 'Reading llms-full.txt', done: 'Read llms-full.txt: props of every component' },
 		{ active: 'Choosing components', done: `Chose ${example.picks}` },
 		{ active: `Writing ${example.file}`, done: `Wrote ${example.file}, ${lines.length} lines` },
-		{ active: 'Type-checking', done: 'svelte-check: 0 errors' }
+		{ active: 'Type-checking', done: `svelte-check: 1 error, ${example.slip.wrote}` },
+		{ active: 'Reading the error', done: `Fixed: ${example.slip.fix}, from the listed values` },
+		{ active: 'Type-checking again', done: 'svelte-check: 0 errors' }
 	]);
+	const failing = $derived(t >= ERROR[0] && t < ERROR[1]);
 
 	function stateOf(index: number): 'waiting' | 'active' | 'done' {
 		const [from, to] = STEPS[index]!;
@@ -218,6 +227,9 @@
 	<div class="replay__work">
 		<div class="replay__code">
 			<div class="replay__file" id="replay-file">{example.file}</div>
+			<div class="replay__error" class:is-shown={failing} aria-hidden="true">
+				<b>Error</b> in {example.file}: {example.slip.error}
+			</div>
 			<!-- Scrollable regions must be keyboard-reachable (WCAG 2.1.1). -->
 			<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 			<pre bind:this={codeView} role="region" aria-labelledby="replay-file" tabindex="0"><code

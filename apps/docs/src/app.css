@@ -10,6 +10,15 @@
 	box-sizing: border-box;
 }
 
+/*
+ * Past 1920px wide the whole site grows with the screen, the way display scaling would: every
+ * size is in rem, so a 4K screen at 100% gets 1.5x instead of a narrow strip of small text.
+ * Narrower screens keep the reader's own default size.
+ */
+html {
+	font-size: max(100%, 50% + 100vw / 240);
+}
+
 body {
 	margin: 0;
 	min-height: 100vh;
@@ -21,6 +30,7 @@ body {
 	--docs-sidebar-width: 16.18rem; /* 10φ */
 	--docs-content-width: 42.36rem; /* 10φ³ */
 	--docs-toc-width: 12.72rem; /* 10√φ */
+	--docs-max-width: 89rem; /* the header and the docs layout share it, so their edges line up */
 	scroll-padding-top: calc(var(--docs-bar-height) + var(--sv-space-13));
 
 	/* Brand colours, fixed across themes: used only by the logo and the landing hero. */
@@ -46,7 +56,8 @@ pre {
 	font-size: 0.9em;
 }
 
-a {
+/* Not the library's own links: an unlayered rule would beat their colours in @layer. */
+a:not([class*='sv-']) {
 	color: inherit;
 }
 
@@ -300,6 +311,8 @@ a {
 	align-items: center;
 	gap: var(--sv-space-21);
 	min-block-size: var(--docs-bar-height);
+	max-inline-size: var(--docs-max-width);
+	margin-inline: auto;
 	padding-inline: var(--sv-space-13);
 }
 
@@ -381,7 +394,7 @@ a {
 	display: grid;
 	grid-template-columns: var(--docs-sidebar-width) minmax(0, 1fr) var(--docs-toc-width);
 	gap: var(--sv-space-34);
-	max-width: 89rem;
+	max-width: var(--docs-max-width);
 	margin-inline: auto;
 	padding-inline: var(--sv-space-13);
 }
@@ -438,8 +451,7 @@ a {
 .docs-sidebar a[aria-current='page'] {
 	color: var(--sv-color-text);
 	font-weight: var(--sv-weight-medium);
-	background-color: color-mix(in oklch, var(--sv-color-primary) 10%, transparent);
-	box-shadow: inset 2px 0 0 var(--sv-color-primary);
+	background-color: color-mix(in oklch, var(--sv-color-text) 6%, transparent);
 }
 
 .docs-content {
@@ -469,8 +481,6 @@ a {
 .docs-toc a {
 	display: block;
 	padding-block: var(--sv-space-3);
-	padding-inline-start: var(--sv-space-13);
-	border-inline-start: var(--sv-hairline) solid var(--sv-color-border-soft);
 	font-size: var(--sv-text-xs);
 	color: var(--sv-color-text-subtle);
 	text-decoration: none;
@@ -481,7 +491,6 @@ a {
 }
 
 .docs-toc a[aria-current='location'] {
-	border-inline-start-color: var(--sv-color-primary);
 	color: var(--sv-color-text);
 }
 
