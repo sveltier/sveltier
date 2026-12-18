@@ -3,6 +3,7 @@
 	import { useDefaults } from '../../core/defaults/context.js';
 	import { readError } from '../../core/form/field.svelte.js';
 	import { sharedClasses } from '../../core/props/classes.js';
+	import { motion, rise } from '../../primitives/motion/motion.js';
 	import '../../styles/field-text.css';
 	import './field.css';
 	import { FIELD_VARIANTS, type FieldDefaults, type FieldProps } from './types.js';
@@ -54,6 +55,11 @@
 		event.preventDefault();
 		control.focus();
 	}
+
+	// An error fades in as it rises a little into the hint's place, quickly.
+	function appear(node: Element) {
+		return rise(node, { distance: 3, duration: motion(node).fast });
+	}
 </script>
 
 <div
@@ -91,6 +97,6 @@
 	{#if hint && !message}<p class="sv-field__hint" id="{id}-hint">{hint}</p>{/if}
 	<!-- Announces an error that appears after the user has moved on. -->
 	<div class="sv-field__alert" aria-live="polite">
-		{#if message}<p class="sv-field__error" id="{id}-error">{message}</p>{/if}
+		{#if message}<p class="sv-field__error" id="{id}-error" in:appear>{message}</p>{/if}
 	</div>
 </div>

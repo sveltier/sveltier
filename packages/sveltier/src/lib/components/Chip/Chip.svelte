@@ -4,6 +4,7 @@
 	import { sveltierError } from '../../core/errors/errors.js';
 	import { useLocale } from '../../core/locale/locale.js';
 	import { sharedClasses } from '../../core/props/classes.js';
+	import { motion, pop } from '../../primitives/motion/motion.js';
 	import './chip.css';
 	import '../../styles/state-layer.css';
 	import type { ChipDefaults, ChipProps } from './types.js';
@@ -78,6 +79,11 @@
 	const CHECK = 'M4 12.5 5.5 11l4 4 9-9L20 7.5 9.5 18z';
 	const CLOSE =
 		'M6.4 5 12 10.6 17.6 5 19 6.4 13.4 12l5.6 5.6-1.4 1.4-5.6-5.6L6.4 19 5 17.6l5.6-5.6L5 6.4z';
+
+	// Selected, the check grows in from φ⁻¹ of its size, quickly, as a checkbox's mark does.
+	function check(node: Element) {
+		return pop(node, { scale: 0.618, duration: motion(node).fast });
+	}
 </script>
 
 <svelte:element
@@ -101,7 +107,9 @@
 >
 	{#if selected && !hideCheck}
 		<span class="sv-chip__prepend">
-			<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={CHECK} /></svg>
+			<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" in:check
+				><path d={CHECK} /></svg
+			>
 		</span>
 	{:else if prepend}
 		<span class="sv-chip__prepend">{@render prepend()}</span>

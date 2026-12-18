@@ -3,6 +3,7 @@
 	import { useDefaults } from '../../core/defaults/context.js';
 	import { useLocale } from '../../core/locale/locale.js';
 	import { sharedClasses } from '../../core/props/classes.js';
+	import { fade, motion } from '../../primitives/motion/motion.js';
 	import './alert.css';
 	import '../../styles/state-layer.css';
 	import type { AlertDefaults, AlertProps } from './types.js';
@@ -52,11 +53,18 @@
 		open = false;
 		onclose?.();
 	}
+
+	// Dismissed, it fades out quickly rather than vanishing; an alert that comes with the page
+	// does not fade in.
+	function vanish(node: Element) {
+		return fade(node, { duration: motion(node).fast });
+	}
 </script>
 
 {#if open}
 	<div
 		bind:this={ref}
+		out:vanish
 		{...rest}
 		role={type === 'warning' || type === 'error' ? 'alert' : 'status'}
 		class={['sv-alert', sharedClasses(p, 'Alert'), className]}

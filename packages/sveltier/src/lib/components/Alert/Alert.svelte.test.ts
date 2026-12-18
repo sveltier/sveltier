@@ -48,7 +48,8 @@ describe('Alert', () => {
 		const onclose = vi.fn();
 		await render(AlertHarness, { type: 'info', closable: true, onclose });
 		await page.getByRole('button', { name: 'Close' }).click();
-		expect(alert()).toBeNull();
+		// It fades out, quickly, then leaves the page.
+		await expect.poll(alert).toBeNull();
 		expect(onclose).toHaveBeenCalledOnce();
 		expect(page.getByTestId('open').element().textContent).toBe('false');
 	});
