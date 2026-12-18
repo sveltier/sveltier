@@ -5,8 +5,10 @@
 	import DesignSystem from '#lib/landing/DesignSystem.svelte';
 	import Hero from '#lib/landing/Hero.svelte';
 	import SameCode from '#lib/landing/SameCode.svelte';
+	import Showcase from '#lib/landing/Showcase.svelte';
 	import SizeBudget from '#lib/landing/SizeBudget.svelte';
 	import TryAgent from '#lib/landing/TryAgent.svelte';
+	import { Button } from '@sveltier/ui';
 	import '#lib/landing/landing.css';
 
 	const TITLE = 'Sveltier: the UI framework for AI coding agents, on Svelte 5';
@@ -31,26 +33,27 @@
 
 <main class="landing" id="main">
 	<Hero />
-	<div class="docs-wrap landing-body">
+	<div class="landing-wrap landing-body">
 		<AgentReady />
-		<TryAgent />
+		<Showcase />
 		<DesignSystem />
-		<SizeBudget />
 		<SameCode />
+		<SizeBudget />
+		<TryAgent />
 		<section class="landing-join" aria-labelledby="join-title">
+			<div class="hero__grid" aria-hidden="true"></div>
 			<h2 id="join-title">Build it with us</h2>
 			<p>
 				Sveltier is built in the open. Tell us which components your agents reach for first, where
 				they still get it wrong, and what would help them get it right.
 			</p>
 			<div class="hero__actions">
-				<a class="hero__cta" href="https://github.com/sveltier/sveltier" rel="external"
-					>Star on GitHub</a
-				>
-				<a
-					class="hero__link"
+				<Button href="https://github.com/sveltier/sveltier" rel="external">Star on GitHub</Button>
+				<Button
 					href="https://github.com/sveltier/sveltier/discussions/71"
-					rel="external">Share feedback</a
+					rel="external"
+					variant="outlined"
+					color="neutral">Share feedback</Button
 				>
 			</div>
 		</section>

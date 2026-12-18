@@ -7,6 +7,7 @@
 	import type { Mode } from '../site.js';
 	import { EXAMPLES, type ExampleId } from './examples/index.js';
 	import { highlight } from './highlight.js';
+	import './replay.css';
 
 	const DURATION = 9000;
 	const PROMPT_END = 0.22;

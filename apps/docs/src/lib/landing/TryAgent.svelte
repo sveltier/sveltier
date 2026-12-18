@@ -1,6 +1,7 @@
 <script lang="ts">
 	// A prompt to paste into your own coding agent, pointing it at the machine-readable docs.
 	import { onMount } from 'svelte';
+	import { Button } from '@sveltier/ui';
 	import { pageHref } from '#lib/docs/href.js';
 
 	let docsUrl = $state(pageHref('llms-full.txt'));
@@ -41,9 +42,9 @@
 	<figure class="landing-card landing-prompt">
 		<figcaption class="landing-prompt__bar">
 			<span class="docs-label" id="try-prompt">Prompt</span>
-			<button type="button" class="docs-code__copy" onclick={copy}
-				>{copied ? 'Copied' : 'Copy'}</button
-			>
+			<Button size="sm" variant="outlined" color="neutral" onclick={copy}>
+				{copied ? 'Copied' : 'Copy'}
+			</Button>
 		</figcaption>
 		<p>{prompt}</p>
 	</figure>

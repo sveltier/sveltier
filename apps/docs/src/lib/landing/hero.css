@@ -1,0 +1,269 @@
+/*
+ * The hero: the headline, where to start, and the agent replay as its one dark window. The grid
+ * and the actions are also used by the closing call at the end of the page.
+ */
+
+/* Hero */
+
+.hero {
+	position: relative;
+	isolation: isolate;
+	overflow: clip;
+	padding-block: var(--sv-space-55) var(--sv-space-89);
+	border-block-end: var(--sv-hairline) solid var(--sv-color-border-soft);
+}
+
+/* A faint grid, strongest under the headline and gone by the edges. */
+.hero__grid {
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background-image:
+		linear-gradient(to right, var(--sv-color-border-soft) var(--sv-hairline), transparent 0),
+		linear-gradient(to bottom, var(--sv-color-border-soft) var(--sv-hairline), transparent 0);
+	background-size: 55px 55px;
+	background-position: -1px -1px;
+	mask-image: radial-gradient(ellipse 72% 64% at 32% 18%, black 18%, transparent 72%);
+	pointer-events: none;
+}
+
+.hero__inner {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--sv-space-55);
+	align-items: center;
+	inline-size: 100%;
+	max-inline-size: var(--landing-width);
+	margin-inline: auto;
+	padding-inline: max(var(--sv-space-21), env(safe-area-inset-left, 0px));
+}
+
+.hero__copy {
+	display: grid;
+	gap: var(--sv-space-21);
+	justify-items: start;
+	max-inline-size: 40rem;
+	container-type: inline-size;
+}
+
+.hero__pill {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--sv-space-8);
+	padding: var(--sv-space-3) var(--sv-space-13) var(--sv-space-3) var(--sv-space-8);
+	border: var(--sv-hairline) solid var(--sv-color-border-soft);
+	border-radius: 999px;
+	background-color: var(--sv-color-surface);
+	box-shadow: 0 1px 2px oklch(0 0 0 / 0.04);
+	color: var(--sv-color-text-muted);
+	font: var(--sv-weight-medium) var(--sv-text-xs) / 1.6 var(--sv-font-ui);
+	text-decoration: none;
+	transition:
+		border-color var(--sv-duration-fast) var(--sv-ease),
+		color var(--sv-duration-fast) var(--sv-ease);
+}
+
+.hero__pill .sv-icon,
+.hero__pill > :last-child {
+	transition: transform var(--sv-duration-fast) var(--sv-ease);
+}
+
+@media (hover: hover) {
+	.hero__pill:hover {
+		border-color: var(--sv-color-border);
+		color: var(--sv-color-text);
+	}
+
+	.hero__pill:hover > :last-child {
+		transform: translateX(2px);
+	}
+}
+
+.hero__pill-dot {
+	inline-size: 0.5rem;
+	block-size: 0.5rem;
+	border-radius: 2px 1px;
+	background-color: var(--brand-orange);
+	transform: skewX(-10deg);
+}
+
+.hero h1 {
+	font: var(--sv-weight-display) var(--sv-text-display) / 1.05 var(--sv-font-display);
+	letter-spacing: var(--sv-tracking-display);
+	text-wrap: balance;
+}
+
+/* From 40rem, each sentence keeps to one line, the size following the column. */
+@media (min-width: 40rem) {
+	.hero h1 {
+		font-size: min(var(--sv-text-display), 10.6cqi);
+		white-space: nowrap;
+	}
+}
+
+.hero h1 span {
+	display: block;
+	color: var(--sv-color-text-subtle);
+}
+
+.hero__lede {
+	max-inline-size: 34rem;
+	font-size: var(--sv-text-lg);
+	line-height: var(--sv-leading-normal);
+	color: var(--sv-color-text-muted);
+	text-wrap: pretty;
+}
+
+.hero__actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--sv-space-8) var(--sv-space-13);
+}
+
+.hero__text-link {
+	padding-inline: var(--sv-space-5);
+	color: var(--sv-color-text-muted);
+	font: var(--sv-weight-medium) var(--sv-text-sm) / 1 var(--sv-font-ui);
+	text-decoration: underline;
+	text-decoration-color: var(--sv-color-border);
+	text-underline-offset: 4px;
+	transition: color var(--sv-duration-fast) var(--sv-ease);
+}
+
+.hero__text-link:hover {
+	color: var(--sv-color-text);
+}
+
+.hero__install {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--sv-space-8);
+	padding: var(--sv-space-3) var(--sv-space-3) var(--sv-space-3) var(--sv-space-13);
+	border: var(--sv-hairline) solid var(--sv-color-border-soft);
+	border-radius: var(--sv-radius-md);
+	background-color: var(--sv-color-surface-raised);
+	font: var(--sv-text-sm) / 1 var(--sv-font-data);
+}
+
+.hero__prompt {
+	color: var(--sv-color-text-subtle);
+	user-select: none;
+}
+
+.hero__copy-button {
+	display: grid;
+	place-items: center;
+	inline-size: 2rem;
+	block-size: 2rem;
+	border: 0;
+	border-radius: calc(var(--sv-radius-md) - 2px);
+	background: none;
+	color: var(--sv-color-text-muted);
+	cursor: pointer;
+	transition:
+		color var(--sv-duration-fast) var(--sv-ease),
+		background-color var(--sv-duration-fast) var(--sv-ease),
+		transform var(--sv-duration-fast) var(--sv-ease);
+}
+
+.hero__copy-button:hover {
+	background-color: color-mix(in oklch, var(--sv-color-text) 8%, transparent);
+	color: var(--sv-color-text);
+}
+
+.hero__copy-button:active {
+	transform: scale(var(--sv-press-scale));
+}
+
+.hero__copy-button:focus-visible {
+	outline: var(--sv-focus-width) solid var(--sv-color-primary);
+	outline-offset: var(--sv-focus-offset);
+}
+
+.hero__facts {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--sv-space-5) var(--sv-space-21);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	color: var(--sv-color-text-subtle);
+	font: var(--sv-text-xs) / 1.6 var(--sv-font-ui);
+}
+
+.hero__facts li {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--sv-space-5);
+}
+
+.hero__facts li::before {
+	content: '';
+	inline-size: 0.8em;
+	block-size: 0.45em;
+	margin-block-start: -0.2em;
+	border-block-end: 1.5px solid var(--sv-color-up);
+	border-inline-start: 1.5px solid var(--sv-color-up);
+	transform: rotate(-45deg);
+}
+
+.hero__stage {
+	display: grid;
+	gap: var(--sv-space-13);
+	min-inline-size: 0;
+}
+
+.hero__window {
+	display: grid;
+	min-inline-size: 0;
+	border-radius: 1.3125rem;
+	background: none;
+}
+
+.hero__note {
+	color: var(--sv-color-text-subtle);
+	font-size: var(--sv-text-xs);
+	text-align: center;
+}
+
+/* Each piece of the hero comes up in turn on load. */
+@media (prefers-reduced-motion: no-preference) {
+	.hero__copy > *,
+	.hero__stage {
+		animation: hero-rise var(--sv-duration-slower) var(--sv-ease) both;
+	}
+
+	.hero__copy > :nth-child(2) {
+		animation-delay: 55ms;
+	}
+
+	.hero__copy > :nth-child(3) {
+		animation-delay: 89ms;
+	}
+
+	.hero__copy > :nth-child(n + 4) {
+		animation-delay: 144ms;
+	}
+
+	.hero__stage {
+		animation-delay: 233ms;
+	}
+}
+
+@keyframes hero-rise {
+	from {
+		opacity: 0;
+		transform: translateY(13px);
+	}
+}
+
+@media (min-width: 72rem) {
+	.hero {
+		padding-block: var(--sv-space-89) var(--sv-space-89);
+	}
+
+	.hero__inner {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+	}
+}

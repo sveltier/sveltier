@@ -1,7 +1,7 @@
 <script lang="ts">
 	// Theming, kept short: the replay's card in one theme pack at a time, and a button that gives
 	// the whole site that pack. The card's code never changes.
-	import { SegmentedControl, ThemeProvider, useTheme } from '@sveltier/ui';
+	import { Button, SegmentedControl, ThemeProvider, useTheme } from '@sveltier/ui';
 	import { PACKS, type PackId } from '../site.js';
 	import Portfolio from './examples/Portfolio.svelte';
 
@@ -22,17 +22,24 @@
 			its type, shape, colour and motion, while the code your agent wrote stays the same.
 		</p>
 	</header>
-	<div class="landing-theming">
-		<div class="landing-theming__controls">
+	<div class="landing-card landing-theming">
+		<div class="landing-card__visual landing-theming__stage">
+			<ThemeProvider theme="{pack}-light" withBackground class="landing-pack">
+				<Portfolio />
+			</ThemeProvider>
+		</div>
+		<div class="landing-card__body landing-theming__controls">
+			<h3>One card, five packs</h3>
+			<p>
+				Type, shape, colour and motion come from the pack. The card's code is the same in every one
+				of them.
+			</p>
 			<div class="landing-scroll">
 				<SegmentedControl {options} bind:value={pack} size="sm" aria-label="Theme pack" />
 			</div>
-			<button type="button" class="docs-button" onclick={() => root.set(`${pack}-light`)}>
+			<Button variant="outlined" color="neutral" onclick={() => root.set(`${pack}-light`)}>
 				Use {name} on this site
-			</button>
+			</Button>
 		</div>
-		<ThemeProvider theme="{pack}-light" withBackground class="landing-pack">
-			<Portfolio />
-		</ThemeProvider>
 	</div>
 </section>

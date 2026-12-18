@@ -114,9 +114,23 @@ test('the design system figures come from the live theme and the size config', a
 	await page.goto('/');
 	const contrast = page.getByRole('row').filter({ hasText: 'Text on background' });
 	await expect(contrast.getByRole('cell').first()).toHaveText(/^\d+\.\d\d:1$/);
+	await page.getByText('Every budget').click();
 	const budget = page.getByRole('row', { name: /^Button\b/ }).filter({ hasText: 'KB' });
 	const button = config.find((entry: { name: string }) => entry.name === 'Button');
 	await expect(budget.getByRole('cell').first()).toHaveText(
 		button?.limit ?? 'missing Button budget'
 	);
+});
+
+test('the live kit works on the page: a payment sends with an undo', async ({ page }) => {
+	await page.goto('/');
+	const send = page.getByRole('button', { name: 'Send $250.00' });
+	await send.scrollIntoViewIfNeeded();
+	// Retried until hydration has wired the form.
+	await expect(async () => {
+		await send.click();
+		await expect(
+			page.getByRole('listitem').filter({ hasText: '$250.00 sent to Ana Lima' })
+		).toBeVisible({ timeout: 1000 });
+	}).toPass();
 });
