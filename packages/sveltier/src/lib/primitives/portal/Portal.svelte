@@ -4,6 +4,7 @@
 	export interface PortalProps {
 		/** Where the content goes: an element or a selector. Defaults to `document.body`. */
 		target?: HTMLElement | string;
+		/** The content to move. */
 		children: Snippet;
 	}
 </script>

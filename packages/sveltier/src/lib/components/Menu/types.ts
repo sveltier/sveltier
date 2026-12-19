@@ -81,11 +81,13 @@ export interface MenuAction {
 
 /** A line between groups of items. */
 export interface MenuSeparator {
+	/** Marks the entry as a separator. */
 	separator: true;
 }
 
 /** A heading that names the items after it, up to the next heading or separator. */
 export interface MenuHeading {
+	/** The heading's text, which also names the group of items after it. */
 	heading: string;
 }
 

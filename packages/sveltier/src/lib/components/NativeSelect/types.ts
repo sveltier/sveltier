@@ -18,6 +18,7 @@ export interface NativeSelectOption<T extends string | number = string> {
 	value: T;
 	/** What the option says. */
 	label: string;
+	/** Lists the option but keeps it from being chosen. */
 	disabled?: boolean;
 }
 

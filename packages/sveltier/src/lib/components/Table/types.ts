@@ -30,6 +30,7 @@ export type SortDirection = (typeof SORT_DIRECTIONS)[number];
 export interface TableSort {
 	/** The `key` or `id` of the column. */
 	column: string;
+	/** `ascending`, smallest or earliest first, or `descending`. */
 	direction: SortDirection;
 }
 

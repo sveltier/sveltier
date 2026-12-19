@@ -15,7 +15,9 @@ declare module '../../core/defaults/context.js' {
 
 /** A start and an end, as ISO dates; either is `null` while it is empty. */
 export interface DateRange {
+	/** The first day, `YYYY-MM-DD`, or `null` while it is empty. */
 	start: string | null;
+	/** The last day, `YYYY-MM-DD`, on or after `start`, or `null` while it is empty. */
 	end: string | null;
 }
 

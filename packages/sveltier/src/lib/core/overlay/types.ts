@@ -29,7 +29,9 @@ export interface TriggerAttributes {
 	'aria-controls'?: string;
 	/** The overlay's id, for a tooltip that describes the control. */
 	'aria-describedby'?: string;
+	/** Opens or closes the overlay. */
 	onclick?: (event: MouseEvent) => void;
+	/** Opens the overlay from the keyboard, as a menu does with the arrow keys. */
 	onkeydown?: (event: KeyboardEvent) => void;
 	/** The attachment that hands the control to the overlay. */
 	[attachment: symbol]: Attachment<HTMLElement>;

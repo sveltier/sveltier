@@ -127,6 +127,21 @@ test('a Markdown page has every sample and type table of its page on the site', 
 	}
 });
 
+test('every documented prop says what it does', async ({ request }) => {
+	const manifest: { entries: { types: Record<string, ApiRow[]> }[] } = await (
+		await request.get('/agents/components.json')
+	).json();
+	// A field typed `never` only rules out a prop, such as an old name, and says so in its type.
+	const silent = manifest.entries.flatMap((entry) =>
+		Object.entries(entry.types).flatMap(([type, rows]) =>
+			rows
+				.filter((row) => row.type !== 'never' && !row.description?.trim())
+				.map((row) => `${type}.${row.name}`)
+		)
+	);
+	expect(silent, 'Give these a TSDoc comment').toEqual([]);
+});
+
 test('every type a documented prop refers to has a table of its own', async ({ request }) => {
 	const manifest: { entries: { types: Record<string, ApiRow[]> }[] } = await (
 		await request.get('/agents/components.json')

@@ -42,6 +42,7 @@ export interface RadioGroupOption<T extends string | number = string> {
 	label: string;
 	/** Help under the label, read out with the radio. */
 	hint?: string;
+	/** Shows the radio but keeps it from being chosen. */
 	disabled?: boolean;
 }
 
