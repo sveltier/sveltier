@@ -217,9 +217,10 @@ export default [
 		external: [/\/core\//, /\/primitives\//]
 	},
 	{
+		// The hairline and its orientation, which takes the shared ORIENTATIONS list.
 		name: 'Divider',
 		code: "export { Divider } from '@sveltier/ui';",
-		limit: '0.6 KB',
+		limit: '0.65 KB',
 		external: [/\/core\//]
 	},
 	{
@@ -276,10 +277,11 @@ export default [
 	},
 	{
 		// Its own code with the row styles it shares with Checkbox and Switch; the arrow keys are
-		// the platform's. The validation is measured apart.
+		// the platform's. The validation is measured apart. Content at the end of each row
+		// (append), lined up on the right, adds 0.12 KB.
 		name: 'RadioGroup',
 		code: "export { RadioGroup } from '@sveltier/ui';",
-		limit: '2.9 KB',
+		limit: '3.05 KB',
 		external: [/\/core\//]
 	},
 	{
@@ -484,10 +486,11 @@ export default [
 		external: [/\/core\//, /\/components\/Amount\//]
 	},
 	{
-		// Its own code and CSS: the dots, the keys, the shuffle and the keyboard.
+		// Its own code and CSS: the dots, the keys, the shuffle and the keyboard, and an error
+		// read as every field reads one.
 		name: 'PinPad',
 		code: "export { PinPad } from '@sveltier/ui';",
-		limit: '3 KB',
+		limit: '3.05 KB',
 		external: [/\/core\//]
 	},
 	{
@@ -662,7 +665,7 @@ export default [
 		name: 'index (everything)',
 		code: "export * from '@sveltier/ui';",
 		external: [/fallback\.js$/],
-		limit: '91.5 KB'
+		limit: '92 KB'
 	},
 	{
 		// What a typical app loads first: the root provider with a theme pack, a button, two
