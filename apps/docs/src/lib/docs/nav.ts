@@ -22,7 +22,8 @@ export const NAV: NavGroup[] = [
 			{ title: 'SvelteKit', path: 'getting-started/sveltekit' },
 			{ title: 'Vite', path: 'getting-started/vite' },
 			{ title: 'Fonts', path: 'getting-started/fonts' },
-			{ title: 'Server-side rendering', path: 'getting-started/server-rendering' }
+			{ title: 'Server-side rendering', path: 'getting-started/server-rendering' },
+			{ title: 'Versioning', path: 'getting-started/versioning' }
 		]
 	},
 	{
