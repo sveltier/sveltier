@@ -28,7 +28,7 @@
 <div class="stack">
 	<!-- The card itself: the number masked down to its last four digits, revealed on request. -->
 	<div class="face" class:frozen={wallet.cardFrozen}>
-		<Guilloche class="face__art" pattern="waves" lines={10} />
+		<Guilloche class="face__art" color="on-primary" pattern="waves" lines={10} />
 		<div class="face__top">
 			<span class="face__brand">Pocket</span>
 			{#if wallet.cardFrozen}<Chip size="sm" variant="tonal">Frozen</Chip>{/if}
@@ -37,6 +37,7 @@
 			class="face__number"
 			label="Card number"
 			value={CARD.number}
+			color="on-primary"
 			toggle
 			hideAfter={30_000}
 		/>
@@ -109,7 +110,7 @@
 			var(--sv-color-primary),
 			oklch(from var(--sv-color-primary) calc(l - 0.12) c calc(h + 40))
 		);
-		color: var(--sv-on-primary);
+		color: var(--sv-color-on-primary);
 		box-shadow: var(--sv-shadow);
 		transition: filter var(--sv-duration-normal) var(--sv-ease);
 	}
@@ -120,8 +121,6 @@
 		position: absolute;
 		inset: 0;
 		z-index: -1;
-		/* Lines in the card's text colour, which no Color names. */
-		--sv-color: var(--sv-on-primary);
 	}
 	.face__top,
 	.face__bottom {
@@ -138,10 +137,6 @@
 		font-family: var(--sv-font-data);
 		font-size: var(--sv-text-lg);
 		letter-spacing: 0.08em;
-	}
-	/* The reveal button in the card's text colour: SecureMask has no colour of its own to set. */
-	.face :global(.sv-secure-mask__toggle) {
-		--sv-color: var(--sv-on-primary);
 	}
 	.face__bottom {
 		font-size: var(--sv-text-sm);

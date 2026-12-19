@@ -5,6 +5,7 @@
 		DateRangePicker,
 		Pagination,
 		Table,
+		sortItems,
 		type TableColumn,
 		type TableSort
 	} from '@sveltier/ui';
@@ -18,8 +19,8 @@
 	let start = $state<string | null>(null);
 	let end = $state<string | null>(null);
 	let current = $state(1);
-	// The table sorts the rows it is given, so with pages the list is sorted here first, as the
-	// table would sort it, and each page is cut from the sorted list.
+	// The table sorts the rows it is given, so with pages the whole list is sorted here first with
+	// sortItems, in the order the table would show it, and each page is cut from the sorted list.
 	let sortBy = $state<TableSort | undefined>();
 
 	const shown = $derived(
@@ -31,23 +32,6 @@
 				(!end || t.date <= end)
 		)
 	);
-	const sorted = $derived.by(() => {
-		if (!sortBy) return shown;
-		const key = sortBy.column as keyof Trade;
-		const sign = sortBy.direction === 'ascending' ? 1 : -1;
-		return shown.toSorted((a, b) => {
-			const x = a[key];
-			const y = b[key];
-			return (
-				sign *
-				(typeof x === 'number' && typeof y === 'number'
-					? x - y
-					: String(x).localeCompare(String(y)))
-			);
-		});
-	});
-	const pages = $derived(Math.max(1, Math.ceil(sorted.length / PER_PAGE)));
-	const rows = $derived(sorted.slice((current - 1) * PER_PAGE, current * PER_PAGE));
 
 	// A filter that changes the list starts it over at its first page.
 	function toggle<T>(list: T[], item: T, on: boolean): T[] {
@@ -66,6 +50,10 @@
 		{ key: 'price', label: 'Price', sort: true, cell: price, stack: 'primary' },
 		{ key: 'status', label: 'Status', cell: status }
 	];
+
+	const sorted = $derived(sortItems(shown, columns, sortBy));
+	const pages = $derived(Math.max(1, Math.ceil(sorted.length / PER_PAGE)));
+	const rows = $derived(sorted.slice((current - 1) * PER_PAGE, current * PER_PAGE));
 </script>
 
 {#snippet side(t: Trade)}
