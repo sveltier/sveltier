@@ -1,7 +1,6 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import { pageHref } from '#lib/docs/href.js';
-	import Sidebar from '#lib/docs/Sidebar.svelte';
 	import Toc from '#lib/docs/Toc.svelte';
 	import { locate, toNavPath } from '#lib/docs/nav.js';
 	import type { LayoutProps } from './$types';
@@ -12,8 +11,7 @@
 </script>
 
 <div class="docs-layout">
-	<Sidebar />
-	<main class="docs-content" id="main">
+	<div class="docs-content">
 		<article class="doc">
 			{@render children()}
 		</article>
@@ -41,7 +39,7 @@
 			<a href="https://github.com/sveltier/sveltier/discussions/71" rel="external">Share feedback</a
 			>
 		</footer>
-	</main>
+	</div>
 	<aside class="docs-aside">
 		<Toc />
 	</aside>

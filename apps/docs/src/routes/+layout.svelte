@@ -20,17 +20,17 @@
 	import '../app.css';
 	import { page } from '$app/state';
 	import AppBar from '#lib/docs/AppBar.svelte';
-	import { createShell } from '#lib/docs/shell.svelte.js';
+	import Sidebar from '#lib/docs/Sidebar.svelte';
 	import { THEMES, type PackId } from '#lib/site.js';
-	import { UIProvider } from '@sveltier/ui';
+	import { AppLayout, Main, UIProvider } from '@sveltier/ui';
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
 	let pack = $state<PackId>('monolith');
-	createShell();
 
 	// Examples are whole apps shown in a frame, without the docs' own bar.
 	const example = $derived(page.route.id?.startsWith('/(examples)') ?? false);
+	const inDocs = $derived(page.route.id?.startsWith('/(docs)') ?? false);
 </script>
 
 <svelte:head>
@@ -40,9 +40,14 @@
 </svelte:head>
 
 <UIProvider themes={THEMES} light="{pack}-light" dark="{pack}-dark">
-	{#if !example}
-		<a class="docs-skip" href="#main">Skip to content</a>
-		<AppBar bind:pack />
+	{#if example}
+		{@render children()}
+	{:else}
+		<!-- The site's frame is the library's own app layout, with its skip link to the content. -->
+		<AppLayout class="docs-shell">
+			<AppBar bind:pack />
+			{#if inDocs}<Sidebar />{/if}
+			<Main>{@render children()}</Main>
+		</AppLayout>
 	{/if}
-	{@render children()}
 </UIProvider>
