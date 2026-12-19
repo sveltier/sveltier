@@ -12,6 +12,11 @@
 		--sv-on-color: var(--sv-color-background);
 	}
 
+	.sv-color-on-neutral {
+		--sv-color: var(--sv-color-background);
+		--sv-on-color: var(--sv-color-text);
+	}
+
 	/*
 	 * Variants: resting background, foreground, border and shadow. Hover and press mix the
 	 * foreground over the background by --sv-state-hover and --sv-state-press. Every variant

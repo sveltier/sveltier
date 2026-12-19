@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
-// Every colour the library paints comes from the theme: --sv-color-*, --sv-on-* and what is
+// Every colour the library paints comes from the theme: --sv-color-*, --sv-color-on-* and what is
 // mixed from them. A literal colour in a stylesheet would ignore the theme, its mode and the
 // app's own colours, so none is allowed. Inside url(…) colours draw a mask's shape and are
 // skipped; `transparent` and `currentColor` are not colours of their own.

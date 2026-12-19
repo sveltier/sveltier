@@ -17,7 +17,7 @@
 		<li>
 			<code>colors</code>: the colour roles (<a href={resolve('theming/colors')}>Colours</a>), each
 			an <code>oklch()</code> value, emitted as <code>--sv-color-*</code> and
-			<code>--sv-on-*</code>.
+			<code>--sv-color-on-*</code>.
 		</li>
 		<li>
 			<code>variables</code>: the <a href={resolve('theming/contract')}>theme contract</a>: type

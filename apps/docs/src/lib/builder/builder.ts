@@ -104,7 +104,7 @@ export const buildTheme = (state: BuilderState): ThemeDefinition =>
 export function themeStyle(theme: ThemeDefinition): string {
 	const declarations = [`color-scheme:${theme.dark ? 'dark' : 'light'}`];
 	for (const [name, value] of Object.entries(theme.colors)) {
-		declarations.push(`--sv-${name.startsWith('on-') ? name : `color-${name}`}:${value}`);
+		declarations.push(`--sv-color-${name}:${value}`);
 	}
 	for (const [name, value] of Object.entries(theme.variables)) {
 		declarations.push(`--sv-${name}:${value}`);

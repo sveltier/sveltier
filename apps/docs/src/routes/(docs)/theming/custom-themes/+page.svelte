@@ -23,7 +23,7 @@
 		</li>
 		<li>
 			Custom colours (like <code>brand</code> above) become <code>--sv-color-brand</code> and
-			<code>--sv-on-brand</code>.
+			<code>--sv-color-on-brand</code>.
 		</li>
 		<li>Extra variables are emitted as <code>--sv-&lt;name&gt;</code> too.</li>
 	</ul>

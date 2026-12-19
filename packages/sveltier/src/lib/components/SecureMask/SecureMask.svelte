@@ -13,6 +13,7 @@
 		revealed = $bindable(false),
 		toggle = false,
 		hideAfter,
+		color,
 		class: className,
 		ref = $bindable(null),
 		...rest
@@ -52,6 +53,7 @@
 			icon
 			variant="text"
 			size="xs"
+			{color}
 			class="sv-secure-mask__toggle"
 			aria-label={locale.t('reveal')}
 			aria-pressed={revealed}

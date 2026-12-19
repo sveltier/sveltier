@@ -163,7 +163,7 @@ describe('Button shared props', () => {
 	it('paints the variant in the colour', async () => {
 		await render(ButtonHarness, {});
 		expect(style().backgroundColor).toBe(paint('var(--sv-color-primary)'));
-		expect(style().color).toBe(paint('var(--sv-on-primary)'));
+		expect(style().color).toBe(paint('var(--sv-color-on-primary)'));
 	});
 });
 

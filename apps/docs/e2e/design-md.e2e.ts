@@ -4,7 +4,7 @@ import { expect, test } from '@playwright/test';
 // the theme's own, and every variable it names must exist, or it teaches agents to invent them.
 
 const PACKS = ['monolith', 'heritage', 'aurora', 'maison', 'milano'];
-/** Names the files mention to say they do not exist. Placeholders (`--sv-on-<name>`) never match. */
+/** Names the files mention to say they do not exist. Placeholders (`--sv-color-on-<name>`) never match. */
 const ABSENT = new Set(['--sv-space-4', '--sv-space-16']);
 
 for (const pack of PACKS) {

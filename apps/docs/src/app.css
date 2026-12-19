@@ -208,7 +208,7 @@ a:not([class*='sv-']) {
 .docs-button[aria-pressed='true'] {
 	border-color: transparent;
 	background-color: var(--sv-color-primary);
-	color: var(--sv-on-primary);
+	color: var(--sv-color-on-primary);
 }
 
 .docs-button--primary:hover {

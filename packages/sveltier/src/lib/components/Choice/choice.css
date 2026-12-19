@@ -61,7 +61,7 @@
 
 	.sv-choice--invalid {
 		--sv-color: var(--sv-color-error);
-		--sv-on-color: var(--sv-on-error);
+		--sv-on-color: var(--sv-color-on-error);
 	}
 
 	/*

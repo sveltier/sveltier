@@ -145,7 +145,7 @@
 	.sv-stepper__step--error .sv-stepper__marker {
 		background-color: var(--sv-color-error);
 		box-shadow: none;
-		color: var(--sv-on-error);
+		color: var(--sv-color-on-error);
 	}
 
 	.sv-stepper__text {

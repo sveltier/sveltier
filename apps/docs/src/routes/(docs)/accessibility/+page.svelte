@@ -20,7 +20,7 @@
 		<li>
 			Body, muted and subtle text, and every intent used as text: at least 4.5:1 on every surface.
 		</li>
-		<li>Text on filled intents (<code>--sv-on-*</code>): at least 4.5:1.</li>
+		<li>Text on filled intents (<code>--sv-color-on-*</code>): at least 4.5:1.</li>
 		<li>Text on tonal fills (chips, badges, alerts): at least 4.5:1.</li>
 		<li>Control boundaries (<code>border-strong</code>) and focus rings: at least 3:1.</li>
 	</ul>

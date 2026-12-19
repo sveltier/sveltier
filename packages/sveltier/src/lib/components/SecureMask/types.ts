@@ -1,5 +1,6 @@
 import type { HTMLAttributes } from 'svelte/elements';
 import type { ElementProps } from '../../core/props/element.js';
+import type { Color } from '../../core/props/types.js';
 
 /**
  * A secret shown in part, such as an account or card number: dots and its last characters,
@@ -42,5 +43,11 @@ export type SecureMaskProps = ElementProps<
 		toggle?: boolean;
 		/** Hides the value again this many milliseconds after it is revealed. */
 		hideAfter?: number;
+		/**
+		 * The colour of the reveal button. On a filled surface, its on- colour: a card face filled
+		 * with `primary` takes `color="on-primary"`.
+		 * @default 'primary'
+		 */
+		color?: Color;
 	}
 >;
