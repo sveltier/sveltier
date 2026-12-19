@@ -3,7 +3,7 @@
 // rows (name, type, default, description): `import rows from 'virtual:sveltier-api/ButtonProps'`.
 // One module per type, so a page bundles only the tables it shows. Descriptions and defaults
 // come from the JSDoc in the source, which is the single source of truth.
-import { writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
 import type { Plugin } from 'vite';
@@ -127,6 +127,32 @@ interface Extracted {
 	values: Record<string, string>;
 	/** Every exported type with no props of its own (a union, a function), with its type. */
 	aliases: Record<string, string>;
+	/** Every error code, with its kind and title, from `ERROR_CODES`. */
+	codes: Record<string, { kind: string; title: string }>;
+}
+
+/** The text of a property whose type is a string literal, as `kind` and `title` are. */
+function literal(checker: ts.TypeChecker, type: ts.Type, name: string, at: ts.Node): string {
+	const property = type.getProperty(name);
+	const value = property && checker.getTypeOfSymbolAtLocation(property, at);
+	return value?.isStringLiteral() ? value.value : '';
+}
+
+/** Every error code in `ERROR_CODES`, read from its declared type. */
+function errorCodes(
+	checker: ts.TypeChecker,
+	symbol: ts.Symbol,
+	at: ts.Node
+): Record<string, { kind: string; title: string }> {
+	const codes: Record<string, { kind: string; title: string }> = {};
+	for (const code of checker.getTypeOfSymbolAtLocation(symbol, at).getProperties()) {
+		const entry = checker.getTypeOfSymbolAtLocation(code, at);
+		codes[code.getName()] = {
+			kind: literal(checker, entry, 'kind', at),
+			title: literal(checker, entry, 'title', at)
+		};
+	}
+	return codes;
 }
 
 function extract(file = entry): Extracted {
@@ -150,12 +176,14 @@ function extract(file = entry): Extracted {
 	const descriptions: Record<string, string> = {};
 	const values: Record<string, string> = {};
 	const aliases: Record<string, string> = {};
+	let codes: Record<string, { kind: string; title: string }> = {};
 	for (const exported of checker.getExportsOfModule(module)) {
 		const symbol =
 			exported.flags & ts.SymbolFlags.Alias ? checker.getAliasedSymbol(exported) : exported;
 		if (symbol.flags & ts.SymbolFlags.Value) {
 			const type = checker.getTypeOfSymbolAtLocation(symbol, source);
 			values[exported.getName()] = checker.typeToString(type, source, FORMAT);
+			if (exported.getName() === 'ERROR_CODES') codes = errorCodes(checker, symbol, source);
 		}
 		if (!(symbol.flags & (ts.SymbolFlags.Interface | ts.SymbolFlags.TypeAlias))) continue;
 		const table = rows(checker, symbol, source);
@@ -175,20 +203,30 @@ function extract(file = entry): Extracted {
 		.getSourceFiles()
 		.map((sourceFile) => sourceFile.fileName)
 		.filter((name) => !external(name));
-	return { tables, descriptions, files, values, aliases };
+	return { tables, descriptions, files, values, aliases, codes };
 }
 
 const REPORT = fileURLToPath(new URL('../../../packages/sveltier/api.md', import.meta.url));
+const TOKENS = fileURLToPath(
+	new URL('../../../packages/sveltier/dist/styles/tokens.css', import.meta.url)
+);
+
+/** The names of the shared scale every theme uses, as `tokens.css` declares them. */
+function tokenNames(css = readFileSync(TOKENS, 'utf8')): string[] {
+	return [...new Set(Array.from(css.matchAll(/(--sv-[\w-]+)\s*:/g), ([, name]) => name!))];
+}
 const byName = (a: string, b: string) => a.localeCompare(b, 'en');
 
 /**
- * The public API as one Markdown file: every value the package exports with its type, and every
- * exported type with its props, their types, defaults and whether they are required. No
- * descriptions, so it changes only when the API does. It is committed, and CI fails when it
- * differs from the build: a change to it is a change to the API, which a changeset describes.
+ * The public API as one Markdown file: every value the package exports with its type, every
+ * exported type with its props, their types, defaults and whether they are required, the CSS
+ * custom properties of the shared scale and the error codes. No descriptions, so it changes only
+ * when the API does. It is committed, and CI fails when it differs from the build: a change to it
+ * is a change to the API, which a changeset describes, and a name that goes away needs a major.
  */
 export function apiReport(
-	api: Pick<Extracted, 'tables' | 'values' | 'aliases'> = extract()
+	api: Pick<Extracted, 'tables' | 'values' | 'aliases' | 'codes'> = extract(),
+	tokens: string[] = tokenNames()
 ): string {
 	const lines = [
 		'# @sveltier/ui API report',
@@ -214,6 +252,16 @@ export function apiReport(
 			const required = row.required ? ' (required)' : '';
 			lines.push(`- \`${row.name}\`${required}: \`${row.type.replace(/\s+/g, ' ')}\`${fallback}`);
 		}
+	}
+	// Names only: a value of the scale may be retuned; the theme contract and the colours are
+	// listed above, in THEME_VARIABLES, INTENT_COLORS and NEUTRAL_COLORS.
+	lines.push('', '## CSS custom properties', '');
+	const numeric = (a: string, b: string) => a.localeCompare(b, 'en', { numeric: true });
+	for (const name of [...tokens].sort(numeric)) lines.push(`- \`${name}\``);
+	lines.push('', '## Error codes', '');
+	for (const code of Object.keys(api.codes).sort(byName)) {
+		const { kind, title } = api.codes[code]!;
+		lines.push(`- \`${code}\` (${kind}): ${title}`);
 	}
 	return `${lines.join('\n')}\n`;
 }

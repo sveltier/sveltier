@@ -2413,3 +2413,84 @@ Written by the docs build from the declarations in `dist`. Do not edit it by han
 - `overscan`: `number`
 - `key`: `(index: number) => VirtualKey`
 - `ssrHeight`: `number`
+
+## CSS custom properties
+
+- `--sv-control-lg`
+- `--sv-control-md`
+- `--sv-control-sm`
+- `--sv-control-xl`
+- `--sv-control-xs`
+- `--sv-density-comfortable`
+- `--sv-density-compact`
+- `--sv-density-dense`
+- `--sv-focus-offset`
+- `--sv-focus-width`
+- `--sv-golden-major`
+- `--sv-golden-minor`
+- `--sv-hairline`
+- `--sv-leading-normal`
+- `--sv-leading-snug`
+- `--sv-leading-tight`
+- `--sv-press-scale`
+- `--sv-rule-total`
+- `--sv-space-2`
+- `--sv-space-3`
+- `--sv-space-5`
+- `--sv-space-8`
+- `--sv-space-13`
+- `--sv-space-21`
+- `--sv-space-34`
+- `--sv-space-55`
+- `--sv-space-89`
+- `--sv-space-144`
+- `--sv-state-hover`
+- `--sv-state-press`
+- `--sv-text-display`
+- `--sv-text-headline`
+- `--sv-text-label`
+- `--sv-text-lg`
+- `--sv-text-md`
+- `--sv-text-sm`
+- `--sv-text-title`
+- `--sv-text-xl`
+- `--sv-text-xs`
+- `--sv-tonal-text-mix`
+- `--sv-tonal-wash`
+- `--sv-weight-light`
+- `--sv-weight-medium`
+- `--sv-weight-regular`
+- `--sv-weight-semibold`
+
+## Error codes
+
+- `SV1001` (error): The root ThemeProvider has no themes
+- `SV1002` (error): Unknown theme
+- `SV1003` (error): Invalid colour or variable name
+- `SV1004` (error): Unsafe theme value
+- `SV1005` (error): Invalid theme name
+- `SV1006` (error): Invalid nonce
+- `SV1007` (error): useTheme() outside a ThemeProvider
+- `SV1008` (warning): Component rendered with no theme
+- `SV2001` (error): Display thresholds out of order
+- `SV2002` (warning): Invalid prop value
+- `SV3001` (error): Portal target not found
+- `SV3002` (error): Invalid item size
+- `SV3003` (error): Measured item without an index
+- `SV4001` (error): Closable chip that is also a button or a link
+- `SV4002` (warning): Tooltip on a control without an accessible name
+- `SV4003` (error): useToast() outside a UIProvider
+- `SV4004` (warning): Layout part not directly inside AppLayout
+- `SV4005` (warning): Two entries of a list with the same key
+- `SV4006` (warning): A row of a description list outside one
+- `SV4007` (warning): Tooltip's description replaced on its control
+- `SV4008` (warning): A prop under its old name
+- `SV4009` (warning): Menu radios that are not one choice of their group
+- `SV4010` (warning): A table that pins more than one column
+- `SV4011` (warning): A menu link that is checked, or a current item that is no link
+- `SV4012` (warning): A bar that hides on scroll but is not sticky
+- `SV4013` (warning): A table row that opens its detail and also goes somewhere
+- `SV4014` (warning): A table with a detail but no itemKey
+- `SV4015` (warning): A Badge used as a label
+- `SV5001` (warning): Field, dialog or table without an accessible name
+- `SV5002` (warning): Date or time not in the form the components read
