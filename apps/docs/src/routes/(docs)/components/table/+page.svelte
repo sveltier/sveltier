@@ -12,6 +12,7 @@
 		tableDetail,
 		tableEmpty,
 		tableLive,
+		tablePaged,
 		tablePinned,
 		tableRowLink,
 		tableSharedCell,
@@ -83,6 +84,12 @@
 		slide to their new places; a table of more than 89 rows jumps, so it sorts fast.
 	</p>
 	<Code title="Orders.svelte" code={tableSort} />
+	<p>
+		The Table sorts only the items it is given. To page a long list, sort the whole list with
+		<code>sortItems(items, columns, sortBy)</code>, the same order the Table uses, then give the
+		Table the page and bind <code>sortBy</code>:
+	</p>
+	<Code title="Orders.svelte" code={tablePaged} />
 
 	<h2 id="live">Scrolling, live data and the current row</h2>
 	<p>

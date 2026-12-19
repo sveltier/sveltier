@@ -401,6 +401,7 @@ export {
 export { Switch, type SwitchDefaults, type SwitchProps } from './components/Switch/index.js';
 export {
 	SORT_DIRECTIONS,
+	sortItems,
 	Table,
 	TABLE_ALIGNS,
 	TABLE_COLUMN_STACKS,

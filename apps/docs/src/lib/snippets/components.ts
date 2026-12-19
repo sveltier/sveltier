@@ -69,6 +69,7 @@ export { default as tableUsage } from '../examples/components/TableUsage.svelte?
 export { default as tableColumns } from '../examples/components/TableColumns.svelte?raw';
 
 export { default as tableSort } from '../examples/components/TableSort.svelte?raw';
+export { default as tablePaged } from '../examples/components/TablePaged.svelte?raw';
 
 export { default as tableLive } from '../examples/components/TableLive.svelte?raw';
 

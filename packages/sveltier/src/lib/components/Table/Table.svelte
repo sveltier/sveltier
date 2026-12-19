@@ -15,7 +15,7 @@
 	import { sharedClasses } from '../../core/props/classes.js';
 	import { move } from '../../primitives/motion/motion.js';
 	import '../../styles/visually-hidden.css';
-	import { compareValues } from './sort.js';
+	import { sortItems } from './sort.js';
 	import './table.css';
 	import {
 		SORT_DIRECTIONS,
@@ -138,23 +138,8 @@
 		return typeof value === 'number' || typeof value === 'bigint';
 	};
 
-	const collator = $derived(new Intl.Collator(locale.locale, { numeric: true }));
-
 	// The items in the order of the sorted column, empty values last either way.
-	const rows = $derived.by(() => {
-		const column =
-			sortBy && columns.find((column) => column.sort && nameOf(column) === sortBy?.column);
-		if (!column || !sortBy) return items;
-		const sign = sortBy.direction === 'descending' ? -1 : 1;
-		const { sort } = column;
-		if (typeof sort === 'function') return [...items].sort((a, b) => sign * sort(a, b));
-		return [...items].sort((a, b) => {
-			const x = valueOf(column, a);
-			const y = valueOf(column, b);
-			if (x == null || y == null) return x == null ? (y == null ? 0 : 1) : -1;
-			return sign * compareValues(x, y, collator);
-		});
-	});
+	const rows = $derived(sortItems(items, columns, sortBy, locale.locale));
 
 	// Rows slide to their new places when the order changes, up to this many; a longer table
 	// jumps, so it sorts fast.
