@@ -29,6 +29,7 @@
 		"!dist/**/*.test.*",
 		"!dist/**/*.spec.*",
 		"CHANGELOG.md",
+		"api.md",
 		"llms.txt",
 		"llms-full.txt",
 		"components.json",

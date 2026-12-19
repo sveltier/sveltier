@@ -149,10 +149,14 @@ Colours are `oklch()` custom properties (`--sv-*`), and all CSS lives in cascade
 - **SSR-first**: layouts render on the server as they stay, with nothing measured on the client.
 - **Svelte 5 only**: runes, snippets, callback props, `$bindable` and attachments, no legacy syntax.
 
-## Status
+## Versioning
 
-Sveltier is at **0.x**. Patch releases do not break your code. A breaking change comes in a minor
-version (0.2, 0.3), with upgrade notes in the [changelog](./packages/sveltier/CHANGELOG.md).
+Sveltier follows semantic versioning. A minor or patch update never breaks code that uses the
+public API: the exports and props, the `--sv-*` custom properties and the error codes, all listed
+in [`api.md`](./packages/sveltier/api.md). A renamed prop keeps working, with a warning in
+development, until the next major version. Upgrade notes are in the
+[changelog](./packages/sveltier/CHANGELOG.md); the details are on
+[Versioning](https://sveltier.com/getting-started/versioning).
 
 ## Contributing
 
