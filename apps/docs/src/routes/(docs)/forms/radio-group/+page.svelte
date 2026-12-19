@@ -4,7 +4,8 @@
 	import Code from '#lib/docs/Code.svelte';
 	import DocPage from '#lib/docs/DocPage.svelte';
 	import RadioGroupDemo from '#lib/docs/radio-group/RadioGroupDemo.svelte';
-	import { radioGroupUsage } from '#lib/snippets/forms.js';
+	import RadioGroupAppend from '#lib/examples/forms/RadioGroupAppend.svelte';
+	import { radioGroupAppend, radioGroupUsage } from '#lib/snippets/forms.js';
 	import RADIO_GROUP_PROPS from 'virtual:sveltier-api/RadioGroupProps';
 </script>
 
@@ -22,6 +23,15 @@
 	</p>
 	<RadioGroupDemo />
 	<Code title="Payout.svelte" code={radioGroupUsage} />
+
+	<h2 id="append">Content at the end</h2>
+	<p>
+		The <code>append</code> snippet receives each option and puts what it renders at the end of the row,
+		lined up on the right, such as a price. It is part of the radio's label, so it is read out with it,
+		and a press on it chooses the option.
+	</p>
+	<div class="docs-demo"><RadioGroupAppend /></div>
+	<Code title="Delivery.svelte" code={radioGroupAppend} />
 
 	<h2 id="validation">Validation</h2>
 	<p>

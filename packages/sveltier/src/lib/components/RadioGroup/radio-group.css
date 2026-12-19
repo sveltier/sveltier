@@ -33,6 +33,22 @@
 		column-gap: var(--sv-space-21);
 	}
 
+	/* With content at the end, each row spans the group and the content lines up on the right. */
+	.sv-radio-group--append > .sv-radio-group__options {
+		align-items: stretch;
+	}
+
+	.sv-radio-group--append .sv-choice__row {
+		display: flex;
+	}
+
+	.sv-radio-group__append {
+		margin-inline-start: auto;
+		padding-inline-start: var(--sv-space-13);
+		font-variant-numeric: tabular-nums;
+		white-space: nowrap;
+	}
+
 	.sv-radio-group__option--disabled > .sv-choice__row {
 		opacity: 0.382;
 		cursor: not-allowed;

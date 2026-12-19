@@ -25,6 +25,7 @@
 		validateOn,
 		required = false,
 		inline = false,
+		append,
 		name,
 		'aria-describedby': describedBy,
 		class: className,
@@ -100,6 +101,7 @@
 		'sv-radio-group',
 		sharedClasses(p, 'RadioGroup'),
 		inline && 'sv-radio-group--inline',
+		append && 'sv-radio-group--append',
 		field.error !== false && 'sv-choice--invalid',
 		className
 	]}
@@ -141,6 +143,7 @@
 						<span class="sv-radio__circle" aria-hidden="true"></span>
 					</span>
 					<span class="sv-choice__label">{option.label}</span>
+					{#if append}<span class="sv-radio-group__append">{@render append(option)}</span>{/if}
 				</label>
 				{#if option.hint}
 					<div class="sv-choice__messages">
