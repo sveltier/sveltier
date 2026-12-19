@@ -21,6 +21,13 @@
 	</p>
 	<NumberFieldDemo />
 	<Code title="Order.svelte" code={numberFieldUsage} />
+	<p>
+		For a number that is never empty, such as a quantity in a cart, keep your own value a number and
+		bind through a getter and a setter that puts one back when the field is cleared:
+		<code>bind:value=&lbrace;() =&gt; quantity, (next) =&gt; (quantity = next ?? 1)&rbrace;</code>,
+		with
+		<code>min=&lbrace;1&rbrace;</code>.
+	</p>
 
 	<h2 id="steps">Range and steps</h2>
 	<p>

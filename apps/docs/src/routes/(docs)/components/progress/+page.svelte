@@ -10,7 +10,7 @@
 
 <DocPage
 	title="Progress"
-	lede="Shows how far along a task is, or that it is busy, as a bar or a circle."
+	lede="Shows how far along a task is, or that it is busy: a bar, ProgressLinear, or a circle, ProgressCircular. There is no Progress component."
 >
 	<h2 id="usage">Usage</h2>
 	<p>
