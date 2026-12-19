@@ -1,5 +1,6 @@
 <script lang="ts">
 	// A count or a dot on its content, or alone in a line. See BadgeProps for the props.
+	import { DEV, warnBadgeLabel } from '#dev';
 	import { useDefaults } from '../../core/defaults/context.js';
 	import { sharedClasses } from '../../core/props/classes.js';
 	import { fade, motion, pop } from '../../primitives/motion/motion.js';
@@ -22,6 +23,8 @@
 
 	const resolve = useDefaults<BadgeDefaults>('Badge', { color: 'primary', max: 99 });
 	const p = $derived(resolve({ color, max }));
+
+	if (DEV) $effect(() => warnBadgeLabel('Badge', ref, { content, dot }));
 
 	const visible = $derived(dot || (content != null && content !== 0 && content !== ''));
 	const shown = $derived(

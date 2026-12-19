@@ -25,7 +25,8 @@ declare module '../../core/defaults/context.js' {
 
 /**
  * A count or a dot pinned to the top end corner of its content, or standing alone in a line
- * when it has none. A count of 0 hides it.
+ * when it has none. A count of 0 hides it. For a status or a tag ("Filled", "Open"), use a
+ * `Chip` with `size="sm"` and `variant="tonal"`.
  *
  * @example
  * <Badge id="inbox" content={3} label="unread messages">

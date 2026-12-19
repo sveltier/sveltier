@@ -18,5 +18,7 @@ export type DividerProps = ElementProps<
 		 * @default 'horizontal'
 		 */
 		orientation?: Orientation;
+		/** @deprecated Renamed `orientation="vertical"`. */
+		vertical?: never;
 	}
 >;

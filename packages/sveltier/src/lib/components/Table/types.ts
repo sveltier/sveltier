@@ -259,6 +259,8 @@ export type TableProps<T, K extends keyof T = keyof T> = ElementProps<
 		 * @default null
 		 */
 		expanded?: T[K] | null | T[K][];
+		/** @deprecated Renamed `expanded`. */
+		open?: never;
 		/**
 		 * Lets several rows be open at once, and `expanded` is then a list. One row opens at a time
 		 * without it: opening one closes the other.

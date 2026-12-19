@@ -48,6 +48,7 @@
 		detail,
 		multiple = false,
 		expanded = $bindable(),
+		open: renamed,
 		'aria-label': ariaLabel,
 		'aria-labelledby': ariaLabelledby,
 		'aria-describedby': ariaDescribedby,
@@ -254,6 +255,7 @@
 				warnRenamed('Table', "a column's primary", "stack: 'primary'", column.primary);
 			}
 		});
+		$effect(() => warnRenamed('Table', 'open', 'expanded', renamed));
 		$effect(() => {
 			if (!sortBy) return;
 			const sortable = columns.filter((column) => column.sort).map(nameOf);

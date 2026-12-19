@@ -132,7 +132,7 @@ export function warnPinned(component: string, labels: readonly string[]): void {
 
 /**
  * Warns about a table's `detail` that cannot work as written: on rows that are also links or call
- * `onrowclick`, whose press the detail takes, or without the `itemKey` that `open` holds.
+ * `onrowclick`, whose press the detail takes, or without the `itemKey` that `expanded` holds.
  */
 export function warnDetail(
 	component: string,
@@ -148,7 +148,7 @@ export function warnDetail(
 	if (table.itemKey === undefined) {
 		warn(
 			'SV4014',
-			`<${component}> has detail but no itemKey: open holds the itemKey values of the open rows, and a row closes when a fresh copy of its item replaces it. Add itemKey, such as itemKey="id".`
+			`<${component}> has detail but no itemKey: expanded holds the itemKey values of the open rows, and a row closes when a fresh copy of its item replaces it. Add itemKey, such as itemKey="id".`
 		);
 	}
 }
@@ -233,6 +233,19 @@ export function warnUnthemed(component: string): void {
 	warn(
 		'SV1008',
 		`<${component}> renders with no theme: there is no <UIProvider> above it, so it has none of the theme's colours, type and spacing, and toasts have nowhere to show. Wrap the app in <UIProvider themes={monolith}> once, in the root layout (src/routes/+layout.svelte, or App.svelte with Vite alone), with UIProvider from '@sveltier/ui' and monolith from '@sveltier/ui/themes/monolith'.`
+	);
+}
+
+/** Warns when a badge holds text but has no count or dot to show: a label meant as a Chip. */
+export function warnBadgeLabel(
+	component: string,
+	element: HTMLElement | null | undefined,
+	badge: { content: unknown; dot: boolean }
+): void {
+	if (!element || badge.content !== undefined || badge.dot || !element.textContent?.trim()) return;
+	warn(
+		'SV4015',
+		`<${component}> holds the text "${element.textContent.trim()}" but has no content or dot, so it shows no badge. A badge is a count on something; for a status or a tag use <Chip size="sm" variant="tonal">, and for a count pass content.`
 	);
 }
 

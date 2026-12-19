@@ -166,8 +166,8 @@ export const ERROR_CODES = {
 		kind: 'warning',
 		title: 'A prop under its old name',
 		cause:
-			'Before the API settled for beta, a few props were renamed so that the same thing has the same name everywhere: the choices of a `Select` and a `Combobox` are `options`, as on `NativeSelect` and `RadioGroup`, and an `Accordion` item has a `label`, as a tab does. A prop or a field under its old name is ignored.',
-		fix: 'Use the new name the warning gives: `options` for `items` on `Select` and `Combobox`, `label` for `title` in `Accordion` items. The types name it too, on the old name.'
+			'A few props were renamed so that the same thing has the same name everywhere: the choices of a `Select` and a `Combobox` are `options`, as on `NativeSelect` and `RadioGroup`; an `Accordion` item has a `label`, as a tab does; a `Divider` takes `orientation`, as a `Stepper` does; and the rows of a `Table` whose detail shows are `expanded`, as the open nodes of a `Tree` are. A prop or a field under its old name is ignored.',
+		fix: 'Use the new name the warning gives: `options` for `items` on `Select` and `Combobox`, `label` for `title` in `Accordion` items, `orientation="vertical"` for `vertical` on `Divider`, `bind:expanded` for `bind:open` on `Table`. The types name it too, on the old name.'
 	},
 	SV4009: {
 		kind: 'warning',
@@ -208,8 +208,15 @@ export const ERROR_CODES = {
 		kind: 'warning',
 		title: 'A table with a detail but no itemKey',
 		cause:
-			'`open` holds the `itemKey` values of the open rows, so a row stays open while the items are replaced by fresh copies, as live data is, and while the table sorts. Without `itemKey`, a row is known by its item, and the detail closes when a copy replaces it.',
-		fix: 'Give the table the property that tells items apart, such as `itemKey="id"`, and keep that value in `open`.'
+			'`expanded` holds the `itemKey` values of the open rows, so a row stays open while the items are replaced by fresh copies, as live data is, and while the table sorts. Without `itemKey`, a row is known by its item, and the detail closes when a copy replaces it.',
+		fix: 'Give the table the property that tells items apart, such as `itemKey="id"`, and keep that value in `expanded`.'
+	},
+	SV4015: {
+		kind: 'warning',
+		title: 'A Badge used as a label',
+		cause:
+			'A `Badge` is a count or a dot on its content, such as the unread messages on an inbox icon; it shows `content` or `dot`. Text in it with neither, such as a status ("Filled", "Open"), shows as plain text with no badge, and reads as nothing more.',
+		fix: 'For a status or a tag, use `<Chip size="sm" variant="tonal" color="success">Filled</Chip>`. For a count, give the badge `content`, or `dot` for a mark without a number.'
 	},
 	SV5001: {
 		kind: 'warning',
