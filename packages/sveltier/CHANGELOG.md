@@ -1,5 +1,29 @@
 # @sveltier/ui
 
+## 0.2.0
+
+### Minor Changes
+
+- f778455: Breaking: the text colour on a filled colour is now `--sv-color-on-<name>` (`--sv-color-on-primary`), not `--sv-on-<name>`. Every colour of a theme is named `--sv-color-` and its key, so the names can be guessed. Rename the variable in your own CSS.
+
+  `color` takes `on-<colour>`, which draws in the text colour of that fill: a pattern or a button on a card filled with `primary` takes `color="on-primary"`. `SecureMask` takes `color` for its reveal button.
+
+- 9215198: Breaking, for one name per thing across the API:
+
+  - `Divider` takes `orientation="vertical"` in place of `vertical`, as `Stepper` does. The shared list is the new `ORIENTATIONS` export, with the `Orientation` type; `STEPPER_ORIENTATIONS` and `StepperOrientation` are gone.
+  - `Table` holds the rows whose detail shows in `expanded` (was `open`), the name `Tree` uses: `bind:expanded`.
+  - `PinPad` `error` takes what every field's `error` takes: a message, a list of messages of which the first shows, or `true` for wrong without a message.
+  - The `dismissable` and `typeahead` primitives take `ondismiss` and `onmatch` (were `onDismiss`, `onMatch`), lowercase like every other callback.
+
+- 774b4ef: `RadioGroup` takes an `append` snippet, called with each option, for content at the end of its row lined up on the right, such as the price of a delivery option. It is part of the radio's label, so it is read out with it and a press on it chooses the option.
+- 84bebd7: `sortItems(items, columns, sortBy, locale?)` gives the items in the order a `Table` shows them for `sortBy`, for an app that pages a long list: sort the whole list with it, then give the Table the page.
+
+### Patch Changes
+
+- a058553: In development, a `Badge` that holds text but has no `content` or `dot` warns (SV4015) and points to `Chip` for a status or a tag. A `Divider` given `vertical` and a `Table` given `open` warn with their new names (SV4008).
+- 101962e: Every prop and field in the types says what it does: option `value` and `disabled`, `Slider` `min` and `max`, `DateRange` `start` and `end`, `TableSort` `direction`, and the attributes a `Field`, a trigger or a context menu target receives.
+- 8c8a0b8: The docs that ship with the package say how to test a Toast, a SecureMask and the CommandPalette shortcut, how to keep a NumberField from being empty, and that the progress components are `ProgressLinear` and `ProgressCircular`.
+
 ## 0.1.7
 
 ### Patch Changes
