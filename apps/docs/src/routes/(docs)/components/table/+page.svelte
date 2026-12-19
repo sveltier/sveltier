@@ -12,6 +12,7 @@
 		tableDetail,
 		tableEmpty,
 		tableLive,
+		tablePaged,
 		tablePinned,
 		tableRowLink,
 		tableSharedCell,
@@ -83,6 +84,12 @@
 		slide to their new places; a table of more than 89 rows jumps, so it sorts fast.
 	</p>
 	<Code title="Orders.svelte" code={tableSort} />
+	<p>
+		The Table sorts only the items it is given. To page a long list, sort the whole list with
+		<code>sortItems(items, columns, sortBy)</code>, the same order the Table uses, then give the
+		Table the page and bind <code>sortBy</code>:
+	</p>
+	<Code title="Orders.svelte" code={tablePaged} />
 
 	<h2 id="live">Scrolling, live data and the current row</h2>
 	<p>
@@ -155,10 +162,10 @@
 	</p>
 	<p>
 		The snippet receives the item and <code>close</code>, which closes the detail and gives the
-		focus back to the row's button. <code>open</code> holds the <code>itemKey</code> value of the
-		open row, or <code>null</code>, so the row stays open while the table sorts and while fresh
+		focus back to the row's button. <code>expanded</code> holds the <code>itemKey</code> value of
+		the open row, or <code>null</code>, so the row stays open while the table sorts and while fresh
 		copies of the items arrive; bind it to open a row from elsewhere. One row opens at a time; with
-		<code>multiple</code>, any number do, and <code>open</code> is a list.
+		<code>multiple</code>, any number do, and <code>expanded</code> is a list.
 	</p>
 	<div class="docs-demo"><TableDetail /></div>
 	<Code title="Signals.svelte" code={tableDetail} />

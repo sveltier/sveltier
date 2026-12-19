@@ -51,6 +51,28 @@ jobs:
       - name: Check the agent docs in the package
         run: node packages/sveltier/scripts/check-agent-docs.js
 
+      # The docs build writes the public API to packages/sveltier/api.md: every export, every
+      # prop with its type and default. Committed, it is the frozen API: the build must match it,
+      # and a pull request that changes it says what changed in a changeset.
+      - name: Check the API report
+        run: |
+          if ! git diff --exit-code -- packages/sveltier/api.md; then
+            echo "::error file=packages/sveltier/api.md::The public API differs from the committed report. Run pnpm build and commit packages/sveltier/api.md."
+            exit 1
+          fi
+
+      - name: Ask for a changeset when the API changes
+        if: github.event_name == 'pull_request'
+        run: |
+          git fetch --depth=1 origin "$GITHUB_BASE_REF"
+          if ! git diff --quiet FETCH_HEAD -- packages/sveltier/api.md; then
+            added=$(git diff --name-only --diff-filter=A FETCH_HEAD -- '.changeset/*.md')
+            if [ -z "$added" ]; then
+              echo "::error file=packages/sveltier/api.md::This pull request changes the public API. Add a changeset that says what changed: pnpm changeset."
+              exit 1
+            fi
+          fi
+
       - name: Lint
         run: pnpm lint
 

@@ -13,7 +13,7 @@
 >
 	<h2 id="dismissable">Dismissable layers</h2>
 	<p>
-		<code>dismissable()</code> registers an element as a layer and calls <code>onDismiss</code> with the
+		<code>dismissable()</code> registers an element as a layer and calls <code>ondismiss</code> with the
 		reason when the user dismisses it. The component decides what to do, usually close.
 	</p>
 	<LayerDemo />

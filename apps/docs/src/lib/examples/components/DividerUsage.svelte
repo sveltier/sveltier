@@ -9,6 +9,6 @@
 <!-- In a row, a vertical divider is as tall as the row. -->
 <div style="display: flex">
 	<Button variant="text">Week</Button>
-	<Divider vertical />
+	<Divider orientation="vertical" />
 	<Button variant="text">Export</Button>
 </div>

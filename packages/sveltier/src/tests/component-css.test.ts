@@ -83,7 +83,7 @@ describe('variables in stylesheets', () => {
 		for (const file of sheets) collect(readFileSync(file, 'utf8'), SET);
 		for (const file of sources(lib, /\.(svelte|ts)$/))
 			collect(readFileSync(file, 'utf8'), SET_INLINE);
-		expect(set.has('--sv-color-primary') && set.has('--sv-on-primary')).toBe(true);
+		expect(set.has('--sv-color-primary') && set.has('--sv-color-on-primary')).toBe(true);
 
 		const unset = sheets.flatMap((file) =>
 			[...readFileSync(file, 'utf8').matchAll(READ)]

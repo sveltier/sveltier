@@ -209,7 +209,7 @@ ${table(
 	])
 )}
 
-Text on a filled colour is \`--sv-on-<name>\` (\`--sv-on-primary\`). The status colours are for meaning only: a rise, a fall, an error, a warning. Components take them through \`color\` (\`<Button color="error">\`, \`<Chip color="success">\`); give a component a colour that way rather than overriding its CSS.
+Text on a filled colour is \`--sv-color-on-<name>\` (\`--sv-color-on-primary\`). The status colours are for meaning only: a rise, a fall, an error, a warning. Components take them through \`color\` (\`<Button color="error">\`, \`<Chip color="success">\`); give a component a colour that way rather than overriding its CSS.
 
 ## Typography
 

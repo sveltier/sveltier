@@ -1,5 +1,8 @@
+import { createRawSnippet } from 'svelte';
 import { afterAll, describe, expect, it, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
+import Badge from '../lib/components/Badge/Badge.svelte';
+import Divider from '../lib/components/Divider/Divider.svelte';
 import AppLayoutHarness from './fixtures/AppLayoutHarness.svelte';
 import ButtonHarness from './fixtures/ButtonHarness.svelte';
 import CheckboxHarness from './fixtures/CheckboxHarness.svelte';
@@ -123,6 +126,28 @@ describe('development checks in components', () => {
 				`<Table> got sortBy.column="status". Valid values: 'symbol' | 'quantity' | 'price' | 'value'. Sort by a column with sort.`
 			);
 	});
+	it('point a badge used as a label to Chip, and leave a counting badge alone', async () => {
+		const text = (words: string) =>
+			createRawSnippet(() => ({ render: () => `<span>${words}</span>` }));
+		await render(Badge, { content: 3, children: text('Inbox') });
+		expect(logged()).not.toContain('SV4015');
+		await render(Badge, { children: text('Filled') });
+		await expect
+			.poll(logged)
+			.toContain(
+				'[sveltier SV4015] <Badge> holds the text "Filled" but has no content or dot, so it shows no badge.'
+			);
+	});
+
+	it('name the new name of a renamed prop', async () => {
+		await render(Divider, { vertical: true } as never);
+		await expect
+			.poll(logged)
+			.toContain(
+				'[sveltier SV4008] <Divider> takes orientation="vertical"; vertical is its old name and does nothing now.'
+			);
+	});
+
 	it('warn about two select options with the same value', async () => {
 		await render(SelectHarness, {
 			options: [

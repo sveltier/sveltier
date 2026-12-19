@@ -45,6 +45,7 @@ declare module '../defaults/context.js' {
 export interface ToastAction {
 	/** The button's text, short: "Undo", "Retry", "View". */
 	label: string;
+	/** What the button does. The toast closes once it has run. */
 	onclick: () => void;
 }
 

@@ -36,6 +36,7 @@ declare module '../../core/defaults/context.js' {
 
 /** A labelled tick under a Slider's track. */
 export interface SliderTick {
+	/** Where the tick sits, between the slider's `min` and `max`. */
 	value: number;
 	/** What the tick says. Read out as the slider's value while it sits on the tick. */
 	label: string;
@@ -52,9 +53,15 @@ type SliderOwnProps = Partial<SliderDefaults> & {
 	 * `value` is set. `oninput` is the DOM event, for following a drag.
 	 */
 	onchange?: (value: number) => void;
-	/** @default 0 */
+	/**
+	 * The lowest value, at the start of the track.
+	 * @default 0
+	 */
 	min?: number;
-	/** @default 100 */
+	/**
+	 * The highest value, at the end of the track.
+	 * @default 100
+	 */
 	max?: number;
 	/**
 	 * The distance between the values the slider stops at.

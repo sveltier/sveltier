@@ -10,7 +10,7 @@
 
 <DocPage
 	title="Badge"
-	lede="Pins a count or a dot to the corner of a button, an avatar or an icon, or labels a line of text."
+	lede="Pins a count or a dot to the corner of a button, an avatar or an icon, or stands alone in a line of text."
 >
 	<h2 id="usage">Usage</h2>
 	<p>
@@ -20,6 +20,15 @@
 	</p>
 	<BadgeDemo />
 	<Code title="Inbox.svelte" code={badgeUsage} />
+
+	<h2 id="when">When to use it</h2>
+	<p>
+		For a count or a mark on something. A badge shows its <code>content</code> or its
+		<code>dot</code>; text written inside it is what it sits on, not the badge. For a status or a
+		tag such as Filled or Open, use a <a href={resolve('components/chip')}>Chip</a>:
+		<code>&lt;Chip size="sm" variant="tonal" color="success"&gt;Filled&lt;/Chip&gt;</code>. In
+		development, a badge that holds text with neither warns (SV4015).
+	</p>
 
 	<h2 id="accessibility">Accessibility</h2>
 	<p>

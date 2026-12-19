@@ -3,6 +3,7 @@
 // rows (name, type, default, description): `import rows from 'virtual:sveltier-api/ButtonProps'`.
 // One module per type, so a page bundles only the tables it shows. Descriptions and defaults
 // come from the JSDoc in the source, which is the single source of truth.
+import { writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
 import type { Plugin } from 'vite';
@@ -122,6 +123,10 @@ interface Extracted {
 	descriptions: Record<string, string>;
 	/** The declaration files they were read from. */
 	files: string[];
+	/** Every value the package exports, by name, with its type. */
+	values: Record<string, string>;
+	/** Every exported type with no props of its own (a union, a function), with its type. */
+	aliases: Record<string, string>;
 }
 
 function extract(file = entry): Extracted {
@@ -143,12 +148,24 @@ function extract(file = entry): Extracted {
 	}
 	const tables: Record<string, ApiRow[]> = {};
 	const descriptions: Record<string, string> = {};
+	const values: Record<string, string> = {};
+	const aliases: Record<string, string> = {};
 	for (const exported of checker.getExportsOfModule(module)) {
 		const symbol =
 			exported.flags & ts.SymbolFlags.Alias ? checker.getAliasedSymbol(exported) : exported;
+		if (symbol.flags & ts.SymbolFlags.Value) {
+			const type = checker.getTypeOfSymbolAtLocation(symbol, source);
+			values[exported.getName()] = checker.typeToString(type, source, FORMAT);
+		}
 		if (!(symbol.flags & (ts.SymbolFlags.Interface | ts.SymbolFlags.TypeAlias))) continue;
 		const table = rows(checker, symbol, source);
-		if (table.length === 0) continue;
+		if (table.length === 0) {
+			// A list of literals in the order it was written; anything else as TypeScript prints it.
+			const type = checker.getDeclaredTypeOfSymbol(symbol);
+			aliases[exported.getName()] =
+				literals(checker, symbol) ?? checker.typeToString(type, source, FORMAT);
+			continue;
+		}
 		tables[exported.getName()] = table;
 		descriptions[exported.getName()] = ts
 			.displayPartsToString(symbol.getDocumentationComment(checker))
@@ -158,7 +175,47 @@ function extract(file = entry): Extracted {
 		.getSourceFiles()
 		.map((sourceFile) => sourceFile.fileName)
 		.filter((name) => !external(name));
-	return { tables, descriptions, files };
+	return { tables, descriptions, files, values, aliases };
+}
+
+const REPORT = fileURLToPath(new URL('../../../packages/sveltier/api.md', import.meta.url));
+const byName = (a: string, b: string) => a.localeCompare(b, 'en');
+
+/**
+ * The public API as one Markdown file: every value the package exports with its type, and every
+ * exported type with its props, their types, defaults and whether they are required. No
+ * descriptions, so it changes only when the API does. It is committed, and CI fails when it
+ * differs from the build: a change to it is a change to the API, which a changeset describes.
+ */
+export function apiReport(
+	api: Pick<Extracted, 'tables' | 'values' | 'aliases'> = extract()
+): string {
+	const lines = [
+		'# @sveltier/ui API report',
+		'',
+		'Written by the docs build from the declarations in `dist`. Do not edit it by hand: rebuild',
+		'(`pnpm build`) and commit it. A change here is a change to the public API.',
+		'',
+		'## Values',
+		''
+	];
+	for (const name of Object.keys(api.values).sort(byName)) {
+		lines.push(`- \`${name}\`: \`${api.values[name]!.replace(/\s+/g, ' ')}\``);
+	}
+	lines.push('', '## Type aliases', '');
+	for (const name of Object.keys(api.aliases).sort(byName)) {
+		lines.push(`- \`${name}\`: \`${api.aliases[name]!.replace(/\s+/g, ' ')}\``);
+	}
+	lines.push('', '## Types');
+	for (const name of Object.keys(api.tables).sort(byName)) {
+		lines.push('', `### ${name}`, '');
+		for (const row of api.tables[name]!) {
+			const fallback = row.default ? ` = \`${row.default}\`` : '';
+			const required = row.required ? ' (required)' : '';
+			lines.push(`- \`${row.name}\`${required}: \`${row.type.replace(/\s+/g, ' ')}\`${fallback}`);
+		}
+	}
+	return `${lines.join('\n')}\n`;
 }
 
 /** Every exported interface and type alias of the package, by name. */
@@ -172,8 +229,12 @@ export function sveltierApi(): Plugin {
 	// Building the type program takes a moment, so it is built once and again only when the
 	// package's declarations change (the dev script rebuilds them in watch mode).
 	let api: Extracted | undefined;
+	let building = false;
 	return {
 		name: 'sveltier-api',
+		configResolved(config) {
+			building = config.command === 'build' && !config.build.watch;
+		},
 		resolveId: (id) => (id === ALL || id.startsWith(PREFIX) ? `\0${id}` : undefined),
 		load(id) {
 			if (!id.startsWith(`\0${ALL}`)) return;
@@ -195,6 +256,10 @@ export function sveltierApi(): Plugin {
 		},
 		watchChange(id) {
 			if (api?.files.includes(id)) api = undefined;
+		},
+		// A production build writes the API report next to the package.
+		buildEnd() {
+			if (building) writeFileSync(REPORT, apiReport(api ?? extract()));
 		}
 	};
 }

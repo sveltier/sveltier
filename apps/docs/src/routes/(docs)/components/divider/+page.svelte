@@ -13,8 +13,8 @@
 >
 	<h2 id="usage">Usage</h2>
 	<p>
-		A Divider fills the width of its container. With <code>vertical</code> it runs top to bottom and,
-		in a flex row, stretches to the row's height.
+		A Divider fills the width of its container. With <code>orientation="vertical"</code> it runs top to
+		bottom and, in a flex row, stretches to the row's height.
 	</p>
 	<DividerDemo />
 	<Code title="Balances.svelte" code={dividerUsage} />

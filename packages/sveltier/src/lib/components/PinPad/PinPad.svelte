@@ -2,6 +2,7 @@
 	// A PIN entered on a keypad of its own. See PinPadProps for the props.
 	import { onMount } from 'svelte';
 	import { useDefaults } from '../../core/defaults/context.js';
+	import { readError } from '../../core/form/field.svelte.js';
 	import { useLocale } from '../../core/locale/locale.js';
 	import { sharedClasses } from '../../core/props/classes.js';
 	import '../../styles/visually-hidden.css';
@@ -26,6 +27,8 @@
 		...rest
 	}: PinPadProps = $props();
 
+	// A message to show, `true` for wrong without one, or `false`.
+	const invalid = $derived(readError(error));
 	const uid = $props.id();
 	const id = $derived(idProp ?? uid);
 	const resolve = useDefaults<PinPadDefaults>('PinPad', {
@@ -90,11 +93,11 @@
 	{id}
 	role="group"
 	aria-labelledby="{id}-label"
-	aria-describedby={error ? `${id}-error` : undefined}
+	aria-describedby={typeof invalid === 'string' ? `${id}-error` : undefined}
 	class={[
 		'sv-pin-pad',
 		sharedClasses(p, 'PinPad'),
-		error && 'sv-pin-pad--invalid',
+		invalid && 'sv-pin-pad--invalid',
 		p.disabled && 'sv-pin-pad--disabled',
 		className
 	]}
@@ -103,7 +106,7 @@
 	<div class="sv-pin-pad__label" id="{id}-label">{label}</div>
 	<!-- Drawn again for each new error, so the dots shake once each time. -->
 	{#key error}
-		<div class={['sv-pin-pad__dots', error && 'sv-pin-pad__dots--shake']} aria-hidden="true">
+		<div class={['sv-pin-pad__dots', invalid && 'sv-pin-pad__dots--shake']} aria-hidden="true">
 			{#each { length }, index (index)}
 				<span class={['sv-pin-pad__dot', index < entered && 'sv-pin-pad__dot--filled']}></span>
 			{/each}
@@ -112,7 +115,7 @@
 	<div class="sv-visually-hidden" aria-live="polite">
 		{locale.t('pinProgress', { count: entered, length })}
 	</div>
-	{#if error}<p class="sv-pin-pad__error" id="{id}-error">{error}</p>{/if}
+	{#if typeof invalid === 'string'}<p class="sv-pin-pad__error" id="{id}-error">{invalid}</p>{/if}
 	{#if name}<input type="hidden" {name} {value} />{/if}
 	<div class="sv-pin-pad__keys">
 		{#each digits.slice(0, 9) as digit (digit)}

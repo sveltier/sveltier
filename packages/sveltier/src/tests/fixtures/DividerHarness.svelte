@@ -13,7 +13,7 @@
 	</div>
 	<div data-testid="row" style="display: flex; align-items: center; block-size: 40px">
 		<span>Filter</span>
-		<Divider vertical data-testid="vertical" />
+		<Divider orientation="vertical" data-testid="vertical" />
 		<span>Sort</span>
 	</div>
 </ThemeProvider>

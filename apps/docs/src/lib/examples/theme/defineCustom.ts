@@ -6,7 +6,7 @@ export const brand = defineTheme(
 	{
 		colors: {
 			primary: 'oklch(0.52 0.16 255)', // on-primary is computed for you
-			brand: 'oklch(0.62 0.17 35)' // custom colour: --sv-color-brand, --sv-on-brand
+			brand: 'oklch(0.62 0.17 35)' // custom colour: --sv-color-brand, --sv-color-on-brand
 		},
 		variables: {
 			'radius-md': '13px',

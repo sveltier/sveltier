@@ -15,7 +15,7 @@
 			{@attach focusTrap({ returnFocus: opener })}
 			{@attach inertOthers()}
 			{@attach scrollLock()}
-			{@attach dismissable({ onDismiss: () => (open = false) })}
+			{@attach dismissable({ ondismiss: () => (open = false) })}
 		>
 			<h2 id="sheet-title">Confirm transfer</h2>
 			…

@@ -24,7 +24,7 @@
 				{@attach focusTrap({ returnFocus: opener })}
 				{@attach inertOthers()}
 				{@attach scrollLock()}
-				{@attach dismissable({ onDismiss: () => (open = false) })}
+				{@attach dismissable({ ondismiss: () => (open = false) })}
 			>
 				<h2 id="sheet-title" class="docs-sheet__title">Confirm transfer</h2>
 				<p>€1,250.00 to Alex Morgan, arriving in seconds.</p>

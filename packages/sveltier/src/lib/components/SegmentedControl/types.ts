@@ -41,9 +41,11 @@ declare module '../../core/defaults/context.js' {
 
 /** One choice of a SegmentedControl. */
 export interface SegmentedControlOption<T extends string | number = string> {
+	/** What the control's value becomes when this segment is chosen. */
 	value: T;
 	/** What the segment says. */
 	label: string;
+	/** Shows the segment but keeps it from being chosen. */
 	disabled?: boolean;
 	/**
 	 * A short text that the theme's Tooltip shows over the segment on hover and on keyboard focus,

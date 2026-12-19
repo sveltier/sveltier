@@ -23,11 +23,11 @@
 	];
 
 	// The id of the open signal, or null: bind it to open one from elsewhere, or to save it.
-	let open = $state<string | null>(null);
+	let expanded = $state<string | null>(null);
 </script>
 
 <!-- A press on a row opens its reason right under it; on a phone, under its block. -->
-<Table caption="Signals" {columns} items={signals} itemKey="id" stack="sm" bind:open>
+<Table caption="Signals" {columns} items={signals} itemKey="id" stack="sm" bind:expanded>
 	{#snippet detail(signal, close)}
 		<div class="reason">
 			<p>{signal.side} {signal.symbol} at {signal.price}: {signal.reason}</p>

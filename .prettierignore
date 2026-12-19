@@ -5,3 +5,5 @@ build
 coverage
 test-results
 playwright-report
+# Written by the docs build, and compared as it is written
+packages/sveltier/api.md

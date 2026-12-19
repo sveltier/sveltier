@@ -105,7 +105,7 @@
 		{@attach enter}
 		{@attach anchored({ anchor, side, align, offset })}
 		{@attach dismissable({
-			onDismiss: close,
+			ondismiss: close,
 			escape: !persistent,
 			outside: !persistent,
 			focusOutside: !persistent,

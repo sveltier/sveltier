@@ -98,7 +98,7 @@
 
 	.sv-calendar__cell--chosen > .sv-calendar__day {
 		background-color: var(--sv-color-primary);
-		color: var(--sv-on-primary);
+		color: var(--sv-color-on-primary);
 	}
 
 	.sv-calendar__day[aria-disabled='true'] {

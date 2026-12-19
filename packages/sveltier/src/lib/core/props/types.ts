@@ -10,6 +10,10 @@ import type { IntentColor } from '../theme/types.js';
 export const DENSITIES = ['dense', 'compact', 'default', 'comfortable'] as const;
 export type Density = (typeof DENSITIES)[number];
 
+/** Which way a component runs: in a row, or in a column. */
+export const ORIENTATIONS = ['horizontal', 'vertical'] as const;
+export type Orientation = (typeof ORIENTATIONS)[number];
+
 /** Overall scale of a component. `md` is the baseline. */
 export const SIZES = ['xs', 'sm', 'md', 'lg', 'xl'] as const;
 export type Size = (typeof SIZES)[number];
@@ -53,11 +57,17 @@ export interface CustomColors {}
 
 /**
  * A component's colour: an intent, `neutral` (the text colour, with the background as its
- * on-colour), or a custom colour registered in `CustomColors`.
+ * on-colour), or a custom colour registered in `CustomColors`. `on-<colour>` draws in the text
+ * colour of that filled colour, for a component placed on it: a pattern or a button on a card
+ * filled with `primary` takes `color="on-primary"`.
  */
 // The conditional re-creates the union without its alias name, so a type error lists every
 // colour, custom ones included, instead of saying only "Color".
-export type Color = IntentColor | 'neutral' | Extract<keyof CustomColors, string> extends infer C
+export type Color =
+	| IntentColor
+	| 'neutral'
+	| Extract<keyof CustomColors, string>
+	| `on-${IntentColor | 'neutral' | Extract<keyof CustomColors, string>}` extends infer C
 	? C
 	: never;
 

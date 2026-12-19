@@ -3,7 +3,8 @@ import { describe, expect, it } from 'vitest';
 import TableColumnsHarness from '../../../tests/fixtures/TableColumnsHarness.svelte';
 import TableDetailHarness from '../../../tests/fixtures/TableDetailHarness.svelte';
 import TableHarness from '../../../tests/fixtures/TableHarness.svelte';
-import { compareValues } from './sort.js';
+import { compareValues, sortItems } from './sort.js';
+import type { TableColumn } from './types.js';
 
 // Runs in Node: the server sends the whole table, already sorted. Hydration markers are left out
 // of the HTML the tests read.
@@ -105,6 +106,58 @@ describe('compareValues', () => {
 			'Lot 10'
 		]);
 	});
+});
+
+describe('sortItems', () => {
+	type Order = { id: string; total: number | null; placed: string };
+	const orders: Order[] = [
+		{ id: 'A-10', total: 40, placed: '2026-03-02' },
+		{ id: 'A-2', total: null, placed: '2026-01-05' },
+		{ id: 'A-1', total: 120, placed: '2026-02-11' }
+	];
+	const columns: TableColumn<Order>[] = [
+		{ key: 'id', label: 'Order', sort: true },
+		{ key: 'total', label: 'Total', sort: true },
+		{ id: 'month', label: 'Month', value: (o) => o.placed.slice(0, 7), sort: true },
+		{ key: 'placed', label: 'Placed' }
+	];
+	const ids = (items: readonly Order[]) => items.map((o) => o.id);
+
+	it('sorts the whole list as the Table would, empty values last both ways', () => {
+		expect(ids(sortItems(orders, columns, { column: 'total', direction: 'ascending' }))).toEqual([
+			'A-10',
+			'A-1',
+			'A-2'
+		]);
+		expect(ids(sortItems(orders, columns, { column: 'total', direction: 'descending' }))).toEqual([
+			'A-1',
+			'A-10',
+			'A-2'
+		]);
+		expect(ids(sortItems(orders, columns, { column: 'id', direction: 'ascending' }))).toEqual([
+			'A-1',
+			'A-2',
+			'A-10'
+		]);
+		expect(ids(sortItems(orders, columns, { column: 'month', direction: 'ascending' }))).toEqual([
+			'A-2',
+			'A-1',
+			'A-10'
+		]);
+	});
+
+	it('gives back the items untouched without a sort, or for a column that does not sort', () => {
+		expect(sortItems(orders, columns, undefined)).toBe(orders);
+		expect(sortItems(orders, columns, { column: 'placed', direction: 'ascending' })).toBe(orders);
+	});
+
+	it('uses the column sort function when it has one', () => {
+		const byLength: TableColumn<Order>[] = [
+			{ key: 'id', label: 'Order', sort: (a, b) => b.id.length - a.id.length }
+		];
+		const sorted = sortItems(orders, byLength, { column: 'id', direction: 'ascending' });
+		expect(sorted[0]?.id).toBe('A-10');
+	});
 
 	it('gives a cell snippet its column, so one snippet serves columns built from data', () => {
 		const body = render(TableColumnsHarness).body.replace(/<!--.*?-->/g, '');
@@ -114,7 +167,7 @@ describe('compareValues', () => {
 	});
 
 	it('renders an open row with its detail right under it, linked to its button', () => {
-		const body = render(TableDetailHarness, { props: { open: 's2' } }).body.replace(
+		const body = render(TableDetailHarness, { props: { expanded: 's2' } }).body.replace(
 			/<!--.*?-->/g,
 			''
 		);

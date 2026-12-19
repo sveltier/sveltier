@@ -15,7 +15,7 @@
 	import { sharedClasses } from '../../core/props/classes.js';
 	import { move } from '../../primitives/motion/motion.js';
 	import '../../styles/visually-hidden.css';
-	import { compareValues } from './sort.js';
+	import { sortItems } from './sort.js';
 	import './table.css';
 	import {
 		SORT_DIRECTIONS,
@@ -47,7 +47,8 @@
 		onrowclick,
 		detail,
 		multiple = false,
-		open = $bindable(),
+		expanded = $bindable(),
+		open: renamed,
 		'aria-label': ariaLabel,
 		'aria-labelledby': ariaLabelledby,
 		'aria-describedby': ariaDescribedby,
@@ -138,23 +139,8 @@
 		return typeof value === 'number' || typeof value === 'bigint';
 	};
 
-	const collator = $derived(new Intl.Collator(locale.locale, { numeric: true }));
-
 	// The items in the order of the sorted column, empty values last either way.
-	const rows = $derived.by(() => {
-		const column =
-			sortBy && columns.find((column) => column.sort && nameOf(column) === sortBy?.column);
-		if (!column || !sortBy) return items;
-		const sign = sortBy.direction === 'descending' ? -1 : 1;
-		const { sort } = column;
-		if (typeof sort === 'function') return [...items].sort((a, b) => sign * sort(a, b));
-		return [...items].sort((a, b) => {
-			const x = valueOf(column, a);
-			const y = valueOf(column, b);
-			if (x == null || y == null) return x == null ? (y == null ? 0 : 1) : -1;
-			return sign * compareValues(x, y, collator);
-		});
-	});
+	const rows = $derived(sortItems(items, columns, sortBy, locale.locale));
 
 	// Rows slide to their new places when the order changes, up to this many; a longer table
 	// jumps, so it sorts fast.
@@ -165,7 +151,7 @@
 
 	// The keys of the rows whose detail is open: one or none, unless the table takes several.
 	const opened = $derived<readonly unknown[]>(
-		Array.isArray(open) ? open : open == null ? [] : [open]
+		Array.isArray(expanded) ? expanded : expanded == null ? [] : [expanded]
 	);
 	const isOpen = (item: T): boolean => opened.includes(keyOf(item));
 
@@ -179,8 +165,8 @@
 
 	function setOpen(key: unknown, next: boolean) {
 		const others = opened.filter((other) => other !== key);
-		if (multiple) open = (next ? [...others, key] : others) as T[K][];
-		else open = (next ? key : null) as T[K] | null;
+		if (multiple) expanded = (next ? [...others, key] : others) as T[K][];
+		else expanded = (next ? key : null) as T[K] | null;
 	}
 
 	function toggleDetail(item: T) {
@@ -269,6 +255,7 @@
 				warnRenamed('Table', "a column's primary", "stack: 'primary'", column.primary);
 			}
 		});
+		$effect(() => warnRenamed('Table', 'open', 'expanded', renamed));
 		$effect(() => {
 			if (!sortBy) return;
 			const sortable = columns.filter((column) => column.sort).map(nameOf);
@@ -315,13 +302,13 @@
 
 <!-- The name of a row with a detail is the button that opens it under the row. -->
 {#snippet disclosure(column: TableColumn<T>, item: T, value: unknown)}
-	{@const expanded = isOpen(item)}
+	{@const rowOpen = isOpen(item)}
 	<button
 		type="button"
 		class="sv-table__link sv-table__toggle"
 		id="{rowId(item)}-name"
-		aria-expanded={expanded}
-		aria-controls={expanded ? `${rowId(item)}-detail` : undefined}
+		aria-expanded={rowOpen}
+		aria-controls={rowOpen ? `${rowId(item)}-detail` : undefined}
 		onclick={() => toggleDetail(item)}
 	>
 		<svg class="sv-table__caret" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -460,20 +447,20 @@
 		{#if detail}
 			{#each rows as item (keyOf(item))}
 				{@const attributes = rowAttributes?.(item)}
-				{@const expanded = isOpen(item)}
+				{@const rowOpen = isOpen(item)}
 				<tbody
 					role={stack ? 'rowgroup' : undefined}
 					animate:move={{ duration: rows.length > MOVING ? 0 : undefined }}
 				>
 					<tr
 						{...attributes}
-						class={[attributes?.class, 'sv-table__row--press', expanded && 'sv-table__row--open']}
+						class={[attributes?.class, 'sv-table__row--press', rowOpen && 'sv-table__row--open']}
 						role={stack ? 'row' : undefined}
 						{@attach press}
 					>
 						{@render cells(item, undefined, true)}
 					</tr>
-					{#if expanded}
+					{#if rowOpen}
 						<tr class="sv-table__detail" role={stack ? 'row' : undefined}>
 							<td
 								id="{rowId(item)}-detail"

@@ -24,11 +24,15 @@ export interface VirtualListOptions {
 	ssrHeight?: number;
 }
 
+/** An item to render: where it is in the list and where it sits. */
 export interface VirtualItem {
+	/** Its place in the list, from 0. */
 	readonly index: number;
+	/** The item's `key`, or its index without one: key the `{#each}` with it. */
 	readonly key: VirtualKey;
 	/** Distance from the top of the list to the item, in px. */
 	readonly start: number;
+	/** Its height in px: measured once it has rendered with `measure`, `itemSize` before. */
 	readonly size: number;
 	/** `start + size`. */
 	readonly end: number;

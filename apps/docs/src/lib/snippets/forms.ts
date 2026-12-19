@@ -54,6 +54,7 @@ export { default as checkboxUsage } from '../examples/forms/CheckboxUsage.svelte
 export { default as checkboxSelectAll } from '../examples/forms/CheckboxSelectAll.svelte?raw';
 
 export { default as radioGroupUsage } from '../examples/forms/RadioGroupUsage.svelte?raw';
+export { default as radioGroupAppend } from '../examples/forms/RadioGroupAppend.svelte?raw';
 
 export { default as otpInputUsage } from '../examples/forms/OtpInputUsage.svelte?raw';
 

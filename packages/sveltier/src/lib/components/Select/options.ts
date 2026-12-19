@@ -6,6 +6,7 @@ export interface SelectOption<T extends string | number = string> {
 	label: string;
 	/** A second line under the label, such as a venue or a code. Filtering matches it too. */
 	description?: string;
+	/** Lists the option but keeps it from being chosen; the arrow keys skip it. */
 	disabled?: boolean;
 	/** The name of the group the option shows under. Groups show in the order they first appear. */
 	group?: string;

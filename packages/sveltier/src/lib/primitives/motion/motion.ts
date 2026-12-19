@@ -66,9 +66,11 @@ export function easing(ease: string): (t: number) => number {
 	return cubicBezier(x1!, y1!, x2!, y2!);
 }
 
+/** The timing of a transition. */
 export interface TransitionOptions {
 	/** In ms. Defaults to the theme's normal duration. */
 	duration?: number;
+	/** Wait before it starts, in ms. */
 	delay?: number;
 }
 

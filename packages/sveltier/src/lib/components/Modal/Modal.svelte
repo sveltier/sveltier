@@ -117,7 +117,7 @@
 		<div
 			class={['sv-modal__panel', panelClass]}
 			{@attach dismissable({
-				onDismiss: close,
+				ondismiss: close,
 				escape: !persistent,
 				outside: !persistent,
 				inside: () => [toastRegion]

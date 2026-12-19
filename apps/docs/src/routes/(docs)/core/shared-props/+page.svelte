@@ -42,7 +42,9 @@
 			<strong><code>color</code></strong>: an intent (<code>primary</code>, <code>success</code>,
 			<code>warning</code>, <code>error</code>, <code>info</code>, <code>up</code>,
 			<code>down</code>), <code>neutral</code>, or a custom colour you register. Any other value is
-			a type error.
+			a type error. <code>on-</code> before a colour draws in the text colour of that filled colour,
+			for a part placed on it: a pattern or a button on a card filled with <code>primary</code>
+			takes <code>color="on-primary"</code>.
 		</li>
 		<li>
 			<strong><code>rounded</code></strong>: <code>true</code> keeps the component's own radius,

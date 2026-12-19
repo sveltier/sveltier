@@ -6,7 +6,7 @@ export interface TypeaheadOptions {
 	/** How long typed characters keep building one search, in ms. Defaults to 500. */
 	timeout?: number;
 	/** What a match does. Defaults to focusing the item. */
-	onMatch?: (item: HTMLElement) => void;
+	onmatch?: (item: HTMLElement) => void;
 }
 
 const disabled = (item: HTMLElement) =>
@@ -28,7 +28,7 @@ const label = (item: HTMLElement) =>
 export function typeahead({
 	items = '[data-sv-item]',
 	timeout = 500,
-	onMatch = (item) => item.focus()
+	onmatch = (item) => item.focus()
 }: TypeaheadOptions = {}): Attachment<HTMLElement> {
 	return (container) => {
 		let search = '';
@@ -63,7 +63,7 @@ export function typeahead({
 			const match = ordered.find((item) => label(item).startsWith(term));
 			if (match) {
 				event.preventDefault();
-				onMatch(match);
+				onmatch(match);
 			}
 		}
 

@@ -1,3 +1,4 @@
+import type { Snippet } from 'svelte';
 import type { HTMLFieldsetAttributes } from 'svelte/elements';
 import type { FieldError, Rule, ValidateOn } from '../../core/form/types.js';
 import type { ElementProps } from '../../core/props/element.js';
@@ -41,6 +42,7 @@ export interface RadioGroupOption<T extends string | number = string> {
 	label: string;
 	/** Help under the label, read out with the radio. */
 	hint?: string;
+	/** Shows the radio but keeps it from being chosen. */
 	disabled?: boolean;
 }
 
@@ -78,6 +80,12 @@ type RadioGroupOwnProps<T extends string | number> = Partial<RadioGroupDefaults>
 	 * @default false
 	 */
 	inline?: boolean;
+	/**
+	 * Content at the end of each option's row, lined up on the right, such as the price of a
+	 * delivery option. Receives the option. It is part of the radio's label, so it is read out
+	 * with it and a press on it chooses the option.
+	 */
+	append?: Snippet<[option: RadioGroupOption<T>]>;
 	/** The name the radios submit their value under. Generated when not given. */
 	name?: string;
 };

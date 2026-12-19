@@ -1,3 +1,4 @@
+import { createRawSnippet } from 'svelte';
 import { describe, expect, it, vi } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-svelte';
@@ -8,7 +9,24 @@ const group = () => page.getByRole('radiogroup', { name: 'Pay out' });
 const radio = (name: string) => page.getByRole('radio', { name });
 const shown = (testId: string) => page.getByTestId(testId);
 
+// The fee of each schedule at the end of its row.
+const fee = createRawSnippet((option: () => { value: number }) => ({
+	render: () => `<span>€${option().value}</span>`
+}));
+
 describe('RadioGroup', () => {
+	it('puts append at the end of each row, lined up on the right and read with the radio', async () => {
+		await render(RadioGroupHarness, { append: fee });
+		await expect.element(radio('Every week €7')).toBeInTheDocument();
+		const ends = [...group().element().querySelectorAll('.sv-radio-group__append')].map(
+			(end) => end.getBoundingClientRect().right
+		);
+		expect(ends).toHaveLength(3);
+		expect(new Set(ends).size).toBe(1);
+		await page.getByText('€7').click();
+		await expect.element(radio('Every week €7')).toBeChecked();
+	});
+
 	it('is a radiogroup named by its legend, whose radios keep the type of their values', async () => {
 		const screen = await render(RadioGroupHarness);
 		expect(group().element().tagName).toBe('FIELDSET');

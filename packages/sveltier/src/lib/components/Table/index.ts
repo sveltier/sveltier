@@ -1,4 +1,5 @@
 export { default as Table } from './Table.svelte';
+export { sortItems } from './sort.js';
 export {
 	SORT_DIRECTIONS,
 	TABLE_ALIGNS,

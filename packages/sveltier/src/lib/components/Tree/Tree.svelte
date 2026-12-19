@@ -245,7 +245,7 @@
 	role="tree"
 	class={['sv-tree', sharedClasses(p, 'Tree'), className]}
 	{@attach keys}
-	{@attach typeahead({ items: '[role="treeitem"]', onMatch: (element) => element.focus() })}
+	{@attach typeahead({ items: '[role="treeitem"]', onmatch: (element) => element.focus() })}
 >
 	{@render branch(items, 1)}
 </ul>

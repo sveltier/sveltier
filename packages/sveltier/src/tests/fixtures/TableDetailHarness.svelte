@@ -19,7 +19,7 @@
 
 	let {
 		items = SIGNALS,
-		open = $bindable(),
+		expanded = $bindable(),
 		width,
 		maxBlockSize,
 		...props
@@ -54,11 +54,11 @@
 			{columns}
 			itemKey="id"
 			detail={reason}
-			bind:open
+			bind:expanded
 			style={maxBlockSize ? `max-block-size: ${maxBlockSize}` : undefined}
 			{...props}
 		/>
 	</div>
-	<output data-testid="open">{JSON.stringify(open ?? null)}</output>
+	<output data-testid="open">{JSON.stringify(expanded ?? null)}</output>
 	<output data-testid="pressed">{pressed}</output>
 </ThemeProvider>

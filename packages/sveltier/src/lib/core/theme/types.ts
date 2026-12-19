@@ -79,7 +79,7 @@ export type ThemeVariables = Record<ThemeVariable, string | number>;
 export interface ThemeDefinition {
 	/** Dark themes set `color-scheme: dark` and are the `dark` target of "system". */
 	dark: boolean;
-	/** Emitted as `--sv-color-<name>`, and `on-<name>` keys as `--sv-on-<name>`. */
+	/** Each key is emitted as `--sv-color-<key>`: `primary` as `--sv-color-primary`, `on-primary` as `--sv-color-on-primary`. */
 	colors: ThemeColors;
 	/** The theme contract plus any extra custom properties, emitted as `--sv-<name>`. */
 	variables: ThemeVariables & Record<string, string | number>;

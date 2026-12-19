@@ -147,7 +147,7 @@
 	};
 	// Escape hides it first, as the topmost layer; a press outside hides it and goes through.
 	const layer: Attachment<HTMLElement> = (node) => {
-		if (open) return dismissable({ onDismiss: hide, transient: true })(node);
+		if (open) return dismissable({ ondismiss: hide, transient: true })(node);
 	};
 </script>
 

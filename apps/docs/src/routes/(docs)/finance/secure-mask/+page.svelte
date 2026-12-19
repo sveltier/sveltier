@@ -41,6 +41,16 @@
 		</li>
 	</ul>
 
+	<h2 id="testing">Testing</h2>
+	<p>
+		The dots and the visible characters are separate parts hidden from screen readers, which hear
+		the label and "ending in 4821" instead, so <code>getByText('•••• 4821')</code> finds nothing.
+		Find the mask by its label and check the characters it keeps:
+		<code
+			>expect(page.getByRole('group', &lbrace; name: 'Card number' &rbrace;)).toContainText('4821')</code
+		>.
+	</p>
+
 	<h2 id="api">API</h2>
 	<ApiTable label="SecureMask props" rows={SECURE_MASK_PROPS} />
 </DocPage>

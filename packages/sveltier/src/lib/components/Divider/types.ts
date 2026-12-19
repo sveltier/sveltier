@@ -1,21 +1,24 @@
 import type { HTMLAttributes } from 'svelte/elements';
 import type { ElementProps } from '../../core/props/element.js';
+import type { Orientation } from '../../core/props/types.js';
 
 /**
  * A hairline between groups of content: an `<hr>`, which assistive technology reads as a separator.
  *
  * @example
  * <Divider />
- * <Divider vertical />
+ * <Divider orientation="vertical" />
  */
 export type DividerProps = ElementProps<
 	HTMLHRElement,
 	HTMLAttributes<HTMLHRElement>,
 	{
 		/**
-		 * Runs top to bottom, between items in a row, and stretches to the row's height.
-		 * @default false
+		 * `vertical` runs top to bottom, between items in a row, and stretches to the row's height.
+		 * @default 'horizontal'
 		 */
-		vertical?: boolean;
+		orientation?: Orientation;
+		/** @deprecated Renamed `orientation="vertical"`. */
+		vertical?: never;
 	}
 >;

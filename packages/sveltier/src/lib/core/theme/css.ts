@@ -13,7 +13,7 @@ function check(ok: unknown, code: ErrorCode, message: string): asserts ok {
 	if (!ok) throw sveltierError(code, message);
 }
 
-/** `{color-scheme:…;--sv-color-scrim:…;--sv-color-x:…;--sv-on-x:…;--sv-var:…}` for one theme. */
+/** `{color-scheme:…;--sv-color-scrim:…;--sv-color-x:…;--sv-color-on-x:…;--sv-var:…}` for one theme. */
 function block(theme: ThemeDefinition | undefined, name: string, registered: string): string {
 	check(theme, 'SV1002', `Unknown theme "${name}". Registered: ${registered}.`);
 	// The veil behind modal layers: the theme's ink over a light theme, its background over a
@@ -22,7 +22,7 @@ function block(theme: ThemeDefinition | undefined, name: string, registered: str
 	const scrim = theme.dark ? 'var(--sv-color-background) 61.8%' : 'var(--sv-color-text) 38.2%';
 	let out = `color-scheme:${theme.dark ? 'dark' : 'light'};--sv-color-scrim:color-mix(in oklch,${scrim},transparent)`;
 	const entries = [
-		...Object.entries(theme.colors).map(([k, v]) => [k.startsWith('on-') ? k : `color-${k}`, v]),
+		...Object.entries(theme.colors).map(([k, v]) => [`color-${k}`, v]),
 		...Object.entries(theme.variables)
 	];
 	for (const [key, value] of entries) {
@@ -55,7 +55,8 @@ export interface ThemeCssOptions {
  * One stylesheet for every theme, keyed by `data-sv-theme`. "system" is pure CSS
  * (`prefers-color-scheme`), so the right theme paints before any JavaScript runs.
  * It also holds a `.sv-color-<name>` class for every colour with an `on-` colour (intents
- * and custom colours), which a component's `color` prop sets.
+ * and custom colours), which a component's `color` prop sets, and a `.sv-color-on-<name>` class
+ * that swaps the two, for drawing in the on-colour on a filled surface.
  *
  * @example
  * // The stylesheet the root provider writes, for a server that renders <head> itself.
@@ -82,7 +83,12 @@ export function themeCss({ themes, light, dark, fallback }: ThemeCssOptions): st
 	if (fallback !== 'system') css += bare + block(themes[fallback], fallback, registered);
 	let classes = '';
 	for (const color of colors) {
-		classes += `.sv-color-${color}{--sv-color:var(--sv-color-${color});--sv-on-color:var(--sv-on-${color})}`;
+		// A colour and its on-colour, and the reverse for drawing in the on-colour on a filled
+		// surface (`color="on-primary"`).
+		const fill = `--sv-color-${color}`;
+		const on = `--sv-color-on-${color}`;
+		classes += `.sv-color-${color}{--sv-color:var(${fill});--sv-on-color:var(${on})}`;
+		classes += `.sv-color-on-${color}{--sv-color:var(${on});--sv-on-color:var(${fill})}`;
 	}
 	return `@layer sv.tokens,sv.base,sv.components,sv.utilities;@layer sv.tokens{${css}}@layer sv.base{${classes}}`;
 }

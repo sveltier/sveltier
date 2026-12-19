@@ -41,7 +41,7 @@ describe('Table rows with a detail', () => {
 		await expect.element(name('BTC')).toHaveAttribute('aria-expanded', 'false');
 		expect(opened()).toBe('"s3"');
 
-		await rerender({ multiple: true, open: [] });
+		await rerender({ multiple: true, expanded: [] });
 		await name('BTC').click();
 		await name('SOL').click();
 		await expect.element(name('SOL')).toHaveAttribute('aria-expanded', 'true');
@@ -67,7 +67,7 @@ describe('Table rows with a detail', () => {
 	});
 
 	it('closes from inside the detail and gives the focus back to the row', async () => {
-		await render(TableDetailHarness, { open: 's2' });
+		await render(TableDetailHarness, { expanded: 's2' });
 		await page.getByRole('button', { name: 'Done' }).click();
 		await expect.element(name('ETH')).toHaveAttribute('aria-expanded', 'false');
 		await expect.element(name('ETH')).toHaveFocus();
@@ -75,7 +75,7 @@ describe('Table rows with a detail', () => {
 	});
 
 	it('keeps the row open as the table sorts and as fresh copies replace the items', async () => {
-		const { rerender } = await render(TableDetailHarness, { open: 's2' });
+		const { rerender } = await render(TableDetailHarness, { expanded: 's2' });
 		await page.getByRole('button', { name: 'Price', exact: true }).click();
 		await expect.element(name('ETH')).toHaveAttribute('aria-expanded', 'true');
 		expect(detailAt(0).closest('tr')!.previousElementSibling).toBe(row('ETH'));
@@ -86,7 +86,7 @@ describe('Table rows with a detail', () => {
 	});
 
 	it('scrolls the detail it opens into view, but not one open from the start', async () => {
-		await render(TableDetailHarness, { maxBlockSize: '7rem', open: 's1' });
+		await render(TableDetailHarness, { maxBlockSize: '7rem', expanded: 's1' });
 		const box = page.getByTestId('table').element() as HTMLElement;
 		expect(box.scrollTop).toBe(0);
 
@@ -100,7 +100,7 @@ describe('Table rows with a detail', () => {
 	});
 
 	it('paints the open row in the table colour and its detail on a raised surface', async () => {
-		await render(TableDetailHarness, { open: 's1' });
+		await render(TableDetailHarness, { expanded: 's1' });
 		expect(getComputedStyle(cell('BTC', 1)).backgroundImage).toContain('gradient');
 		expect(getComputedStyle(cell('ETH', 1)).backgroundImage).toBe('none');
 		const detailRow = detailAt(0).closest('tr')!;
@@ -110,7 +110,7 @@ describe('Table rows with a detail', () => {
 	});
 
 	it('shows the detail as a block under its row in a stacked table', async () => {
-		await render(TableDetailHarness, { stack: 'sm', width: '360px', open: 's3' });
+		await render(TableDetailHarness, { stack: 'sm', width: '360px', expanded: 's3' });
 		const block = row('SOL').getBoundingClientRect();
 		const detailRow = detailAt(0).closest('tr')!.getBoundingClientRect();
 		expect(detailRow.top).toBeGreaterThanOrEqual(block.bottom - 1);

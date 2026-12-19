@@ -49,9 +49,11 @@ declare module '../../core/defaults/context.js' {
 
 /** One tab. */
 export interface TabsItem<T extends string | number = string> {
+	/** What the Tabs value becomes when this tab is selected, and what `panel` receives. */
 	value: T;
 	/** What the tab says. */
 	label: string;
+	/** Shows the tab but keeps it from being selected; the arrow keys skip it. */
 	disabled?: boolean;
 	/**
 	 * Makes the tab a link to another page. Tabs with links are a navigation between pages

@@ -34,7 +34,7 @@
 				class="docs-layer"
 				role="group"
 				aria-label="Filters"
-				{@attach dismissable({ onDismiss: closeFilters, inside: [filtersTrigger] })}
+				{@attach dismissable({ ondismiss: closeFilters, inside: [filtersTrigger] })}
 			>
 				<label class="docs-field">
 					<span>Minimum amount</span>
@@ -53,7 +53,7 @@
 							class="docs-layer"
 							role="group"
 							aria-label="More filters"
-							{@attach dismissable({ onDismiss: closeMore, inside: [moreTrigger] })}
+							{@attach dismissable({ ondismiss: closeMore, inside: [moreTrigger] })}
 						>
 							<label class="docs-field">
 								<span>Currency</span>

@@ -1,6 +1,6 @@
 /*
  * Design tokens shared by every theme. Colour, type families, shape, depth and motion come
- * from the active theme (<ThemeProvider>) as --sv-color-*, --sv-on-* and the theme contract
+ * from the active theme (<ThemeProvider>) as --sv-color-*, --sv-color-on-* and the theme contract
  * variables (--sv-font-*, --sv-radius-*, --sv-shadow, --sv-ease, --sv-duration-*, ...).
  *
  * Every scale here derives from the golden ratio φ = 1.6180339887: sizes are powers of φ,

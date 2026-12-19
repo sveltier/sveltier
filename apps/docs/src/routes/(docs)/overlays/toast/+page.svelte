@@ -119,6 +119,16 @@
 		</li>
 	</ul>
 
+	<h2 id="testing">Testing</h2>
+	<p>
+		A toast's text is on the page twice: in the toast, and in a hidden live region that screen
+		readers announce. A test that finds it by text alone, such as Playwright's
+		<code>getByText('Saved')</code>, matches both. Look inside the region instead:
+		<code
+			>page.getByRole('region', &lbrace; name: /Notifications/ &rbrace;).getByRole('listitem')</code
+		>, then the text in it.
+	</p>
+
 	<h2 id="api">API</h2>
 	<ApiTable label="useToast()" rows={TOAST_INSTANCE} />
 	<ApiTable label="ToastOptions" rows={TOAST_OPTIONS} />

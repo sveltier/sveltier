@@ -190,7 +190,7 @@
 	padding: var(--sv-space-21);
 	overflow: hidden;
 	border-radius: var(--sv-radius-xl);
-	color: var(--sv-on-primary);
+	color: var(--sv-color-on-primary);
 	background:
 		radial-gradient(120% 90% at 0% 0%, oklch(1 0 0 / 0.22), transparent 55%),
 		linear-gradient(
@@ -220,8 +220,8 @@
 	border-radius: 5px;
 	background: linear-gradient(
 		135deg,
-		color-mix(in oklch, var(--sv-on-primary) 60%, transparent),
-		color-mix(in oklch, var(--sv-on-primary) 25%, transparent)
+		color-mix(in oklch, var(--sv-color-on-primary) 60%, transparent),
+		color-mix(in oklch, var(--sv-color-on-primary) 25%, transparent)
 	);
 }
 

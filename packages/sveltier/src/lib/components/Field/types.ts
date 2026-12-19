@@ -64,8 +64,11 @@ export interface FieldControlAttributes {
 	'aria-describedby': string | undefined;
 	/** Set while the field shows an error. */
 	'aria-invalid': true | undefined;
+	/** The field's `required`, for the browser's own check and for screen readers. */
 	required: boolean;
+	/** The field's `disabled`. */
 	disabled: boolean;
+	/** The field's `readonly`. */
 	readonly: boolean;
 }
 

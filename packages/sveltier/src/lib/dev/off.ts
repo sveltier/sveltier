@@ -9,6 +9,7 @@ export const warnUnnamed: typeof On.warnUnnamed = () => {};
 export const warnNamelessTrigger: typeof On.warnNamelessTrigger = () => {};
 export const warnLostDescription: typeof On.warnLostDescription = () => {};
 export const warnRenamed: typeof On.warnRenamed = () => {};
+export const warnBadgeLabel: typeof On.warnBadgeLabel = () => {};
 export const warnMisplaced: typeof On.warnMisplaced = () => {};
 export const warnDuplicates: typeof On.warnDuplicates = () => {};
 export const warnOutsideList: typeof On.warnOutsideList = () => {};

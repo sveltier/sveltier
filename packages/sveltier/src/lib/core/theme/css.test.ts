@@ -20,7 +20,7 @@ describe('themeCss', () => {
 		expect(css).toContain('[data-sv-theme="monolith-dark"]{color-scheme:dark;');
 		expect(css).toContain('[data-sv-theme="monolith-light"]{color-scheme:light;');
 		expect(css).toContain(`--sv-color-primary:${monolithDark.colors.primary}`);
-		expect(css).toContain(`--sv-on-primary:${monolithDark.colors['on-primary']}`);
+		expect(css).toContain(`--sv-color-on-primary:${monolithDark.colors['on-primary']}`);
 		expect(css).toContain(`--sv-font-ui:${monolithLight.variables['font-ui']}`);
 		expect(css).toContain(`--sv-duration-normal:${monolithLight.variables['duration-normal']}`);
 	});
@@ -84,18 +84,26 @@ describe('themeCss', () => {
 			fallback: 'system'
 		});
 		expect(out).toContain('--sv-color-ui-brand:oklch(0.5 0.1 300)');
-		expect(out).toContain('--sv-on-ui-brand:oklch(0.985 0.005 300)');
+		expect(out).toContain('--sv-color-on-ui-brand:oklch(0.985 0.005 300)');
 		expect(out).toContain(
-			'.sv-color-ui-brand{--sv-color:var(--sv-color-ui-brand);--sv-on-color:var(--sv-on-ui-brand)}'
+			'.sv-color-ui-brand{--sv-color:var(--sv-color-ui-brand);--sv-on-color:var(--sv-color-on-ui-brand)}'
 		);
 	});
 
 	it('adds one colour class per colour with an on- colour, in the base layer', () => {
 		expect(css).toContain(
-			'@layer sv.base{.sv-color-primary{--sv-color:var(--sv-color-primary);--sv-on-color:var(--sv-on-primary)}'
+			'@layer sv.base{.sv-color-primary{--sv-color:var(--sv-color-primary);--sv-on-color:var(--sv-color-on-primary)}'
 		);
 		// Two themes, one class each.
 		for (const intent of INTENT_COLORS) expect(css.split(`.sv-color-${intent}{`)).toHaveLength(2);
+	});
+
+	it('adds an on- class that swaps a colour and its on- colour', () => {
+		expect(css).toContain(
+			'.sv-color-on-primary{--sv-color:var(--sv-color-on-primary);--sv-on-color:var(--sv-color-primary)}'
+		);
+		for (const intent of INTENT_COLORS)
+			expect(css.split(`.sv-color-on-${intent}{`)).toHaveLength(2);
 		// Neutral roles have no on- colour, so they are not component colours.
 		expect(css).not.toContain('.sv-color-surface{');
 	});

@@ -31,7 +31,9 @@ declare module '../../core/defaults/context.js' {
  * ContextMenu key. Spread it onto the element, or onto every row of a list.
  */
 export interface ContextMenuTargetAttributes {
+	/** Opens the menu where the pointer is, in place of the browser's own. */
 	oncontextmenu: (event: MouseEvent & { currentTarget: EventTarget & HTMLElement }) => void;
+	/** Opens the menu below the element with Shift+F10 or the ContextMenu key. */
 	onkeydown: (event: KeyboardEvent & { currentTarget: EventTarget & HTMLElement }) => void;
 }
 

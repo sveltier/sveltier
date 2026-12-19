@@ -29,7 +29,9 @@
 		<li>
 			<strong>Intents</strong>: <code>primary</code>, <code>success</code>, <code>warning</code>,
 			<code>error</code>, <code>info</code>, <code>up</code> and <code>down</code>, each with an
-			<code>--sv-on-*</code> colour for text on a filled background.
+			<code>--sv-color-on-*</code> colour for text on a filled background. Every colour is named
+			<code>--sv-color-</code> and its key: <code>--sv-color-primary</code>,
+			<code>--sv-color-on-primary</code>.
 		</li>
 	</ul>
 

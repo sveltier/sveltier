@@ -51,6 +51,11 @@ describe('SecureMask', () => {
 		expect(mask().textContent).not.toContain(SECRET);
 	});
 
+	it('colours its button with color, such as the on- colour of a filled card', async () => {
+		await render(SecureMaskHarness, { toggle: true, color: 'on-primary' });
+		await expect.element(toggle()).toHaveClass(/sv-color-on-primary/);
+	});
+
 	it('hides the value again after hideAfter', async () => {
 		await render(SecureMaskHarness, { toggle: true, hideAfter: 300 });
 		await toggle().click();

@@ -47,7 +47,7 @@ describe('shared props', () => {
 		expect(style('outer').backgroundColor).toBe(
 			paint('background-color', 'var(--sv-color-primary)')
 		);
-		expect(style('outer').color).toBe(paint('color', 'var(--sv-on-primary)'));
+		expect(style('outer').color).toBe(paint('color', 'var(--sv-color-on-primary)'));
 		expect(style('outer').borderTopColor).toBe(paint('color', 'transparent'));
 	});
 
@@ -155,7 +155,15 @@ describe('shared props', () => {
 			outer: { variant: 'flat', color: 'brand' }
 		});
 		expect(style('outer').backgroundColor).toBe(paint('background-color', 'oklch(0.55 0.15 300)'));
-		expect(style('outer').color).toBe(paint('color', 'var(--sv-on-brand)'));
+		expect(style('outer').color).toBe(paint('color', 'var(--sv-color-on-brand)'));
 		expect(style('outer').color).not.toBe(paint('color', 'transparent'));
+	});
+
+	it('draws in the on- colour with color="on-<colour>", for a part on a filled surface', async () => {
+		await render(SharedHarness, { outer: { variant: 'flat', color: 'on-primary' } });
+		expect(style('outer').backgroundColor).toBe(
+			paint('background-color', 'var(--sv-color-on-primary)')
+		);
+		expect(style('outer').color).toBe(paint('color', 'var(--sv-color-primary)'));
 	});
 });

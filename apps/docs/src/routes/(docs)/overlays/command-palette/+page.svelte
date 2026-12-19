@@ -66,6 +66,17 @@
 		<li><kbd>Escape</kbd> closes it, and focus goes back where it was.</li>
 	</ul>
 
+	<h2 id="testing">Testing</h2>
+	<p>
+		The shortcut listens from the moment the page has hydrated, so a key pressed by a test right
+		after the page loads can come too early. Wait for the page to be interactive first, or press
+		until the dialog shows:
+		<code
+			>await expect(async () => &lbrace; await page.keyboard.press('Control+K'); await
+			expect(palette).toBeVisible(&lbrace; timeout: 500 &rbrace;); &rbrace;).toPass()</code
+		>.
+	</p>
+
 	<h2 id="accessibility">Accessibility</h2>
 	<ul>
 		<li>
