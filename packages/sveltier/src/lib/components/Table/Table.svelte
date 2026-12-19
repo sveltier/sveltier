@@ -47,7 +47,7 @@
 		onrowclick,
 		detail,
 		multiple = false,
-		open = $bindable(),
+		expanded = $bindable(),
 		'aria-label': ariaLabel,
 		'aria-labelledby': ariaLabelledby,
 		'aria-describedby': ariaDescribedby,
@@ -165,7 +165,7 @@
 
 	// The keys of the rows whose detail is open: one or none, unless the table takes several.
 	const opened = $derived<readonly unknown[]>(
-		Array.isArray(open) ? open : open == null ? [] : [open]
+		Array.isArray(expanded) ? expanded : expanded == null ? [] : [expanded]
 	);
 	const isOpen = (item: T): boolean => opened.includes(keyOf(item));
 
@@ -179,8 +179,8 @@
 
 	function setOpen(key: unknown, next: boolean) {
 		const others = opened.filter((other) => other !== key);
-		if (multiple) open = (next ? [...others, key] : others) as T[K][];
-		else open = (next ? key : null) as T[K] | null;
+		if (multiple) expanded = (next ? [...others, key] : others) as T[K][];
+		else expanded = (next ? key : null) as T[K] | null;
 	}
 
 	function toggleDetail(item: T) {
@@ -315,13 +315,13 @@
 
 <!-- The name of a row with a detail is the button that opens it under the row. -->
 {#snippet disclosure(column: TableColumn<T>, item: T, value: unknown)}
-	{@const expanded = isOpen(item)}
+	{@const rowOpen = isOpen(item)}
 	<button
 		type="button"
 		class="sv-table__link sv-table__toggle"
 		id="{rowId(item)}-name"
-		aria-expanded={expanded}
-		aria-controls={expanded ? `${rowId(item)}-detail` : undefined}
+		aria-expanded={rowOpen}
+		aria-controls={rowOpen ? `${rowId(item)}-detail` : undefined}
 		onclick={() => toggleDetail(item)}
 	>
 		<svg class="sv-table__caret" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -460,20 +460,20 @@
 		{#if detail}
 			{#each rows as item (keyOf(item))}
 				{@const attributes = rowAttributes?.(item)}
-				{@const expanded = isOpen(item)}
+				{@const rowOpen = isOpen(item)}
 				<tbody
 					role={stack ? 'rowgroup' : undefined}
 					animate:move={{ duration: rows.length > MOVING ? 0 : undefined }}
 				>
 					<tr
 						{...attributes}
-						class={[attributes?.class, 'sv-table__row--press', expanded && 'sv-table__row--open']}
+						class={[attributes?.class, 'sv-table__row--press', rowOpen && 'sv-table__row--open']}
 						role={stack ? 'row' : undefined}
 						{@attach press}
 					>
 						{@render cells(item, undefined, true)}
 					</tr>
-					{#if expanded}
+					{#if rowOpen}
 						<tr class="sv-table__detail" role={stack ? 'row' : undefined}>
 							<td
 								id="{rowId(item)}-detail"

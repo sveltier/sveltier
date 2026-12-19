@@ -7,7 +7,7 @@ type Elements = Array<Element | null | undefined>;
 
 export interface DismissableOptions {
 	/** Called when the user dismisses the layer. The component decides whether to close. */
-	onDismiss: (reason: DismissReason) => void;
+	ondismiss: (reason: DismissReason) => void;
 	/** Dismiss on Escape, unless something inside handled it first. Defaults to `true`. */
 	escape?: boolean;
 	/** Dismiss on a pointer press outside. Defaults to `true`. */
@@ -54,7 +54,7 @@ function dismissOutside(event: MouseEvent) {
 	if (onScrollbar(event)) return;
 	for (const layer of layers.toReversed()) {
 		if (isInside(layer, event.target)) return;
-		if (layer.options.outside !== false) layer.options.onDismiss('outside');
+		if (layer.options.outside !== false) layer.options.ondismiss('outside');
 		if (!layer.options.transient) return;
 	}
 }
@@ -64,7 +64,7 @@ function onkeydown(event: KeyboardEvent) {
 	const top = layers.at(-1);
 	if (event.key === 'Escape' && !event.defaultPrevented && top && top.options.escape !== false) {
 		event.preventDefault();
-		top.options.onDismiss('escape');
+		top.options.ondismiss('escape');
 	}
 }
 
@@ -81,7 +81,7 @@ function onclick(event: MouseEvent) {
 
 function onfocusin(event: FocusEvent) {
 	const top = layers.findLast((layer) => !layer.options.transient);
-	if (top?.options.focusOutside && !isInside(top, event.target)) top.options.onDismiss('focus');
+	if (top?.options.focusOutside && !isInside(top, event.target)) top.options.ondismiss('focus');
 }
 
 function listen() {
@@ -100,11 +100,11 @@ function unlisten() {
 
 /**
  * Registers the element as a layer: Escape, a press outside, or (opt-in) focus leaving it
- * calls `onDismiss` with the reason. Layers stack, and only the topmost one is dismissed, so
+ * calls `ondismiss` with the reason. Layers stack, and only the topmost one is dismissed, so
  * nested popovers, sheets and dialogs close one at a time.
  *
  * @example
- * <div popover="manual" {@attach dismissable({ onDismiss: () => (open = false), inside: [trigger] })}>
+ * <div popover="manual" {@attach dismissable({ ondismiss: () => (open = false), inside: [trigger] })}>
  */
 export function dismissable(options: DismissableOptions): Attachment<HTMLElement> {
 	return (element) => {

@@ -155,10 +155,10 @@
 	</p>
 	<p>
 		The snippet receives the item and <code>close</code>, which closes the detail and gives the
-		focus back to the row's button. <code>open</code> holds the <code>itemKey</code> value of the
-		open row, or <code>null</code>, so the row stays open while the table sorts and while fresh
+		focus back to the row's button. <code>expanded</code> holds the <code>itemKey</code> value of
+		the open row, or <code>null</code>, so the row stays open while the table sorts and while fresh
 		copies of the items arrive; bind it to open a row from elsewhere. One row opens at a time; with
-		<code>multiple</code>, any number do, and <code>open</code> is a list.
+		<code>multiple</code>, any number do, and <code>expanded</code> is a list.
 	</p>
 	<div class="docs-demo"><TableDetail /></div>
 	<Code title="Signals.svelte" code={tableDetail} />

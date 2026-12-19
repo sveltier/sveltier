@@ -10,6 +10,10 @@ import type { IntentColor } from '../theme/types.js';
 export const DENSITIES = ['dense', 'compact', 'default', 'comfortable'] as const;
 export type Density = (typeof DENSITIES)[number];
 
+/** Which way a component runs: in a row, or in a column. */
+export const ORIENTATIONS = ['horizontal', 'vertical'] as const;
+export type Orientation = (typeof ORIENTATIONS)[number];
+
 /** Overall scale of a component. `md` is the baseline. */
 export const SIZES = ['xs', 'sm', 'md', 'lg', 'xl'] as const;
 export type Size = (typeof SIZES)[number];

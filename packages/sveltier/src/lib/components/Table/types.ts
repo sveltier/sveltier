@@ -180,7 +180,7 @@ export type TableColumn<T> = TableKeyColumn<T> | TableValueColumn<T>;
  *
  * <Table caption="Positions" {columns} items={positions} itemKey="symbol" />
  *
- * <Table caption="Signals" {columns} items={signals} itemKey="id" bind:open={openSignal}>
+ * <Table caption="Signals" {columns} items={signals} itemKey="id" bind:expanded={openSignal}>
  * 	{#snippet detail(signal, close)}
  * 		<p>{signal.reason}</p>
  * 		<Button onclick={close}>Done</Button>
@@ -250,7 +250,7 @@ export type TableProps<T, K extends keyof T = keyof T> = ElementProps<
 		 * content; on a stacked table, a block under the row's block. The row's name becomes a
 		 * button that opens and closes it, and a press anywhere else on the row presses it, as
 		 * with `onrowclick`, which it replaces. Receives the item and a function that closes the
-		 * detail and gives the focus back to the row. Needs `itemKey`, which `open` holds.
+		 * detail and gives the focus back to the row. Needs `itemKey`, which `expanded` holds.
 		 */
 		detail?: Snippet<[item: T, close: () => void]>;
 		/**
@@ -258,9 +258,9 @@ export type TableProps<T, K extends keyof T = keyof T> = ElementProps<
 		 * `multiple`, a list of them. Bindable.
 		 * @default null
 		 */
-		open?: T[K] | null | T[K][];
+		expanded?: T[K] | null | T[K][];
 		/**
-		 * Lets several rows be open at once, and `open` is then a list. One row opens at a time
+		 * Lets several rows be open at once, and `expanded` is then a list. One row opens at a time
 		 * without it: opening one closes the other.
 		 * @default false
 		 */

@@ -80,6 +80,15 @@ describe('PinPad', () => {
 		expect(document.querySelector('.sv-pin-pad__dots--shake')).not.toBeNull();
 	});
 
+	it('takes an error like a field: the first of a list, or true for no message', async () => {
+		const { rerender } = await render(PinPadHarness, { error: ['Wrong PIN', 'Locked soon'] });
+		await expect.element(pad()).toHaveAccessibleDescription('Wrong PIN');
+		await rerender({ error: true });
+		expect(document.querySelector('.sv-pin-pad__error')).toBeNull();
+		expect(document.querySelector('.sv-pin-pad--invalid')).not.toBeNull();
+		expect(document.querySelector('.sv-pin-pad__dots--shake')).not.toBeNull();
+	});
+
 	it('ignores the keys when disabled', async () => {
 		await render(PinPadHarness, { disabled: true });
 		await expect.element(key('5')).toBeDisabled();

@@ -10,5 +10,5 @@
 
 {#if open}
 	<!-- The trigger counts as inside, so pressing it toggles instead of dismissing. -->
-	<div {@attach dismissable({ onDismiss: () => (open = false), inside: [trigger] })}>…</div>
+	<div {@attach dismissable({ ondismiss: () => (open = false), inside: [trigger] })}>…</div>
 {/if}

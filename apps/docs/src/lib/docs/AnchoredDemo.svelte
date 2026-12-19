@@ -40,7 +40,7 @@
 			aria-label="Account"
 			{@attach show}
 			{@attach anchored({ anchor: trigger, side, align })}
-			{@attach dismissable({ onDismiss: () => (open = false), inside: [trigger, controls] })}
+			{@attach dismissable({ ondismiss: () => (open = false), inside: [trigger, controls] })}
 		>
 			<strong>Alex Morgan</strong>
 			<span class="docs-dim">Private banking</span>

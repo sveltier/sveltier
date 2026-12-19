@@ -16,7 +16,7 @@
 	<div class="docs-divider-toolbar">
 		<Button variant="text" size="sm">Day</Button>
 		<Button variant="text" size="sm">Week</Button>
-		<Divider vertical />
+		<Divider orientation="vertical" />
 		<Button variant="text" size="sm">Export</Button>
 	</div>
 </div>

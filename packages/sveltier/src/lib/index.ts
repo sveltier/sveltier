@@ -34,6 +34,7 @@ export { milano, milanoDark, milanoLight } from './themes/milano.js';
 // Shared props
 export {
 	DENSITIES,
+	ORIENTATIONS,
 	ROUNDED,
 	SIZES,
 	SPACES,
@@ -41,6 +42,7 @@ export {
 	type Color,
 	type CustomColors,
 	type Density,
+	type Orientation,
 	type Rounded,
 	type SharedProps,
 	type Size,
@@ -392,10 +394,8 @@ export {
 } from './components/Slider/index.js';
 export {
 	Stepper,
-	STEPPER_ORIENTATIONS,
 	type StepperDefaults,
 	type StepperItem,
-	type StepperOrientation,
 	type StepperProps
 } from './components/Stepper/index.js';
 export { Switch, type SwitchDefaults, type SwitchProps } from './components/Switch/index.js';

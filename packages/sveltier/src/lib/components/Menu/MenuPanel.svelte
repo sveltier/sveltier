@@ -163,7 +163,7 @@
 		popover="manual"
 		{@attach enter}
 		{@attach place}
-		{@attach dismissable({ onDismiss: close, inside, focusOutside: true })}
+		{@attach dismissable({ ondismiss: close, inside, focusOutside: true })}
 		{@attach rovingFocus({ orientation: 'vertical' })}
 		{@attach typeahead()}
 		{@attach focusIn}

@@ -450,7 +450,7 @@ export const ROVING_FOCUS_OPTIONS: ApiRow[] = [
 
 export const DISMISSABLE_OPTIONS: ApiRow[] = [
 	{
-		name: 'onDismiss',
+		name: 'ondismiss',
 		type: "(reason: 'escape' | 'outside' | 'focus') => void",
 		description: 'Called when the user dismisses the layer. The component decides whether to close.'
 	},
@@ -556,7 +556,7 @@ export const TYPEAHEAD_OPTIONS: ApiRow[] = [
 		description: 'How long typed characters keep building one search, in ms.'
 	},
 	{
-		name: 'onMatch',
+		name: 'onmatch',
 		type: '(item: HTMLElement) => void',
 		default: 'focus the item',
 		description: 'What a match does.'

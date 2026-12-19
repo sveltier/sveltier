@@ -6,12 +6,8 @@
 	import { sharedClasses } from '../../core/props/classes.js';
 	import '../../styles/visually-hidden.css';
 	import './stepper.css';
-	import {
-		STEPPER_ORIENTATIONS,
-		type StepperDefaults,
-		type StepperItem,
-		type StepperProps
-	} from './types.js';
+	import { ORIENTATIONS } from '../../core/props/types.js';
+	import type { StepperDefaults, StepperItem, StepperProps } from './types.js';
 
 	let {
 		color,
@@ -51,7 +47,7 @@
 	}
 
 	if (DEV) {
-		$effect(() => checkValue('Stepper', 'orientation', p.orientation, STEPPER_ORIENTATIONS));
+		$effect(() => checkValue('Stepper', 'orientation', p.orientation, ORIENTATIONS));
 		$effect(() =>
 			warnDuplicates(
 				'Stepper',

@@ -114,7 +114,7 @@ describe('compareValues', () => {
 	});
 
 	it('renders an open row with its detail right under it, linked to its button', () => {
-		const body = render(TableDetailHarness, { props: { open: 's2' } }).body.replace(
+		const body = render(TableDetailHarness, { props: { expanded: 's2' } }).body.replace(
 			/<!--.*?-->/g,
 			''
 		);

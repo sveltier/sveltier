@@ -1,11 +1,6 @@
 import type { HTMLOlAttributes } from 'svelte/elements';
 import type { ElementProps } from '../../core/props/element.js';
-import type { Color, Density } from '../../core/props/types.js';
-
-export const STEPPER_ORIENTATIONS = ['horizontal', 'vertical'] as const;
-
-/** How the steps are laid out: in a row, or in a column. */
-export type StepperOrientation = (typeof STEPPER_ORIENTATIONS)[number];
+import type { Color, Density, Orientation } from '../../core/props/types.js';
 
 /** The Stepper props that `DefaultsProvider` and `UIProvider` can set for a subtree. */
 export interface StepperDefaults {
@@ -23,7 +18,7 @@ export interface StepperDefaults {
 	 * In a row, or in a column.
 	 * @default 'horizontal'
 	 */
-	orientation: StepperOrientation;
+	orientation: Orientation;
 }
 
 declare module '../../core/defaults/context.js' {

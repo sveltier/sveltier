@@ -34,7 +34,7 @@
 	<div
 		data-testid="outer"
 		{@attach dismissable({
-			onDismiss: (reason) => {
+			ondismiss: (reason) => {
 				log.push(`outer:${reason}`);
 				outer = false;
 			},
@@ -48,7 +48,7 @@
 			<div
 				data-testid="inner"
 				{@attach dismissable({
-					onDismiss: (reason) => {
+					ondismiss: (reason) => {
 						log.push(`inner:${reason}`);
 						inner = false;
 					},

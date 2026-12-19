@@ -143,7 +143,7 @@
 	class={['sv-listbox', phone && 'sv-listbox--phone']}
 	style:--sv-listbox-height={height}
 	{@attach phone ? hang : anchored({ anchor })}
-	{@attach dismissable({ onDismiss: onclose, inside: () => [anchor] })}
+	{@attach dismissable({ ondismiss: onclose, inside: () => [anchor] })}
 	{@attach enter}
 	transition:grow={{ from: () => anchor }}
 >

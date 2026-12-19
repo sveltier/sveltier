@@ -14,7 +14,7 @@
 		popover="manual"
 		{@attach (element) => element.showPopover()}
 		{@attach anchored({ anchor: trigger, side: 'bottom', align: 'end' })}
-		{@attach dismissable({ onDismiss: () => (open = false), inside: [trigger] })}
+		{@attach dismissable({ ondismiss: () => (open = false), inside: [trigger] })}
 	>
 		…
 	</div>

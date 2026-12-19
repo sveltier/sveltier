@@ -1,6 +1,7 @@
 import type { Snippet } from 'svelte';
 import type { HTMLAttributes } from 'svelte/elements';
 import type { ElementProps } from '../../core/props/element.js';
+import type { FieldError } from '../../core/form/types.js';
 import type { Color, Size } from '../../core/props/types.js';
 
 /** The PinPad props that `DefaultsProvider` and `UIProvider` can set for a subtree. */
@@ -57,8 +58,11 @@ export type PinPadProps = ElementProps<
 		length?: number;
 		/** Runs when the last digit goes in, with the PIN. */
 		oncomplete?: (value: string) => void;
-		/** A message under the dots, such as "Wrong PIN, 2 tries left". The dots shake once. */
-		error?: string;
+		/**
+		 * Marks the PIN wrong and shakes the dots once: a message under them, such as "Wrong PIN,
+		 * 2 tries left", a list of messages of which the first shows, or `true` for no message.
+		 */
+		error?: FieldError;
 		/** Submits the PIN under this name with a form, from a hidden input. */
 		name?: string;
 		/**
