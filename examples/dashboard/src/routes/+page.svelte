@@ -37,10 +37,10 @@
 
 	// The position whose detail shows under its row, by symbol. The command palette opens one
 	// through the address, /?position=NVDA.
-	let open = $state(page.url.searchParams.get('position'));
+	let expanded = $state(page.url.searchParams.get('position'));
 	$effect(() => {
 		const symbol = page.url.searchParams.get('position');
-		if (symbol) open = symbol;
+		if (symbol) expanded = symbol;
 	});
 
 	// The position waiting for the user to confirm its closing, if any.
@@ -111,7 +111,7 @@
 		const index = positions.indexOf(position);
 		positions = positions.filter((p) => p !== position);
 		closing = null;
-		open = null;
+		expanded = null;
 		toast.show(`${position.symbol} position closed`, {
 			action: {
 				label: 'Undo',
@@ -203,7 +203,7 @@
 					itemKey="symbol"
 					stack="sm"
 					{detail}
-					bind:open
+					bind:expanded
 				/>
 			</section>
 		</Col>

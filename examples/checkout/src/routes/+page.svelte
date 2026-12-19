@@ -36,12 +36,15 @@
 	/** The order as placed: the receipt replaces the form. */
 	let placed = $state<{ number: string; email: string; total: number; delivery: string }>();
 
-	const deliveryOptions = $derived(
-		DELIVERY.map((method) => {
-			const free = 'freeFrom' in method && order.subtotal >= method.freeFrom;
-			const price = method.price === 0 || free ? 'Free' : euros.format(method.price);
-			return { value: method.value, label: `${method.label} · ${price}`, hint: method.hint };
-		})
+	const deliveryOptions = DELIVERY.map(({ value, label, hint }) => ({ value, label, hint }));
+	/** What each delivery method costs for this order, shown at the end of its radio. */
+	const deliveryPrices = $derived(
+		new Map(
+			DELIVERY.map((method) => {
+				const free = 'freeFrom' in method && order.subtotal >= method.freeFrom;
+				return [method.value, method.price === 0 || free ? 'Free' : euros.format(method.price)];
+			})
+		)
 	);
 
 	async function pay(event: SubmitEvent) {
@@ -122,7 +125,11 @@
 						aria-labelledby="delivery-title"
 						options={deliveryOptions}
 						bind:value={order.delivery}
-					/>
+					>
+						{#snippet append(option)}
+							{deliveryPrices.get(option.value)}
+						{/snippet}
+					</RadioGroup>
 				</section>
 
 				<section aria-labelledby="payment-title">

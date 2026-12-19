@@ -50,7 +50,9 @@ test('a promo code, a delivery choice and a quantity change the total', async ({
 	await expect(summary(page)).toContainText('WELCOME10');
 	await expect(pay).toContainText('€594.00');
 
-	await page.getByRole('radio', { name: /Express/ }).check({ force: true });
+	// Each delivery radio is read out with its price; Standard is free above €150.
+	await expect(page.getByRole('radio', { name: /^Standard\s*Free$/ })).toBeAttached();
+	await page.getByRole('radio', { name: /^Express\s*€14$/ }).check({ force: true });
 	await expect(pay).toContainText('€608.00');
 
 	await page.getByRole('spinbutton', { name: 'Quantity of Cashmere gloves' }).fill('2');

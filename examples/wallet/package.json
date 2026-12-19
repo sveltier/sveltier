@@ -18,7 +18,7 @@
 		"@fontsource-variable/jetbrains-mono": "^5.3.0",
 		"@fontsource-variable/manrope": "^5.3.0",
 		"@mdi/js": "^7.4.47",
-		"@sveltier/ui": "^0.1.7"
+		"@sveltier/ui": "^0.2.0"
 	},
 	"devDependencies": {
 		"@axe-core/playwright": "^4.14.0",
