@@ -2,7 +2,7 @@
 
 This app uses Sveltier, a UI framework for Svelte 5.
 
-**Setup, once per app, before any page:** the root layout (`src/routes/+layout.svelte`) wraps everything in `UIProvider` with a theme pack. Without it, components render without the theme's styles and toasts have nowhere to show. Check it is there before you build a page, and add it if it is missing:
+**Setup, once per app, before any page:** the root layout (`src/routes/+layout.svelte`) wraps everything in `UIProvider` with a theme pack. Without it, components render without the theme's styles and toasts have nowhere to show. `npx sveltier init` sets it up with the Monolith pack. Check it is there before you build a page, and add it if it is missing:
 
 ```svelte
 <script>
@@ -16,7 +16,7 @@ This app uses Sveltier, a UI framework for Svelte 5.
 </UIProvider>
 ```
 
-The docs of the installed version ship inside the package. Read them before writing UI code:
+The docs of the installed version ship inside the package. Before writing UI code, pick the pages the task needs from the index in `llms.txt` and read them together, in one step. Everything public is in these files; `dist/` is build output, not the API:
 
 - `node_modules/@sveltier/ui/llms.txt`: setup, conventions and an index of every component.
 - `node_modules/@sveltier/ui/docs/<group>/<page>.md`: one page per component, with an example and every prop.
@@ -30,5 +30,6 @@ Rules, for code that does not say otherwise (where this app's own instructions o
 - Svelte 5 only: runes, snippets and callback props (`onclick`). Never write `export let`, `on:click`, `<slot>`, `createEventDispatcher` or `$:`.
 - Use the shared props (`variant`, `size`, `density`, `color`, `rounded`) rather than restyling components. In your own CSS, use the theme's `--sv-*` variables, never fixed colours. Spacing is `--sv-space-N`, with N the size in px on a Fibonacci scale: 2, 3, 5, 8, 13, 21, 34, 55, 89, 144. There is no `--sv-space-4` or `--sv-space-16`.
 - Figures go through `Amount` and `Delta`, dates are ISO strings (`'YYYY-MM-DD'`), and toasts come from `useToast()`.
+- Numbers, money and dates are written in `en-US` unless a `LocaleProvider locale="de-DE"` (or `UIProvider`'s `locale`) says otherwise; never in the browser's language, so the server and the browser agree.
 - A message that starts with `[sveltier SVxxxx]` says what went wrong and how to fix it. Do what it says.
 - With Tailwind 4, or CSS layers of your own, declare the order in `src/app.html` (or `index.html`) before any stylesheet: `<style>@layer theme, base, sv, components, utilities;</style>`.
