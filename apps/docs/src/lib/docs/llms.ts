@@ -388,7 +388,7 @@ const PRIMITIVES: Entry[] = [
 ];
 
 const SUMMARY =
-	'A Svelte 5 UI framework with five built-in design languages, a zero-dependency theme engine and flash-free server-side theming.';
+	'The UI framework for AI coding agents, on Svelte 5: one typed vocabulary across 60+ accessible components, docs generated from the types, and errors that say how to fix them. Zero runtime dependencies, five built-in design languages and flash-free server-side theming.';
 
 // Said first in llms.txt and llms-full.txt: an agent told the app uses Sveltier may take it as
 // set up, and a page without the provider renders with no theme and raises no error.
