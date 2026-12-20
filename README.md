@@ -119,6 +119,18 @@ in the root layout when it is missing. Agents then read:
 On the web: [llms.txt](https://sveltier.com/llms.txt), [llms-full.txt](https://sveltier.com/llms-full.txt)
 and the [error codes](https://sveltier.com/errors).
 
+An agent cannot see the pages it builds, so it checks them:
+
+```sh
+npx sveltier check --url http://localhost:5173
+```
+
+It reports colours typed by hand, spacing off the scale and Svelte 4 syntax in `src/`, then opens
+each page of the running app in light and dark at a phone and a desktop width, in the app's own
+Playwright: accessibility (axe), parts that stay light in dark mode, sideways scrolling on a phone,
+focus without a visible ring and console errors. Each finding says what to do, and a screenshot
+of each view lands in `.sveltier/check/`. Without Playwright it checks the source only.
+
 ## What is inside
 
 | Group          | Components                                                                                                                                                                                                |

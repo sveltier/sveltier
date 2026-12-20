@@ -7,6 +7,20 @@
 	const TYPE_ERROR = `<Button variant="ghost">Save</Button>
 <!-- Type '"ghost"' is not assignable to type
      '"text" | "elevated" | "flat" | "tonal" | "outlined" | "plain" | undefined'. -->`;
+	const CHECK = 'npx sveltier check --url http://localhost:5173';
+	const REPORT = `sveltier check: 2 errors, 1 warning, 1 hint
+
+src/routes/+page.svelte
+  14:22  error  color-literal  \`background: #fff\` types a colour by hand: it ignores the theme and stays the same in dark mode. Use var(--sv-color-surface) or var(--sv-color-background); DESIGN.md (npx sveltier init) lists the theme's colours.
+  21:14  warning  space-scale  \`12px\` in \`padding\` is off the spacing scale (2, 3, 5, 8, 13, 21, 34, 55, 89, 144 px). Use the nearest step, var(--sv-space-13).
+  8:2  hint  component  a <table> written by hand: Table from @sveltier/ui already does it, themed and accessible. Keep yours if it is on purpose.
+
+page /activity
+  light 375  error  overflow  Wider than a 375 px phone, so it scrolls sideways: div.filters "Buy Sell Filled Open…" is 517 px wide. Let it wrap, shrink or scroll inside its own container.
+
+Screenshots, to look at the pages:
+  .sveltier/check/home-light-1280.png
+  …`;
 </script>
 
 <DocPage
@@ -102,7 +116,28 @@
 
 	<h2 id="checking">Checking what it built</h2>
 	<p>
-		An agent cannot see the screen, so it checks by role and name, and against a reference. The
+		An agent cannot see the screen. <code>npx sveltier check</code> looks for it: in
+		<code>src/</code>, colours typed by hand, spacing off the scale, Svelte 4 syntax, a root layout
+		without <code>UIProvider</code> and markup a component already makes; then, with the address of
+		the running app, each page in light and dark at 375 and 1280 px, in the app's own Playwright:
+		accessibility with axe (when the app has <code>axe-core</code>), parts that stay light in dark
+		mode, sideways scrolling on a phone, focus without a visible ring, and console errors. Each
+		finding says what to do, it exits with 1 on errors, and <code>--json</code> gives the same to
+		tools. The <code>AGENTS.md</code> section that <code>init</code> writes tells the agent to run it
+		after each page.
+	</p>
+	<Code title="Terminal" lang="sh" code={CHECK} />
+	<Code title="Output" lang="text" code={REPORT} />
+	<p>
+		It saves a screenshot of each view in <code>.sveltier/check/</code>, for an agent that reads
+		images. Without Playwright in the app (<code>npx sv add playwright</code>), it checks the source
+		only. A line that holds <code>sveltier-check-ignore</code>, or the line below it, is left out,
+		for a colour that must stay the same, such as a partner's logo. An agent with a browser tool can
+		also open the pages it changed, in dark mode and at a phone width, and try them with the
+		keyboard.
+	</p>
+	<p>
+		It also checks against a reference. The
 		<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- pageHref() calls resolve() -->
 		<a href={pageHref('examples/gallery/light/brand/default')}>component gallery</a> shows every
 		component in its main states, with one stable URL per mode, accent and density (<code
