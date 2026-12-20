@@ -1,5 +1,17 @@
 # @sveltier/ui
 
+## 1.1.0
+
+### Minor Changes
+
+- 353ff36: `npx sveltier init` sets up `UIProvider` with the Monolith theme pack in the root layout when it has none: it wraps the layout's children, or writes `src/routes/+layout.svelte` in a SvelteKit app that has no root layout. A layout it cannot change safely is left as it is, with what to do, as before. The agent docs ask for the pages a task needs in one step, say `dist/` is not the API, and say figures and dates are written in `en-US` unless a provider sets the locale.
+- bb2321e: New `npx sveltier check`: an agent cannot see the pages it builds, so the command looks for it. In `src/` it reports colours typed by hand, spacing off the scale, Svelte 4 syntax, a root layout without `UIProvider`, and markup a component already makes. With `--url` it opens each page of the running app in the app's own Playwright, in light and dark at 375 and 1280 px, and reports axe violations (when the app has `axe-core`), parts that stay light in dark mode, sideways scrolling on a phone, focus without a visible ring, console errors and Sveltier warnings, with a screenshot of each view in `.sveltier/check/`. It exits with 1 on errors; `--json` gives the findings to tools. The package keeps zero dependencies. The `AGENTS.md` section and the skill tell agents to run it after each page.
+
+### Patch Changes
+
+- fb2f3db: The packaged `llms.txt` and `llms-full.txt` open with what Sveltier is for: the UI framework for AI coding agents, on Svelte 5.
+- e66f106: The README says what an agent leaves you with Sveltier, measured over 20 tasks.
+
 ## 1.0.0
 
 ### Major Changes
