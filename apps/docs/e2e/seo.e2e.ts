@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { readFileSync } from 'node:fs';
 import { FLAT } from '../src/lib/docs/nav.ts';
 
 const ORIGIN = 'https://sveltier.com';
@@ -36,4 +37,44 @@ test('a docs page has a link preview with its own title and description', async 
 test('an example app shown in a frame has no canonical URL', async ({ request }) => {
 	const html = await (await request.get('/examples/gallery/dark')).text();
 	expect(html).not.toContain('rel="canonical"');
+});
+
+/** The JSON-LD blocks of a prerendered page. */
+async function structuredData(request: import('@playwright/test').APIRequestContext, path: string) {
+	const html = await (await request.get(path)).text();
+	return [...html.matchAll(/<script type="application\/ld\+json">([^<]+)<\/script>/g)].map(
+		(m) => JSON.parse(m[1]!) as Record<string, unknown>
+	);
+}
+
+test('the home page describes the library as structured data, at its npm version', async ({
+	request
+}) => {
+	const [data] = await structuredData(request, '/');
+	const { version } = JSON.parse(
+		readFileSync(new URL('../../../packages/sveltier/package.json', import.meta.url), 'utf8')
+	) as { version: string };
+	expect(data).toMatchObject({
+		'@context': 'https://schema.org',
+		'@type': 'SoftwareSourceCode',
+		name: 'Sveltier',
+		codeRepository: 'https://github.com/sveltier/sveltier',
+		version
+	});
+});
+
+test('the FAQ gives its questions and answers as structured data, as the page shows them', async ({
+	page,
+	request
+}) => {
+	const [data] = await structuredData(request, '/getting-started/faq');
+	expect(data?.['@type']).toBe('FAQPage');
+	const entries = data?.mainEntity as { name: string; acceptedAnswer: { text: string } }[];
+	expect(entries.length).toBeGreaterThan(5);
+	await page.goto('/getting-started/faq');
+	for (const entry of entries) {
+		const heading = page.getByRole('heading', { level: 2, name: entry.name });
+		await expect(heading).toBeVisible();
+		await expect(page.getByText(entry.acceptedAnswer.text, { exact: true })).toBeVisible();
+	}
 });
