@@ -19,7 +19,7 @@
 		"@fontsource-variable/jost": "^5.3.0",
 		"@fontsource/dm-mono": "^5.3.0",
 		"@mdi/js": "^7.4.47",
-		"@sveltier/ui": "^0.2.0"
+		"@sveltier/ui": "^1.0.0"
 	},
 	"devDependencies": {
 		"@axe-core/playwright": "^4.14.0",
