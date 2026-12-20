@@ -3,9 +3,10 @@
 // (replaced in place on later runs), lets a CLAUDE.md import it, and installs the skill in a
 // .claude folder. In a workspace, the app may sit below the repository root, where CLAUDE.md
 // and .claude usually live: init finds that root, puts the skill in its .claude (the app's only
-// when the root has none), and writes each path from where it is read. It also says when the
-// root layout has no UIProvider, which nothing else reports, and gives the app the DESIGN.md of
-// its theme pack. Plain Node, no dependencies; every file it reads ships in this package.
+// when the root has none), and writes each path from where it is read. It sets up UIProvider in
+// the root layout when it is missing (every app needs it once, and a page without it raises no
+// error), and gives the app the DESIGN.md of its theme pack. Plain Node, no dependencies; every
+// file it reads ships in this package.
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { dirname, join, relative, sep } from 'node:path';
@@ -158,16 +159,100 @@ export function init(app) {
 		}
 	}
 
-	// A page without the provider renders with no theme and raises no error, so say it here.
-	const layout = LAYOUTS.map((file) => join(app, file)).find((file) => existsSync(file));
-	if (layout && !/\b(UIProvider|ThemeProvider)\b/.test(readFileSync(layout, 'utf8'))) {
-		const shownLayout = posix(relative(where.root, layout));
-		done.push(
-			`${shownLayout} has no UIProvider yet: wrap the app in <UIProvider themes={monolith}> there, once (llms.txt, Setup).`
-		);
-	}
-
+	done.push(...provide(app, where.root));
 	return done;
+}
+
+/** What a root layout imports to set up the provider with the default pack. */
+const SETUP_IMPORTS = [
+	"import { UIProvider } from '@sveltier/ui';",
+	"import { monolith } from '@sveltier/ui/themes/monolith';"
+];
+/** A new SvelteKit root layout: the provider with Monolith, light or dark following the OS. */
+const NEW_LAYOUT = `<script>
+	${SETUP_IMPORTS.join('\n\t')}
+	let { children } = $props();
+</script>
+
+<UIProvider themes={monolith}>
+	{@render children()}
+</UIProvider>
+`;
+
+/**
+ * The code of a root layout with the provider set up around its children, or `undefined` when
+ * the layout is not one init can change safely: no instance script, not exactly one
+ * `{@render children()}`, or a name it would add already in use.
+ * @param {string} code
+ * @returns {string | undefined}
+ */
+export function withProvider(code) {
+	const script = /<script(?![^>]*\bmodule\b)[^>]*>/.exec(code);
+	const renders = [...code.matchAll(/\{@render children(?:\?\.)?\(\)\}/g)];
+	if (!script || renders.length !== 1 || /\b(UIProvider|monolith)\b/.test(code)) return undefined;
+
+	// The children first, so the script's offsets still hold.
+	const render = renders[0];
+	const lineStart = code.lastIndexOf('\n', render.index) + 1;
+	const lineEnd = code.indexOf('\n', render.index);
+	const line = code.slice(lineStart, lineEnd === -1 ? code.length : lineEnd);
+	const indent = /^[ \t]*/.exec(line)?.[0] ?? '';
+	// A file with Windows line ends keeps them.
+	const eol = line.endsWith('\r') ? '\r\n' : '\n';
+	const wrapped =
+		line.trim() === render[0]
+			? `${indent}<UIProvider themes={monolith}>${eol}${indent}\t${render[0]}${eol}${indent}</UIProvider>${eol.slice(0, -1)}`
+			: null;
+	const withChildren = wrapped
+		? code.slice(0, lineStart) + wrapped + code.slice(lineStart + line.length)
+		: code.slice(0, render.index) +
+			`<UIProvider themes={monolith}>${render[0]}</UIProvider>` +
+			code.slice(render.index + render[0].length);
+
+	// The imports open the instance script, indented as its first line is.
+	const after = script.index + script[0].length;
+	const rest = withChildren.slice(after);
+	const inner = /^\r?\n([ \t]*)\S/.exec(rest)?.[1] ?? '\t';
+	const nl = code.includes('\r\n') ? '\r\n' : '\n';
+	const imports = SETUP_IMPORTS.map((line) => `${nl}${inner}${line}`).join('');
+	return (
+		withChildren.slice(0, after) + imports + (/^\r?\n/.test(rest) ? '' : `${nl}${inner}`) + rest
+	);
+}
+
+/**
+ * Sets up the provider once, as every app needs it before any page: wraps the root layout's
+ * children in it, or writes a root layout in a SvelteKit app that has none. A layout init cannot
+ * change safely is left as it is, with what to do.
+ * @param {string} app
+ * @param {string} root The repository root, for the paths it reports.
+ * @returns {string[]}
+ */
+function provide(app, root) {
+	const layout = LAYOUTS.map((file) => join(app, file)).find((file) => existsSync(file));
+	if (!layout) {
+		const routes = join(app, 'src', 'routes');
+		if (!existsSync(routes)) return [];
+		const created = join(routes, '+layout.svelte');
+		writeFileSync(created, NEW_LAYOUT);
+		return [
+			`Created ${posix(relative(root, created))} with UIProvider and the Monolith theme pack.`
+		];
+	}
+	const code = readFileSync(layout, 'utf8');
+	if (/\b(UIProvider|ThemeProvider)\b/.test(code)) return [];
+	const shown = posix(relative(root, layout));
+	const changed = layout.endsWith('+layout.svelte') ? withProvider(code) : undefined;
+	if (changed === undefined) {
+		// A page without the provider renders with no theme and raises no error, so say it here.
+		return [
+			`${shown} has no UIProvider yet: wrap the app in <UIProvider themes={monolith}> there, once (llms.txt, Setup).`
+		];
+	}
+	writeFileSync(layout, changed);
+	return [
+		`Set up UIProvider with the Monolith theme pack in ${shown}. To use another pack, change themes={monolith} there.`
+	];
 }
 
 /**

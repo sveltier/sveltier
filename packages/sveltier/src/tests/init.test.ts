@@ -10,6 +10,19 @@ import { agentsBlock, design, END, init, START, withBlock } from '../../bin/init
 const BIN = join(import.meta.dirname, '..', '..', 'bin', 'sveltier.js');
 let app: string;
 const read = (name: string) => readFileSync(join(app, name), 'utf8');
+/** The root layout of a new SvelteKit app, as `sv create` writes it. */
+const SVELTEKIT_LAYOUT = `<script lang="ts">
+	import favicon from '$lib/assets/favicon.svg';
+
+	let { children } = $props();
+</script>
+
+<svelte:head>
+	<link rel="icon" href={favicon} />
+</svelte:head>
+
+{@render children()}
+`;
 
 beforeEach(() => {
 	app = mkdtempSync(join(tmpdir(), 'sveltier-init-'));
@@ -131,15 +144,98 @@ describe('sveltier init', () => {
 		expect(read('apps/site/AGENTS.md')).toContain('`../../node_modules/@sveltier/ui/llms.txt`');
 	});
 
-	it('says when the root layout has no UIProvider yet', () => {
+	it('sets up UIProvider in the root layout a new SvelteKit app has, once', () => {
 		mkdirSync(join(app, 'src', 'routes'), { recursive: true });
 		const layout = join(app, 'src', 'routes', '+layout.svelte');
-		writeFileSync(layout, '<script>let { children } = $props();</script>{@render children()}');
+		writeFileSync(layout, SVELTEKIT_LAYOUT);
+		expect(init(app)).toContain(
+			'Set up UIProvider with the Monolith theme pack in src/routes/+layout.svelte. To use another pack, change themes={monolith} there.'
+		);
+		expect(readFileSync(layout, 'utf8')).toBe(`<script lang="ts">
+	import { UIProvider } from '@sveltier/ui';
+	import { monolith } from '@sveltier/ui/themes/monolith';
+	import favicon from '$lib/assets/favicon.svg';
+
+	let { children } = $props();
+</script>
+
+<svelte:head>
+	<link rel="icon" href={favicon} />
+</svelte:head>
+
+<UIProvider themes={monolith}>
+	{@render children()}
+</UIProvider>
+`);
+		expect(init(app).join(' ')).not.toContain('UIProvider');
+	});
+
+	it('wraps children rendered on the same line as other markup', () => {
+		mkdirSync(join(app, 'src', 'routes'), { recursive: true });
+		const layout = join(app, 'src', 'routes', '+layout.svelte');
+		writeFileSync(
+			layout,
+			'<script>let { children } = $props();</script><main>{@render children?.()}</main>'
+		);
+		init(app);
+		expect(readFileSync(layout, 'utf8')).toBe(
+			"<script>\n\timport { UIProvider } from '@sveltier/ui';\n\timport { monolith } from '@sveltier/ui/themes/monolith';\n\tlet { children } = $props();</script><main><UIProvider themes={monolith}>{@render children?.()}</UIProvider></main>"
+		);
+	});
+
+	it('keeps Windows line ends', () => {
+		mkdirSync(join(app, 'src', 'routes'), { recursive: true });
+		const layout = join(app, 'src', 'routes', '+layout.svelte');
+		writeFileSync(
+			layout,
+			'<script>\r\n\tlet { children } = $props();\r\n</script>\r\n\r\n{@render children()}\r\n'
+		);
+		init(app);
+		const code = readFileSync(layout, 'utf8');
+		expect(code.replace(/\r\n/g, '')).not.toContain('\n');
+		expect(code).toContain(
+			'<UIProvider themes={monolith}>\r\n\t{@render children()}\r\n</UIProvider>\r\n'
+		);
+	});
+
+	it('writes a root layout with the provider in a SvelteKit app that has none', () => {
+		mkdirSync(join(app, 'src', 'routes'), { recursive: true });
+		expect(init(app)).toContain(
+			'Created src/routes/+layout.svelte with UIProvider and the Monolith theme pack.'
+		);
+		const code = read('src/routes/+layout.svelte');
+		expect(code).toContain("import { monolith } from '@sveltier/ui/themes/monolith';");
+		expect(code).toContain('<UIProvider themes={monolith}>\n\t{@render children()}\n</UIProvider>');
+	});
+
+	it('leaves a layout it cannot change safely, and says what to do', () => {
+		mkdirSync(join(app, 'src', 'routes'), { recursive: true });
+		const layout = join(app, 'src', 'routes', '+layout.svelte');
+		const code =
+			'<script>let { children, monolith } = $props();</script>{#if monolith}{@render children()}{:else}{@render children()}{/if}';
+		writeFileSync(layout, code);
 		expect(init(app)).toContain(
 			'src/routes/+layout.svelte has no UIProvider yet: wrap the app in <UIProvider themes={monolith}> there, once (llms.txt, Setup).'
 		);
-		writeFileSync(layout, '<UIProvider themes={monolith}>{@render children()}</UIProvider>');
-		expect(init(app).join(' ')).not.toContain('no UIProvider');
+		expect(readFileSync(layout, 'utf8')).toBe(code);
+	});
+
+	it('leaves a layout that already has a provider as it is', () => {
+		mkdirSync(join(app, 'src', 'routes'), { recursive: true });
+		const layout = join(app, 'src', 'routes', '+layout.svelte');
+		const code = '<UIProvider themes={heritage}>{@render children()}</UIProvider>';
+		writeFileSync(layout, code);
+		expect(init(app).join(' ')).not.toContain('UIProvider');
+		expect(readFileSync(layout, 'utf8')).toBe(code);
+	});
+
+	it('does not touch the root component of a Vite app, and says what to do', () => {
+		mkdirSync(join(app, 'src'), { recursive: true });
+		writeFileSync(join(app, 'src', 'App.svelte'), '<h1>Hello</h1>');
+		expect(init(app)).toContain(
+			'src/App.svelte has no UIProvider yet: wrap the app in <UIProvider themes={monolith}> there, once (llms.txt, Setup).'
+		);
+		expect(read('src/App.svelte')).toBe('<h1>Hello</h1>');
 	});
 
 	it('appends to an empty file without leading blank lines', () => {
@@ -175,6 +271,12 @@ describe('sveltier init: DESIGN.md', () => {
 
 	afterEach(() => {
 		rmSync(source, { recursive: true, force: true });
+	});
+
+	it('describes the pack init set up in a new app', () => {
+		layout(SVELTEKIT_LAYOUT);
+		init(app);
+		expect(design(app, source)).toEqual(['Created DESIGN.md from the Monolith theme pack.']);
 	});
 
 	/** A root layout that hands the provider a pack as it ships. */
