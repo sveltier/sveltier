@@ -61,17 +61,19 @@ jobs:
             exit 1
           fi
 
-      - name: Ask for a changeset when the API changes
+      # Any change to the API needs a changeset; a name that goes away needs a breaking bump
+      # (major from 1.0). Changed rows are listed as notices to read.
+      - name: Check the API change against its changesets
         if: github.event_name == 'pull_request'
         run: |
+          node --test apps/docs/scripts/api-breaks.test.js
           git fetch --depth=1 origin "$GITHUB_BASE_REF"
-          if ! git diff --quiet FETCH_HEAD -- packages/sveltier/api.md; then
-            added=$(git diff --name-only --diff-filter=A FETCH_HEAD -- '.changeset/*.md')
-            if [ -z "$added" ]; then
-              echo "::error file=packages/sveltier/api.md::This pull request changes the public API. Add a changeset that says what changed: pnpm changeset."
-              exit 1
-            fi
-          fi
+          git show FETCH_HEAD:packages/sveltier/api.md > "$RUNNER_TEMP/api-base.md"
+          git show FETCH_HEAD:packages/sveltier/package.json > "$RUNNER_TEMP/package-base.json"
+          # Changeset file names have no spaces, so the list splits on whitespace.
+          added=$(git diff --name-only --diff-filter=A FETCH_HEAD -- '.changeset/*.md')
+          node apps/docs/scripts/api-breaks.js "$RUNNER_TEMP/api-base.md" packages/sveltier/api.md \
+            "$RUNNER_TEMP/package-base.json" $added
 
       - name: Lint
         run: pnpm lint

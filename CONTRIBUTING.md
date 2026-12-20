@@ -95,8 +95,12 @@ pnpm size    # gzip size budgets
 - Every pull request that changes the package adds a changeset (`pnpm changeset`). Its front
   matter uses single quotes: `'@sveltier/ui': minor`.
 - The public API is written to `packages/sveltier/api.md` by `pnpm build`: every export and
-  every prop, with its type and default. Commit it with your change. CI fails when it differs
-  from the build, and when a pull request changes it without a changeset.
+  every prop with its type and default, the CSS custom properties of the shared scale and the
+  error codes. Commit it with your change. CI fails when it differs from the build, when a pull
+  request changes it without a changeset, and when a name goes away without a `major` one.
+- To rename a prop, keep the old one working until the next major version: type it as before
+  with `@deprecated` naming the new prop, read both, and warn in development with `warnRenamed`
+  from `#dev` (SV4008). Removing it is a breaking change.
 - CI must pass in all three browsers, on the lowest supported Svelte as well as the current one.
 
 ## Releases

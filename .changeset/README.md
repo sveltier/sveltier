@@ -7,11 +7,13 @@ file that names the kind of bump and says what changed, for the people who upgra
 pnpm changeset
 ```
 
-While the package is at 0.x, `npm install` pins users to one minor version (`^0.1.0` takes 0.1.x
-only), so the bump says whether an upgrade is safe:
+The bump follows semantic versioning, so it says whether an upgrade is safe:
 
-- `patch`: a fix or a new feature that breaks nothing.
-- `minor`: a breaking change. Its changeset says how to upgrade.
+- `patch`: a fix, a clearer message, a new dev warning.
+- `minor`: a new feature, a deprecation (the old name keeps working), a retuned token value, or a
+  higher lowest Svelte version.
+- `major`: a breaking change, such as a name gone from `packages/sveltier/api.md`. Its changeset
+  says how to upgrade. CI asks for it when a name goes away.
 
 To release, `pnpm changeset version` turns the pending changesets into the next version: it writes
 the entry in `packages/sveltier/CHANGELOG.md` and the version in `package.json`. Merging that change

@@ -30,8 +30,8 @@ fixing. Sveltier is designed around all three, and the same choices help every d
 - **Accessible without being asked.** Roles, focus and keys follow the WAI-ARIA Authoring
   Practices, tested in Chromium, Firefox and WebKit.
 
-> **Version 0.x.** Patch releases do not break your code. A breaking change comes in a minor
-> version (0.2, 0.3), with upgrade notes in the changelog.
+> **Semantic versioning.** A minor or patch update never breaks code that uses the public API,
+> listed in `api.md`. A renamed prop keeps working, with a warning, until the next major version.
 
 ## Install
 

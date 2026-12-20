@@ -11,8 +11,9 @@
 	lede="Add Sveltier to a Svelte 5 project. One package, no runtime dependencies, types included."
 >
 	<aside class="docs-note" aria-label="Status">
-		<strong>Version 0.x.</strong> Patch releases do not break your code. A breaking change comes in a
-		minor version (0.2, 0.3), with upgrade notes in the changelog.
+		<strong>Semantic versioning.</strong> A minor or patch update never breaks code that uses the
+		public API. A renamed prop keeps working, with a warning, until the next major version. See
+		<a href={resolve('getting-started/versioning')}>Versioning</a>.
 	</aside>
 
 	<h2 id="requirements">Requirements</h2>
