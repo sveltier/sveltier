@@ -2,7 +2,6 @@
 	import { resolve } from '$app/paths';
 	import Code from '#lib/docs/Code.svelte';
 	import DocPage from '#lib/docs/DocPage.svelte';
-	import { pageHref } from '#lib/docs/href.js';
 	import { install } from '#lib/snippets/theme.js';
 </script>
 
@@ -66,41 +65,14 @@
 
 	<h2 id="agents">AI coding agents</h2>
 	<p>
-		The package carries its own docs for agents, generated from the same types your editor checks:
-		<code>llms.txt</code> (setup, conventions and an index), <code>llms-full.txt</code>, one
-		Markdown page per component in <code>docs/</code>, and <code>components.json</code>. Hook your
-		app's agents up to them once:
+		The package carries its own docs for agents, generated from the same types your editor checks.
+		Point your app's agents at them once:
 	</p>
 	<Code title="Terminal" lang="sh" code="npx sveltier init" />
 	<p>
-		It writes a Sveltier section into <code>AGENTS.md</code> pointing at
-		<code>node_modules/@sveltier/ui/llms.txt</code>, replaced in place when you run it again after
-		an upgrade. If the app has a <code>CLAUDE.md</code>, it imports <code>AGENTS.md</code> there
-		too. If the app has a <code>.claude</code> folder, it installs the Sveltier skill. In a
-		workspace, run it in the app's folder (<code>pnpm --filter &lt;app&gt; exec sveltier init</code
-		>): it finds the repository root above, where <code>CLAUDE.md</code> and <code>.claude</code>
-		usually live. The skill goes in the root's <code>.claude</code>, or the app's when the root has
-		none, so agents find one copy. It also says when the app's root layout has no
-		<code>UIProvider</code> yet.
+		What it writes, and what the package gives an agent, is on
+		<a href={resolve('getting-started/ai-agents')}>AI coding agents</a>.
 	</p>
-	<p>
-		Last, when the root layout uses a theme pack as it ships, it writes <code>DESIGN.md</code>, the
-		look of that pack: its colours, type, space, corners and motion, each with the
-		<code>--sv-*</code> variable to use, in the open format coding agents read for how an app should
-		look. Themes of your own, made with <code>defineTheme</code>, get none, since a pack's would
-		describe another look: start from the pack's in <code>node_modules/@sveltier/ui/design/</code>
-		and write in what you change. A <code>DESIGN.md</code> of your own stays as it is.
-	</p>
-	<!-- eslint-disable svelte/no-navigation-without-resolve -- pageHref() calls resolve() -->
-	<p>
-		On the web, the same reference is at <a href={pageHref('llms.txt')} data-sveltekit-reload
-			>llms.txt</a
-		>
-		and <a href={pageHref('llms-full.txt')} data-sveltekit-reload>llms-full.txt</a>, and each pack's
-		DESIGN.md at
-		<a href={pageHref('design/monolith.md')} data-sveltekit-reload>design/monolith.md</a>.
-	</p>
-	<!-- eslint-enable svelte/no-navigation-without-resolve -->
 
 	<h2 id="next">Next</h2>
 	<p>

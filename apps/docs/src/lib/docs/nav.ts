@@ -23,6 +23,7 @@ export const NAV: NavGroup[] = [
 			{ title: 'Vite', path: 'getting-started/vite' },
 			{ title: 'Fonts', path: 'getting-started/fonts' },
 			{ title: 'Server-side rendering', path: 'getting-started/server-rendering' },
+			{ title: 'AI coding agents', path: 'getting-started/ai-agents' },
 			{ title: 'Versioning', path: 'getting-started/versioning' }
 		]
 	},
