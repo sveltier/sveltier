@@ -20,12 +20,15 @@ test('the sidebar lists every page and marks the current one', async ({ page }) 
 });
 
 test('previous and next links follow the navigation order', async ({ page }) => {
-	await page.goto('/getting-started/installation');
+	const [first, second] = FLAT;
+	await page.goto(`/${first!.path}`);
 	const pager = page.getByRole('navigation', { name: 'Previous and next page' });
 	await expect(pager.getByRole('link', { name: /Previous/ })).toHaveCount(0);
-	await pager.getByRole('link', { name: /Next.*Quick start/ }).click();
-	await expect(page).toHaveURL(/\/getting-started\/quick-start$/);
-	await expect(pager.getByRole('link', { name: /Previous.*Installation/ })).toBeVisible();
+	await pager.getByRole('link', { name: new RegExp(`Next.*${second!.title}`) }).click();
+	await expect(page).toHaveURL(new RegExp(`/${second!.path}$`));
+	await expect(
+		pager.getByRole('link', { name: new RegExp(`Previous.*${first!.title}`) })
+	).toBeVisible();
 });
 
 test('every page has one h1 and a table of contents on wide screens', async ({ page }) => {

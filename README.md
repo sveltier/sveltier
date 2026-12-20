@@ -35,6 +35,13 @@
 
 ## Why Sveltier
 
+An agent can write a Svelte interface with or without a UI framework. What changes is what it
+leaves you to review and maintain. Across 20 tasks given to the same agent with the same prompt,
+the one using Sveltier wrote **1,110 lines instead of 2,514**, a median of **10 lines of CSS per task
+instead of 47.5**, and **no colour literals** (against 20 of 20). **Every app followed the system into
+dark mode**; none of the ones written with plain Svelte and CSS did. It is not faster for the agent,
+which reads the docs first. [How it was measured](https://sveltier.com/getting-started/why-sveltier).
+
 Coding agents do not remember your UI library, cannot see the screen, and learn by running the
 code and fixing what breaks. Sveltier is built around those three facts, and the same choices make
 it easier for every developer.

@@ -16,6 +16,7 @@ export const NAV: NavGroup[] = [
 	{
 		title: 'Getting started',
 		items: [
+			{ title: 'Why Sveltier', path: 'getting-started/why-sveltier' },
 			{ title: 'Installation', path: 'getting-started/installation' },
 			{ title: 'Quick start', path: 'getting-started/quick-start' },
 			{ title: 'Templates', path: 'getting-started/templates' },
