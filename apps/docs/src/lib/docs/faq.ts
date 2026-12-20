@@ -41,6 +41,13 @@ export const FAQ: readonly FaqEntry[] = [
 		more: { path: 'getting-started/ai-agents', label: 'AI coding agents' }
 	},
 	{
+		id: 'faster',
+		question: 'Is building with Sveltier faster than letting an AI write the UI from scratch?',
+		answer:
+			'Not for the agent: in our measurement of 20 tasks it took about twice the turns, because it reads the docs for the installed version first. The gain is in what you review and keep. With Sveltier the agent wrote 1,110 lines across the 20 tasks instead of 2,514, a median of 10 lines of CSS per task instead of 47.5, and no colour literals; every app followed the system into dark mode, against none of the apps written with plain Svelte and CSS.',
+		more: { path: 'getting-started/why-sveltier', label: 'Why Sveltier' }
+	},
+	{
 		id: 'stable',
 		question: 'Is Sveltier stable enough for production?',
 		answer: `Yes. Sveltier is on version ${version} and follows semantic versioning: a minor or patch update never breaks code that uses the public API, which covers every export and prop, the --sv-* CSS custom properties and the error codes. A renamed prop keeps working, with a development warning, until the next major version, and continuous integration fails any change that removes a public name without one. The ${major}.x line is the current major version.`,

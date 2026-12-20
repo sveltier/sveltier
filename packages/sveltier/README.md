@@ -14,6 +14,10 @@ and Vite, docs generated from the types, and errors that say how to fix them.
 [GitHub](https://github.com/sveltier/sveltier) ·
 [Feedback](https://github.com/sveltier/sveltier/discussions/71)
 
+With Sveltier, an agent leaves you less UI code to review and keep: across 20 tasks it wrote
+1,110 lines instead of 2,514, a fifth of the CSS, no colour literals, and every app followed the
+system into dark mode. [How it was measured](https://sveltier.com/getting-started/why-sveltier).
+
 Coding agents do not remember your library, cannot see the screen, and learn by running and
 fixing. Sveltier is designed around all three, and the same choices help every developer.
 
