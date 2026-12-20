@@ -1,7 +1,7 @@
 // Run with: node --test apps/docs/scripts/api-breaks.test.js
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { bump, check, compare, rows } from './api-breaks.js';
+import { bump, check, compare, release, rows } from './api-breaks.js';
 
 const BASE = `# @sveltier/ui API report
 
@@ -66,6 +66,15 @@ describe('bump', () => {
 	});
 });
 
+describe('release', () => {
+	it('reads the bump between two versions', () => {
+		assert.equal(release('0.2.0', '1.0.0'), 'major');
+		assert.equal(release('1.0.0', '1.1.0'), 'minor');
+		assert.equal(release('1.1.0', '1.1.1'), 'patch');
+		assert.equal(release('1.1.1', '1.1.1'), undefined);
+	});
+});
+
 describe('check', () => {
 	const removedProp = BASE.replace('- `loading`: `boolean` = `false`\n', '');
 
@@ -105,6 +114,15 @@ describe('check', () => {
 			changesets: [changeset('minor')]
 		});
 		assert.deepEqual(result.errors, []);
+	});
+
+	it('counts a release, whose changesets became the version, as its bump', () => {
+		const head = BASE.replace('## Error codes', '## Error codes\n\n- `SV1002` (error): Unknown');
+		const release = { base: BASE, version: '1.0.0', baseVersion: '0.2.0', changesets: [] };
+		assert.deepEqual(check({ ...release, head }).errors, []);
+		assert.deepEqual(check({ ...release, head: removedProp }).errors, []);
+		const minor = { ...release, version: '1.1.0', baseVersion: '1.0.0' };
+		assert.match(check({ ...minor, head: removedProp }).errors[0] ?? '', /'major' changeset/);
 	});
 
 	it('lists a changed row as a notice, not an error', () => {

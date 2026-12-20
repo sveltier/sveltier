@@ -69,9 +69,11 @@ jobs:
           node --test apps/docs/scripts/api-breaks.test.js
           git fetch --depth=1 origin "$GITHUB_BASE_REF"
           git show FETCH_HEAD:packages/sveltier/api.md > "$RUNNER_TEMP/api-base.md"
+          git show FETCH_HEAD:packages/sveltier/package.json > "$RUNNER_TEMP/package-base.json"
           # Changeset file names have no spaces, so the list splits on whitespace.
           added=$(git diff --name-only --diff-filter=A FETCH_HEAD -- '.changeset/*.md')
-          node apps/docs/scripts/api-breaks.js "$RUNNER_TEMP/api-base.md" packages/sveltier/api.md $added
+          node apps/docs/scripts/api-breaks.js "$RUNNER_TEMP/api-base.md" packages/sveltier/api.md \
+            "$RUNNER_TEMP/package-base.json" $added
 
       - name: Lint
         run: pnpm lint

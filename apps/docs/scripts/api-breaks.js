@@ -3,7 +3,10 @@
 // `major` changeset from 1.0, a `minor` one before. A row whose type changed is listed for a person
 // to read, since a wider type breaks nothing and a narrower one does. Any change needs a changeset.
 //
-//   node apps/docs/scripts/api-breaks.js <base api.md> <api.md> [added changeset files...]
+//   node apps/docs/scripts/api-breaks.js <base api.md> <api.md> <base package.json> [added changesets...]
+//
+// A release pull request turns the changesets into the version in package.json, so a version that
+// differs from the base counts as a changeset of that bump.
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
@@ -46,6 +49,20 @@ export function compare(base, head) {
 const BUMPS = ['patch', 'minor', 'major'];
 
 /**
+ * The bump from one version to the next, or `undefined` when they are the same.
+ * @param {string} from
+ * @param {string} to
+ * @returns {'patch' | 'minor' | 'major' | undefined}
+ */
+export function release(from, to) {
+	if (from === to) return undefined;
+	const [a = 0, b = 0] = from.split('.').map(Number);
+	const [c = 0, d = 0] = to.split('.').map(Number);
+	if (c !== a) return 'major';
+	return d !== b ? 'minor' : 'patch';
+}
+
+/**
  * The largest bump a changeset asks of `@sveltier/ui`, or `undefined` when it names none.
  * @param {string} changeset
  * @returns {'patch' | 'minor' | 'major' | undefined}
@@ -61,20 +78,21 @@ export function bump(changeset) {
 
 /**
  * The problems with a pull request's API change, as messages; none when it may go in.
- * @param {{ base: string, head: string, version: string, changesets: string[] }} input
+ * @param {{ base: string, head: string, version: string, baseVersion?: string, changesets: string[] }} input
  * @returns {{ errors: string[], notices: string[] }}
  */
-export function check({ base, head, version, changesets }) {
+export function check({ base, head, version, baseVersion = version, changesets }) {
 	const { removed, changed, changes } = compare(base, head);
 	const errors = [];
 	const notices = changed.map((key) => `Changed: ${key}. Does this break code that uses it?`);
 	if (!changes) return { errors, notices };
-	if (changesets.length === 0) {
+	const released = release(baseVersion, version);
+	if (changesets.length === 0 && !released) {
 		errors.push('This pull request changes the public API. Add a changeset: pnpm changeset.');
 	}
 	if (removed.length) {
-		const breaking = version.startsWith('0.') ? 'minor' : 'major';
-		const asked = changesets.map(bump).filter(Boolean);
+		const breaking = baseVersion.startsWith('0.') ? 'minor' : 'major';
+		const asked = [...changesets.map(bump), released].filter(Boolean);
 		if (!asked.some((level) => BUMPS.indexOf(level) >= BUMPS.indexOf(breaking))) {
 			errors.push(
 				`These names are gone from the public API, which breaks code that uses them: ${removed.join(', ')}. ` +
@@ -86,16 +104,20 @@ export function check({ base, head, version, changesets }) {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-	const [basePath, headPath, ...changesetPaths] = process.argv.slice(2);
-	if (!basePath || !headPath) {
-		console.error('Usage: node api-breaks.js <base api.md> <api.md> [changeset files...]');
+	const [basePath, headPath, basePackage, ...changesetPaths] = process.argv.slice(2);
+	if (!basePath || !headPath || !basePackage) {
+		console.error(
+			'Usage: node api-breaks.js <base api.md> <api.md> <base package.json> [changeset files...]'
+		);
 		process.exit(2);
 	}
 	const pkg = new URL('../../../packages/sveltier/package.json', import.meta.url);
+	const versionOf = (path) => JSON.parse(readFileSync(path, 'utf8')).version;
 	const { errors, notices } = check({
 		base: readFileSync(basePath, 'utf8'),
 		head: readFileSync(headPath, 'utf8'),
-		version: JSON.parse(readFileSync(pkg, 'utf8')).version,
+		version: versionOf(pkg),
+		baseVersion: versionOf(basePackage),
 		changesets: changesetPaths.map((path) => readFileSync(path, 'utf8'))
 	});
 	for (const notice of notices) console.log(`::notice file=packages/sveltier/api.md::${notice}`);
