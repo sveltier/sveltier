@@ -100,6 +100,7 @@
 <style>
 	.page {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: var(--sv-space-21);
 		padding: var(--sv-space-21);
 	}

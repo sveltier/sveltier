@@ -17,7 +17,9 @@ const REQUIRED = [
 	'agents/sveltier.md',
 	'skills/sveltier/SKILL.md',
 	'bin/sveltier.js',
-	'bin/init.js'
+	'bin/init.js',
+	'bin/check.js',
+	'bin/check-page.js'
 ];
 
 const fail = (message) => {
