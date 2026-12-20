@@ -114,7 +114,8 @@ npx sveltier init
 ```
 
 Points the app's `AGENTS.md` (and `CLAUDE.md`, if there is one) at the docs of the installed
-version, and installs the Sveltier skill where the app has a `.claude` folder. Agents then read:
+version, installs the Sveltier skill where the app has a `.claude` folder, and sets up `UIProvider`
+in the root layout when it is missing. Agents then read:
 
 | File                                         | What it holds                                          |
 | -------------------------------------------- | ------------------------------------------------------ |

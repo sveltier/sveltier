@@ -10,7 +10,9 @@ Points this app's coding agents at the docs of the installed @sveltier/ui:
   - adds an import of it to CLAUDE.md, the app's and the repository root's, where there is one,
   - installs the skill in .claude/skills/sveltier: the repository root's .claude, or the
     app's when the root has none,
-  - says when the root layout has no UIProvider yet,
+  - sets up UIProvider with the Monolith theme pack in the root layout when it has none
+    (src/routes/+layout.svelte, written if missing); a layout it cannot change safely is
+    left as it is, with what to do,
   - writes DESIGN.md, the look of the theme pack, when the root layout uses one as it ships;
     themes of the app's own get none, and a DESIGN.md of the app's own stays as it is.
 In a workspace, run it in the app's folder (pnpm --filter <app> exec sveltier init): it finds

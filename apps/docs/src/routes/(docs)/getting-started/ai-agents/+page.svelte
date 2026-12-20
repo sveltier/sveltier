@@ -29,8 +29,9 @@
 		workspace, run it in the app's folder (<code>pnpm --filter &lt;app&gt; exec sveltier init</code
 		>): it finds the repository root above, where <code>CLAUDE.md</code> and <code>.claude</code>
 		usually live. The skill goes in the root's <code>.claude</code>, or the app's when the root has
-		none, so agents find one copy. It also says when the app's root layout has no
-		<code>UIProvider</code> yet.
+		none, so agents find one copy. When the app's root layout has no <code>UIProvider</code> yet, it wraps
+		the layout's children in one with the Monolith theme pack, or writes the layout if a SvelteKit app
+		has none; a layout it cannot change safely is left as it is, with what to do.
 	</p>
 	<p>
 		Last, when the root layout uses a theme pack as it ships, it writes <code>DESIGN.md</code>, the
