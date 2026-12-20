@@ -9,6 +9,7 @@
 	import Stats from '#lib/landing/Stats.svelte';
 	import { Button } from '@sveltier/ui';
 	import '#lib/landing/landing.css';
+	import { jsonLd, library } from '#lib/structured-data.js';
 
 	const TITLE = 'Sveltier: the UI framework for AI coding agents, on Svelte 5';
 	// Absolute, as link previews require; the origin comes from the prerender origin when deployed.
@@ -28,6 +29,8 @@
 	<meta property="og:image:height" content="630" />
 	<meta name="twitter:card" content="summary_large_image" />
 	<meta name="twitter:image" content={socialCard} />
+	<!-- eslint-disable-next-line svelte/no-at-html-tags -- our own JSON, with < escaped -->
+	{@html jsonLd(library(DESCRIPTION))}
 </svelte:head>
 
 <div class="landing" {@attach reveal} {@attach spotlight}>
