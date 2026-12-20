@@ -33,13 +33,9 @@
 	<div class="hero__grid" aria-hidden="true"></div>
 	<div class="hero__inner">
 		<div class="hero__copy">
-			<a
-				class="hero__pill"
-				href="https://github.com/sveltier/sveltier/blob/main/packages/sveltier/CHANGELOG.md"
-				rel="external"
-			>
+			<a class="hero__pill" href={resolve('getting-started/versioning')}>
 				<span class="hero__pill-dot" aria-hidden="true"></span>
-				<span>New in 0.1.6: motion that answers</span>
+				<span>Sveltier 1.0: a stable API, kept by CI</span>
 				<Icon path={ARROW} size="xs" />
 			</a>
 			<h1 id="hero-title">
