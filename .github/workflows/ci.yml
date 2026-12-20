@@ -61,12 +61,14 @@ jobs:
             exit 1
           fi
 
+      - name: Test the docs scripts
+        run: node --test apps/docs/scripts/api-breaks.test.js apps/docs/scripts/indexnow.test.js
+
       # Any change to the API needs a changeset; a name that goes away needs a breaking bump
       # (major from 1.0). Changed rows are listed as notices to read.
       - name: Check the API change against its changesets
         if: github.event_name == 'pull_request'
         run: |
-          node --test apps/docs/scripts/api-breaks.test.js
           git fetch --depth=1 origin "$GITHUB_BASE_REF"
           git show FETCH_HEAD:packages/sveltier/api.md > "$RUNNER_TEMP/api-base.md"
           git show FETCH_HEAD:packages/sveltier/package.json > "$RUNNER_TEMP/package-base.json"
@@ -173,6 +175,19 @@ jobs:
           npx --yes wrangler@4.149.0 pages deploy build --project-name=sveltier --branch="$BRANCH" | tee deploy.log
           url=$(grep -Eo 'https://[^ ]+\.pages\.dev' deploy.log | tail -n 1)
           echo "Docs deployed from \`$BRANCH\`: $url" >> "$GITHUB_STEP_SUMMARY"
+
+      # Only the script, to tell search engines what to crawl again.
+      - uses: actions/checkout@v7
+        if: env.HAS_CLOUDFLARE == 'true' && github.event_name == 'push' && github.ref == 'refs/heads/main'
+        with:
+          sparse-checkout: apps/docs/scripts
+          path: source
+
+      # Production only: IndexNow (Bing, Yandex and others) learns the pages changed. A refusal is
+      # a warning, never a failed deploy.
+      - name: Ask search engines to crawl the site again
+        if: env.HAS_CLOUDFLARE == 'true' && github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: node source/apps/docs/scripts/indexnow.js build
 
   min-svelte:
     name: Package on the lowest supported Svelte
