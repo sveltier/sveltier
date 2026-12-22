@@ -393,6 +393,11 @@ export {
 	type SliderTick
 } from './components/Slider/index.js';
 export {
+	Splitter,
+	type SplitterDefaults,
+	type SplitterProps
+} from './components/Splitter/index.js';
+export {
 	Stepper,
 	type StepperDefaults,
 	type StepperItem,

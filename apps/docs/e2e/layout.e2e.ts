@@ -103,3 +103,37 @@ test('the grid lays three accounts a line on a desktop, and one a line on a phon
 	await page.setViewportSize({ width: 390, height: 844 });
 	await expect.poll(lines).toBe(3);
 });
+
+test('a splitter resizes its pane under a dragged pointer and with the arrow keys', async ({
+	page
+}) => {
+	await page.setViewportSize({ width: 1280, height: 800 });
+	await open(page, '/layout/splitter');
+	const line = page.getByRole('separator', { name: 'Projects' });
+	const pane = page.locator('#splitter-demo-projects');
+	await expect(line).toHaveAttribute('aria-valuenow', '208');
+	const box = (await line.boundingBox())!;
+	const x = box.x + box.width / 2;
+	const y = box.y + box.height / 2;
+	// The pointer leaves the line at once and is still followed, as the line holds it.
+	await page.mouse.move(x, y);
+	await page.mouse.down();
+	await page.mouse.move(x + 60, y + 40, { steps: 4 });
+	await expect(line).toHaveAttribute('aria-valuenow', '268');
+	await page.mouse.move(x + 400, y, { steps: 4 });
+	await page.mouse.up();
+	await expect(line).toHaveAttribute('aria-valuenow', '320');
+	expect(Math.round((await pane.boundingBox())!.width)).toBe(320);
+	await expect(line).toBeFocused();
+	await page.keyboard.press('ArrowLeft');
+	await expect(line).toHaveAttribute('aria-valuenow', '307');
+	await page.keyboard.press('Home');
+	await expect(line).toHaveAttribute('aria-valuenow', '144');
+	// The log is under its line: the up arrow makes it taller.
+	const log = page.getByRole('separator', { name: 'Activity' });
+	await log.focus();
+	await page.keyboard.press('ArrowUp');
+	await expect(log).toHaveAttribute('aria-valuenow', '102');
+	const activity = (await page.locator('#splitter-demo-activity').boundingBox())!;
+	expect(Math.round(activity.height)).toBe(102);
+});
