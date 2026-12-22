@@ -114,7 +114,7 @@ of each view lands in `.sveltier/check/`. Without Playwright it checks the sourc
 ## What is inside
 
 - **Layout:** AppLayout with AppBar, NavigationDrawer, Main, AppFooter and BottomNavigation, the
-  frame of an app that the server renders as it stays, with bars that can hide on scroll; Container, Row and Col, a twelve-column grid.
+  frame of an app that the server renders as it stays, with bars that can hide on scroll; Container, Row and Col, a twelve-column grid; Splitter, the line that resizes a pane.
 - **Components:** Accordion, Alert, Avatar, Badge, Breadcrumbs, Button, ButtonGroup, Card, Chip,
   Divider, Icon, List, Pagination, ProgressCircular, ProgressLinear, SegmentedControl, Skeleton,
   Stepper, Table, Tabs, Timeline, Tree.

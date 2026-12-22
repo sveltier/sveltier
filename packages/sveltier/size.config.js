@@ -224,6 +224,14 @@ export default [
 		external: [/\/core\//]
 	},
 	{
+		// Its own code: the drag that holds the pointer, the keys, the ARIA values and the CSS of
+		// the line, its press area and its bar.
+		name: 'Splitter',
+		code: "export { Splitter } from '@sveltier/ui';",
+		limit: '1.9 KB',
+		external: [/\/core\//]
+	},
+	{
 		// Label, box, hint and error with the ARIA links (1.35 KB of JS), and five variants with
 		// their focus and invalid states (1.15 KB of CSS). Every boxed field draws in it. The list
 		// of field variants it hands to the development checks adds the last few bytes.
@@ -665,7 +673,7 @@ export default [
 		name: 'index (everything)',
 		code: "export * from '@sveltier/ui';",
 		external: [/fallback\.js$/],
-		limit: '92 KB'
+		limit: '94 KB'
 	},
 	{
 		// What a typical app loads first: the root provider with a theme pack, a button, two

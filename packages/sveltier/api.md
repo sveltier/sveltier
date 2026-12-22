@@ -124,6 +124,7 @@ Written by the docs build from the declarations in `dist`. Do not edit it by han
 - `SORT_DIRECTIONS`: `readonly ["ascending", "descending"]`
 - `sortItems`: `<T>(items: readonly T[], columns: readonly TableColumn<T>[], sortBy: TableSort | undefined, locale?: string) => readonly T[]`
 - `SPACES`: `readonly [0, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144]`
+- `Splitter`: `Component<SplitterProps, {}, "ref" | "value">`
 - `spring`: `<T>(value: T, preset?: SpringPreset) => Spring<T>`
 - `SPRINGS`: `{ readonly snappy: { readonly stiffness: 0.236; readonly damping: 0.764; }; readonly standard: { readonly stiffness: 0.146; readonly damping: 0.854; }; readonly gentle: { readonly stiffness: 0.09; readonly damping: 0.91; }; }`
 - `Stepper`: `$$IsomorphicComponent`
@@ -246,6 +247,7 @@ Written by the docs build from the declarations in `dist`. Do not edit it by han
 - `Slider`: `{ $on?(type: string, callback: (e: any) => void): () => void; $set?(props: Partial<SliderProps>): void; }`
 - `SortDirection`: `'ascending' | 'descending'`
 - `Space`: `0 | 2 | 3 | 5 | 8 | 13 | 21 | 34 | 55 | 89 | 144`
+- `Splitter`: `{ $on?(type: string, callback: (e: any) => void): () => void; $set?(props: Partial<SplitterProps>): void; }`
 - `SpringPreset`: `"snappy" | "standard" | "gentle"`
 - `Switch`: `{ $on?(type: string, callback: (e: any) => void): () => void; $set?(props: Partial<SwitchProps>): void; }`
 - `TableAlign`: `'start' | 'center' | 'end'`
@@ -773,6 +775,7 @@ Written by the docs build from the declarations in `dist`. Do not edit it by han
 - `Select` (required): `SelectDefaults`
 - `SegmentedControl` (required): `SegmentedControlDefaults`
 - `Slider` (required): `SliderDefaults`
+- `Splitter` (required): `SplitterDefaults`
 - `Stepper` (required): `StepperDefaults`
 - `Switch` (required): `SwitchDefaults`
 - `Table` (required): `TableDefaults`
@@ -993,6 +996,7 @@ Written by the docs build from the declarations in `dist`. Do not edit it by han
 - `Select`: `SelectDefaults`
 - `SegmentedControl`: `SegmentedControlDefaults`
 - `Slider`: `SliderDefaults`
+- `Splitter`: `SplitterDefaults`
 - `Stepper`: `StepperDefaults`
 - `Switch`: `SwitchDefaults`
 - `Table`: `TableDefaults`
@@ -1903,6 +1907,26 @@ Written by the docs build from the declarations in `dist`. Do not edit it by han
 
 - `value` (required): `number`
 - `label` (required): `string`
+
+### SplitterDefaults
+
+- `color` (required): `Color` = `'primary'`
+- `disabled` (required): `boolean` = `false`
+
+### SplitterProps
+
+- `label` (required): `string`
+- `max` (required): `number`
+- `color`: `Color` = `'primary'`
+- `disabled`: `boolean` = `false`
+- `value`: `number` = `min`
+- `onchange`: `(value: number) => void`
+- `min`: `number` = `0`
+- `step`: `number` = `13`
+- `orientation`: `'horizontal' | 'vertical'` = `'vertical'`
+- `reverse`: `boolean` = `false`
+- `class`: `ClassValue | null`
+- `ref`: `HTMLDivElement | null`
 
 ### StepBand
 

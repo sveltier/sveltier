@@ -1,0 +1,94 @@
+@layer sv.tokens, sv.base, sv.components, sv.utilities;
+
+@layer sv.components {
+	/*
+	 * A hairline between two panes, as a Divider draws it, that takes no more room than the
+	 * hairline. The area that takes the press reaches a little into each pane, further under a
+	 * finger: little enough to leave a pane's scrollbar its width. It lies over the panes as any
+	 * positioned element does, with no z-index of its own, so a sticky bar still passes over it.
+	 * A bar three hairlines thick, in front of the line, fades in on hover, with focus and during
+	 * a drag.
+	 */
+	.sv-splitter {
+		--sv-splitter-reach: var(--sv-space-3);
+		position: relative;
+		flex: none;
+		align-self: stretch;
+		block-size: var(--sv-hairline);
+		background-color: var(--sv-color-border);
+		cursor: row-resize;
+		/* A finger on the line drags it; it does not scroll the page. */
+		touch-action: none;
+	}
+
+	.sv-splitter--vertical {
+		inline-size: var(--sv-hairline);
+		block-size: auto;
+		cursor: col-resize;
+	}
+
+	.sv-splitter::before,
+	.sv-splitter::after {
+		content: '';
+		position: absolute;
+	}
+
+	.sv-splitter::before {
+		inset: calc(var(--sv-splitter-reach) * -1) 0;
+	}
+
+	.sv-splitter--vertical::before {
+		inset: 0 calc(var(--sv-splitter-reach) * -1);
+	}
+
+	.sv-splitter::after {
+		inset: calc(var(--sv-hairline) * -1) 0;
+		background-color: var(--sv-color-border-strong);
+		opacity: 0;
+		transition: opacity var(--sv-duration-fast) var(--sv-ease);
+	}
+
+	.sv-splitter--vertical::after {
+		inset: 0 calc(var(--sv-hairline) * -1);
+	}
+
+	@media (hover: hover) {
+		.sv-splitter:hover::after {
+			opacity: 1;
+		}
+	}
+
+	.sv-splitter:focus-visible::after,
+	.sv-splitter--dragging::after {
+		background-color: var(--sv-color);
+		opacity: 1;
+	}
+
+	/* A finger needs 24px to land on. */
+	@media (pointer: coarse) {
+		.sv-splitter {
+			--sv-splitter-reach: 0.75rem;
+		}
+	}
+
+	/*
+	 * The bar is the focus ring: an outline around a hairline would add little to it. Forced
+	 * colours repaint backgrounds, so there the outline stays.
+	 */
+	@media (forced-colors: none) {
+		.sv-splitter:focus-visible {
+			outline: none;
+		}
+	}
+
+	.sv-splitter--disabled {
+		cursor: auto;
+		touch-action: auto;
+	}
+
+	/* A line that does not move takes no press from the panes beside it. */
+	.sv-splitter--disabled::before,
+	.sv-splitter--disabled::after {
+		display: none;
+	}
+}

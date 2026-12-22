@@ -22,3 +22,11 @@ export { default as appLayoutHideOnScroll } from '../examples/layout/AppLayoutHi
 export { default as gridUsage } from '../examples/layout/GridUsage.svelte?raw';
 
 export { default as gridSplit } from '../examples/layout/GridSplit.svelte?raw';
+
+export { default as splitterUsage } from '../examples/layout/SplitterUsage.svelte?raw';
+
+export { default as splitterBounds } from '../examples/layout/SplitterBounds.svelte?raw';
+
+export { default as splitterRows } from '../examples/layout/SplitterRows.svelte?raw';
+
+export { default as splitterRemember } from '../examples/layout/SplitterRemember.svelte?raw';
