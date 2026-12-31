@@ -681,7 +681,9 @@ export default [
 		name: 'index (everything)',
 		code: "export * from '@sveltier/ui';",
 		external: [/fallback\.js$/],
-		limit: '94.25 KB'
+		// Raised from 94.25 KB for the Slider forced-colours rules (#97), which
+		// take the whole index 62 B over; Slider itself stays inside its budget.
+		limit: '94.5 KB'
 	},
 	{
 		// What a typical app loads first: the root provider with a theme pack, a button, two
