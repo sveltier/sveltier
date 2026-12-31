@@ -683,7 +683,7 @@ export default [
 		code: "export * from '@sveltier/ui';",
 		external: [/fallback\.js$/],
 		// Raised from 94.25 KB for the Slider forced-colours rules (#97), which
-		// take the whole index 62 B over; Slider itself stays inside its budget.
+		// take the whole index 62 B over.
 		limit: '94.5 KB'
 	},
 	{
