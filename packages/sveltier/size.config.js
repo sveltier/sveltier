@@ -321,7 +321,8 @@ export default [
 		// the ticks. The validation is measured apart.
 		name: 'Slider',
 		code: "export { Slider } from '@sveltier/ui';",
-		limit: '3 KB',
+		// Raised from 3 KB for the forced-colours track rules (#97): 3.09 KB measured.
+		limit: '3.15 KB',
 		external: [/\/core\//]
 	},
 	{
