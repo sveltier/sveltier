@@ -203,4 +203,94 @@
 	.sv-slider--disabled > :is(.sv-slider__header, .sv-slider__input, .sv-slider__ticks) {
 		opacity: 0.382;
 	}
+
+	/*
+	 * Forced colours drop the fills, so the track is drawn with the system colours instead:
+	 * an outlined track, a Highlight filled part, and a thumb that stands out from both.
+	 * The gradient keeps its colours with forced-color-adjust: none, as its stops are
+	 * already system colours. The hover halo goes, as it would only wash the track out.
+	 */
+	@media (forced-colors: active) {
+		.sv-slider__input::-webkit-slider-runnable-track {
+			box-sizing: border-box;
+			border: var(--sv-hairline) solid ButtonText;
+			background: linear-gradient(
+				to right,
+				Highlight var(--sv-slider-fill),
+				Canvas var(--sv-slider-fill)
+			);
+			forced-color-adjust: none;
+		}
+
+		:where([dir='rtl']) .sv-slider__input::-webkit-slider-runnable-track {
+			background: linear-gradient(
+				to left,
+				Highlight var(--sv-slider-fill),
+				Canvas var(--sv-slider-fill)
+			);
+		}
+
+		.sv-slider__input::-moz-range-track {
+			box-sizing: border-box;
+			border: var(--sv-hairline) solid ButtonText;
+			background: Canvas;
+		}
+
+		.sv-slider__input::-moz-range-progress {
+			background: Highlight;
+		}
+
+		.sv-slider__input::-webkit-slider-thumb {
+			border-color: ButtonText;
+			background: Canvas;
+			box-shadow: none;
+		}
+
+		.sv-slider__input::-moz-range-thumb {
+			border-color: ButtonText;
+			background: Canvas;
+			box-shadow: none;
+		}
+
+		.sv-slider__input:disabled::-webkit-slider-runnable-track {
+			border-color: GrayText;
+			background: linear-gradient(
+				to right,
+				GrayText var(--sv-slider-fill),
+				Canvas var(--sv-slider-fill)
+			);
+		}
+
+		:where([dir='rtl']) .sv-slider__input:disabled::-webkit-slider-runnable-track {
+			background: linear-gradient(
+				to left,
+				GrayText var(--sv-slider-fill),
+				Canvas var(--sv-slider-fill)
+			);
+		}
+
+		.sv-slider__input:disabled::-moz-range-track {
+			border-color: GrayText;
+		}
+
+		.sv-slider__input:disabled::-moz-range-progress {
+			background: GrayText;
+		}
+
+		.sv-slider__input:disabled::-webkit-slider-thumb {
+			border-color: GrayText;
+		}
+
+		.sv-slider__input:disabled::-moz-range-thumb {
+			border-color: GrayText;
+		}
+
+		.sv-slider__tick::before {
+			background-color: ButtonText;
+		}
+
+		.sv-slider__input:focus-visible {
+			outline-color: Highlight;
+		}
+	}
 }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { page, userEvent } from 'vitest/browser';
+import { cdp, page, server, userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-svelte';
 import SliderHarness from '../../../tests/fixtures/SliderHarness.svelte';
 
@@ -87,6 +87,27 @@ describe('Slider', () => {
 		await page.getByRole('button', { name: 'Reset' }).click();
 		await expect.element(shown('value')).toHaveTextContent('number:30');
 	});
+
+	// Forced colours are emulated over CDP, which only Chromium has.
+	it.runIf(server.browser === 'chromium')(
+		'draws the track, the filled part and the thumb in forced colours',
+		async () => {
+			const emulate = (value: string) =>
+				cdp().send('Emulation.setEmulatedMedia', { features: [{ name: 'forced-colors', value }] });
+			await emulate('active');
+			try {
+				await render(SliderHarness, { value: 50 });
+				expect(matchMedia('(forced-colors: active)').matches).toBe(true);
+				const track = getComputedStyle(input(), '::-webkit-slider-runnable-track');
+				// The track and the thumb keep an outline in the system colours.
+				expect(track.borderTopColor).not.toBe('rgba(0, 0, 0, 0)');
+				const thumb = getComputedStyle(input(), '::-webkit-slider-thumb');
+				expect(thumb.borderTopColor).not.toBe('rgba(0, 0, 0, 0)');
+			} finally {
+				await emulate('');
+			}
+		}
+	);
 
 	it('mutes the slider but not its hint when disabled', async () => {
 		await render(SliderHarness, { value: 30, disabled: true, hint: 'Locked while you trade' });
