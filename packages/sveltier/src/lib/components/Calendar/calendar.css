@@ -106,6 +106,32 @@
 		cursor: not-allowed;
 	}
 
+	/* Forced colours remove the chosen day's fill, today's shadow and the hover wash. */
+	@media (forced-colors: active) {
+		.sv-calendar__cell--chosen > .sv-calendar__day {
+			/* Highlight can have low contrast. A forced backplate can cover the number. */
+			forced-color-adjust: none;
+			background-color: CanvasText;
+			color: Canvas;
+			outline-color: CanvasText;
+		}
+
+		.sv-calendar__day[aria-current='date'] {
+			border: var(--sv-hairline) solid CanvasText;
+			/* Keep today's ring when the chosen day opts out of forced colour adjustment. */
+			box-shadow: inset 0 0 0 var(--sv-hairline) Canvas;
+		}
+
+		@media (hover: hover) {
+			.sv-calendar__day:not([aria-disabled='true']):hover::before {
+				inset: calc(var(--sv-hairline) * 2);
+				border: var(--sv-hairline) dashed;
+				background-color: transparent;
+				opacity: 1;
+			}
+		}
+	}
+
 	/* A range washes the days between its ends, rounded at each end. */
 	.sv-calendar__cell--within {
 		background-color: color-mix(

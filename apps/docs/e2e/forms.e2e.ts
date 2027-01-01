@@ -1,3 +1,4 @@
+import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 
 /** Opens a page and waits until it has hydrated: the root theme is applied after mount. */
@@ -210,6 +211,55 @@ test('a checkbox whose label holds a link is named by the whole label', async ({
 		/LICENSE$/
 	);
 });
+
+// Calendar is on its own demo page, outside the gallery's date-independent snapshots.
+for (const colorScheme of ['light', 'dark'] as const) {
+	test(`the calendar marks the chosen day in ${colorScheme} forced colours`, async ({ page }) => {
+		await page.emulateMedia({ forcedColors: 'active', colorScheme, reducedMotion: 'reduce' });
+		test.skip(
+			!(await page.evaluate(() => matchMedia('(forced-colors: active)').matches)),
+			'This engine cannot emulate forced colours'
+		);
+		await page.clock.setFixedTime(new Date('2026-10-28T12:00:00Z'));
+		await open(page, '/forms/calendar');
+		const grid = page.getByRole('grid', { name: 'October 2026' });
+		const nextMonth = page.getByRole('button', { name: 'Next month' });
+		const chosen = grid.getByRole('gridcell', { selected: true });
+		await expect(chosen).toHaveText('26');
+		await page.evaluate(() => document.fonts.ready);
+
+		// Keep focus off the grid in both captures so the focus ring cannot pass the test.
+		await nextMonth.focus();
+		const before = await grid.screenshot();
+		await page.keyboard.press('Tab');
+		await page.keyboard.press('ArrowRight');
+		await page.keyboard.press('Enter');
+		await page.keyboard.press('Shift+Tab');
+		await expect(nextMonth).toBeFocused();
+		await expect(chosen).toHaveText('27');
+		expect(before.equals(await grid.screenshot())).toBe(false);
+		// Chromium can paint a backplate behind the number in the same colour as the text.
+		if (await page.evaluate(() => CSS.supports('forced-color-adjust', 'none'))) {
+			await expect(chosen.getByRole('button')).toHaveCSS('forced-color-adjust', 'none');
+		}
+
+		// In some forced palettes, HighlightText on Highlight is below 4.5:1.
+		const contrast = await new AxeBuilder({ page })
+			.include('[role="gridcell"][aria-selected="true"] button')
+			.withRules(['color-contrast'])
+			.analyze();
+		expect(contrast.violations).toEqual([]);
+		expect(contrast.passes).toHaveLength(1);
+
+		const today = grid.locator('button[aria-current="date"]');
+		await expect(today).toHaveCSS('border-top-style', 'solid');
+
+		const monday = grid.getByRole('button', { name: 'Monday, October 26, 2026' });
+		await monday.hover();
+		const edge = await monday.evaluate((day) => getComputedStyle(day, '::before').borderStyle);
+		expect(edge).toBe('dashed');
+	});
+}
 
 test('a date picker reads a typed date, and chooses one in its calendar', async ({ page }) => {
 	await open(page, '/forms/date-picker');

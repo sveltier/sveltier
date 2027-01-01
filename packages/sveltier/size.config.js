@@ -414,11 +414,11 @@ export default [
 	{
 		// Its own code and the month grid it shares with the pickers: dates in UTC, the APG grid
 		// keys, the locale's names and first day of the week in Gregorian years and Latin digits,
-		// today in the locale's time zone, a selected range, and the CSS. The Button is measured
-		// apart.
+		// today in the locale's time zone, a selected range, and the CSS. The forced-colour
+		// markers add 0.11 KB to each entry that uses the grid. The Button is measured apart.
 		name: 'Calendar',
 		code: "export { Calendar } from '@sveltier/ui';",
-		limit: '4.55 KB',
+		limit: '4.65 KB',
 		external: [/\/core\//, /\/components\/Button\//]
 	},
 	{
@@ -428,7 +428,7 @@ export default [
 		// measured apart.
 		name: 'DatePicker',
 		code: "export { DatePicker } from '@sveltier/ui';",
-		limit: '6.3 KB',
+		limit: '6.4 KB',
 		external: [/\/core\//, /\/components\/(Field|Popover|Button)\//]
 	},
 	{
@@ -436,7 +436,7 @@ export default [
 		// the other without leaving the field.
 		name: 'DateRangePicker',
 		code: "export { DateRangePicker } from '@sveltier/ui';",
-		limit: '7.15 KB',
+		limit: '7.25 KB',
 		external: [/\/core\//, /\/components\/(Field|Popover|Button)\//]
 	},
 	{
@@ -454,7 +454,7 @@ export default [
 		// apart.
 		name: 'DateTimeField',
 		code: "export { DateTimeField } from '@sveltier/ui';",
-		limit: '8 KB',
+		limit: '8.1 KB',
 		external: [/\/core\//, /\/components\/(Field|Popover|Button)\//]
 	},
 	{
