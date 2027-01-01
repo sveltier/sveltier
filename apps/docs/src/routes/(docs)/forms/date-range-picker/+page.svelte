@@ -49,6 +49,10 @@
 			The calendar's keys are a DatePicker's; the button is named <q>Choose dates</q>. The grid
 			allows several days, and every day of the range is selected.
 		</li>
+		<li>
+			In forced colours the days between the two dates are underlined. While you choose the end, the
+			underline extends to the day you point to or focus.
+		</li>
 	</ul>
 
 	<h2 id="api">API</h2>

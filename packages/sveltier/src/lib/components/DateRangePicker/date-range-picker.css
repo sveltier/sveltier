@@ -11,4 +11,11 @@
 		padding-inline: var(--sv-space-3);
 		color: var(--sv-color-text-muted);
 	}
+
+	/* Forced colours remove the wash between the ends, including in the preview. */
+	@media (forced-colors: active) {
+		.sv-calendar__cell--within:not(.sv-calendar__cell--chosen) > .sv-calendar__day {
+			text-decoration: underline;
+		}
+	}
 }

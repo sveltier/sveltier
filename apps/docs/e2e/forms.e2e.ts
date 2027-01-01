@@ -318,3 +318,34 @@ test('a date range picker takes its start and end from one calendar', async ({ p
 	await expect(end).toBeFocused();
 	await expect(page.getByText('start: 2026-10-12, end: 2026-10-16')).toBeVisible();
 });
+
+for (const colorScheme of ['light', 'dark'] as const) {
+	test(`the date range picker marks the days between the ends in ${colorScheme} forced colours`, async ({
+		page
+	}) => {
+		await page.emulateMedia({ forcedColors: 'active', colorScheme, reducedMotion: 'reduce' });
+		test.skip(
+			!(await page.evaluate(() => matchMedia('(forced-colors: active)').matches)),
+			'This engine cannot emulate forced colours'
+		);
+		await page.clock.setFixedTime(new Date('2026-10-14T12:00:00Z'));
+		await open(page, '/forms/date-range-picker');
+		await page.getByRole('button', { name: 'Choose dates' }).click();
+		const monday = page.getByRole('button', { name: 'Monday, October 12, 2026' });
+		const cell = page.getByRole('gridcell').filter({ has: monday });
+		const start = page.getByRole('button', { name: 'Friday, October 9, 2026' });
+
+		// The 12th is inside 5–23 October. Starting a new range on the 9th clears it.
+		await expect(cell).toHaveAttribute('aria-selected', 'true');
+		await expect(monday).toHaveCSS('text-decoration-line', 'underline');
+		await start.press('Enter');
+		await expect(monday).toHaveCSS('text-decoration-line', 'none');
+
+		// Preview 9–16 October. The 12th is marked again, but is not yet selected.
+		await page.keyboard.press('ArrowDown');
+		await expect(page.getByRole('button', { name: 'Friday, October 16, 2026' })).toBeFocused();
+		await expect(start).toHaveCSS('text-decoration-line', 'none');
+		await expect(cell).toHaveAttribute('aria-selected', 'false');
+		await expect(monday).toHaveCSS('text-decoration-line', 'underline');
+	});
+}
