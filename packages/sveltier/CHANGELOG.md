@@ -1,5 +1,13 @@
 # @sveltier/ui
 
+## 1.2.5
+
+### Patch Changes
+
+- 1710dca: In forced colours, `Calendar` marks the chosen day by reversing the system text and background colours. Today keeps its ring, and available days show a dashed border on hover.
+- b8c5ef5: In forced colours, `DateRangePicker` underlines the days between the two ends of a range, including while you choose the end date.
+- 3305418: In forced colours (Windows contrast themes), `Slider` keeps a visible track: outlined, with the filled part in the highlight colour and a thumb that stands out from both.
+
 ## 1.2.4
 
 ### Patch Changes
