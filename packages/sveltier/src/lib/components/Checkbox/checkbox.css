@@ -137,4 +137,23 @@
 	.sv-choice--invalid > .sv-choice__row .sv-checkbox__box {
 		border-color: var(--sv-color-error);
 	}
+
+	/* Forced colours paint the fill in the page's colour, over the border: it takes the system's. */
+	@media (forced-colors: active) {
+		.sv-checkbox__box::before {
+			background-color: Highlight;
+		}
+
+		.sv-checkbox__mark {
+			color: HighlightText;
+		}
+
+		.sv-checkbox__input:disabled + .sv-checkbox__box {
+			border-color: GrayText;
+		}
+
+		.sv-checkbox__input:disabled + .sv-checkbox__box::before {
+			background-color: GrayText;
+		}
+	}
 }
