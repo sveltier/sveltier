@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { page, userEvent } from 'vitest/browser';
+import { cdp, page, server, userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-svelte';
 import SliderHarness from '../../../tests/fixtures/SliderHarness.svelte';
 
@@ -87,6 +87,73 @@ describe('Slider', () => {
 		await page.getByRole('button', { name: 'Reset' }).click();
 		await expect.element(shown('value')).toHaveTextContent('number:30');
 	});
+
+	// Forced colours are emulated over CDP, which only Chromium has.
+	it.runIf(server.browser === 'chromium')(
+		'draws the track, the filled part and the thumb in forced colours',
+		async () => {
+			const emulate = (value: string) =>
+				cdp().send('Emulation.setEmulatedMedia', { features: [{ name: 'forced-colors', value }] });
+			await emulate('active');
+			try {
+				await render(SliderHarness, { value: 50 });
+				expect(matchMedia('(forced-colors: active)').matches).toBe(true);
+				// Chromium reports the input's own styles for these pseudo-elements, so
+				// count painted pixels instead: at 50 the Highlight filled part is in
+				// the left half of the track and nowhere in the right half.
+				const probe = document.createElement('div');
+				document.body.append(probe);
+				const systemColour = (name: string) => {
+					probe.style.backgroundColor = name;
+					return getComputedStyle(probe)
+						.backgroundColor.match(/[\d.]+/g)!
+						.map(Number);
+				};
+				// Highlight can be translucent, so blend it over Canvas as painted.
+				const [hr, hg, hb, alpha = 1] = systemColour('Highlight');
+				const [cr, cg, cb] = systemColour('Canvas');
+				probe.remove();
+				const highlight = `rgba(${hr}, ${hg}, ${hb}, ${alpha})`;
+				const [red, green, blue] = [
+					hr! * alpha + cr! * (1 - alpha),
+					hg! * alpha + cg! * (1 - alpha),
+					hb! * alpha + cb! * (1 - alpha)
+				];
+				const shot = await page.screenshot({ element: slider(), base64: true, save: false });
+				const image = new Image();
+				image.src = `data:image/png;base64,${shot}`;
+				await image.decode();
+				const canvas = document.createElement('canvas');
+				canvas.width = image.naturalWidth;
+				canvas.height = image.naturalHeight;
+				const context = canvas.getContext('2d')!;
+				context.drawImage(image, 0, 0);
+				const pixels = context.getImageData(0, 0, canvas.width, canvas.height).data;
+				let left = 0;
+				let right = 0;
+				for (let y = 0; y < canvas.height; y++) {
+					for (let x = 0; x < canvas.width; x++) {
+						const at = (y * canvas.width + x) * 4;
+						if (
+							Math.abs(pixels[at]! - red!) < 4 &&
+							Math.abs(pixels[at + 1]! - green!) < 4 &&
+							Math.abs(pixels[at + 2]! - blue!) < 4
+						) {
+							if (x < canvas.width / 2) left++;
+							else right++;
+						}
+					}
+				}
+				expect(
+					left,
+					`Highlight ${highlight} pixels: ${left} left, ${right} right, ${canvas.width}x${canvas.height}`
+				).toBeGreaterThan(0);
+				expect(right).toBe(0);
+			} finally {
+				await emulate('');
+			}
+		}
+	);
 
 	it('mutes the slider but not its hint when disabled', async () => {
 		await render(SliderHarness, { value: 30, disabled: true, hint: 'Locked while you trade' });
