@@ -1,8 +1,9 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-svelte';
 import DialogHarness from '../../../tests/fixtures/DialogHarness.svelte';
 import DialogReopenHarness from '../../../tests/fixtures/DialogReopenHarness.svelte';
+import DialogTriggerRemovedHarness from '../../../tests/fixtures/DialogTriggerRemovedHarness.svelte';
 
 const trigger = () => page.getByRole('button', { name: 'Rename' });
 const dialog = () => page.getByRole('dialog', { name: 'Rename the account' });
@@ -73,6 +74,21 @@ describe('Dialog', () => {
 		await screen.rerender({ open: true });
 		expect(dialog().element()).toBe(element);
 		await expect.element(name).toHaveFocus();
+	});
+
+	it('calls showModal once when its trigger is removed while it is open', async () => {
+		const showModal = vi.spyOn(HTMLDialogElement.prototype, 'showModal');
+		try {
+			await render(DialogTriggerRemovedHarness);
+			await trigger().click();
+			await expect.element(dialog()).toBeVisible();
+			await page.getByRole('button', { name: 'Hide the trigger' }).click();
+			await expect.element(trigger()).not.toBeInTheDocument();
+			expect(showModal).toHaveBeenCalledTimes(1);
+			expect((dialog().element() as HTMLDialogElement).open).toBe(true);
+		} finally {
+			showModal.mockRestore();
+		}
 	});
 
 	it('closes on a press on the backdrop, not on a press in the panel', async () => {
