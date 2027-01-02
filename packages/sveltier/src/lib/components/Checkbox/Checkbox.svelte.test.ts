@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { page, userEvent } from 'vitest/browser';
+import { cdp, page, server, userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-svelte';
 import CheckboxHarness from '../../../tests/fixtures/CheckboxHarness.svelte';
 import RefusedChoices from '../../../tests/fixtures/RefusedChoices.svelte';
@@ -109,6 +109,33 @@ describe('Checkbox', () => {
 		await page.getByText('Email me a receipt').click({ force: true });
 		await expect.element(shown('checked')).toHaveTextContent('false');
 	});
+
+	// Forced colours are emulated over CDP, which only Chromium has.
+	it.runIf(server.browser === 'chromium')(
+		'keeps its box in forced colours while checked or indeterminate',
+		async () => {
+			const emulate = (value: string) =>
+				cdp().send('Emulation.setEmulatedMedia', { features: [{ name: 'forced-colors', value }] });
+			await emulate('active');
+			try {
+				const screen = await render(CheckboxHarness);
+				for (const disabled of [false, true]) {
+					for (const state of [
+						{ checked: true, indeterminate: false },
+						{ checked: false, indeterminate: true }
+					]) {
+						await screen.rerender({ ...state, disabled });
+						const fill = getComputedStyle(drawn(), '::before').backgroundColor;
+						// The fill stands out from the page, and the mark from the fill.
+						expect(fill).not.toBe(getComputedStyle(drawn()).backgroundColor);
+						expect(getComputedStyle(drawn().querySelector('svg')!).stroke).not.toBe(fill);
+					}
+				}
+			} finally {
+				await emulate('');
+			}
+		}
+	);
 });
 
 describe('Checkbox refused', () => {
