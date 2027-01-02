@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 import { render } from 'vitest-browser-svelte';
+import CommandPaletteCodeOpenHarness from '../../../tests/fixtures/CommandPaletteCodeOpenHarness.svelte';
 import CommandPaletteHarness from '../../../tests/fixtures/CommandPaletteHarness.svelte';
 import ItemIconsHarness from '../../../tests/fixtures/ItemIconsHarness.svelte';
 
@@ -63,6 +64,34 @@ describe('CommandPalette', () => {
 		await expect.poll(() => document.querySelector('dialog')).toBeNull();
 		await userEvent.keyboard(`{${mod}>}k{/${mod}}`);
 		await expect.element(search()).toHaveFocus();
+	});
+
+	it('gives focus back to the field that had it when opened by code, also after the shortcut opened it before', async () => {
+		await render(CommandPaletteCodeOpenHarness);
+		const other = page.getByRole('textbox', { name: 'Other' });
+		const notes = page.getByRole('textbox', { name: 'Notes' });
+		const mod = /Mac|iPhone|iPad/.test(navigator.userAgent) ? 'Meta' : 'Control';
+
+		await other.click();
+		await userEvent.keyboard('{F2}');
+		await expect.element(search()).toHaveFocus();
+		await userEvent.keyboard('{Escape}');
+		await expect.element(palette()).not.toBeInTheDocument();
+		await expect.element(other).toHaveFocus();
+
+		await notes.click();
+		await userEvent.keyboard(`{${mod}>}k{/${mod}}`);
+		await expect.element(search()).toHaveFocus();
+		await userEvent.keyboard('{Escape}');
+		await expect.element(palette()).not.toBeInTheDocument();
+		await expect.element(notes).toHaveFocus();
+
+		await other.click();
+		await userEvent.keyboard('{F2}');
+		await expect.element(search()).toHaveFocus();
+		await userEvent.keyboard('{Escape}');
+		await expect.element(palette()).not.toBeInTheDocument();
+		await expect.element(other).toHaveFocus();
 	});
 
 	it('binds no shortcut when it is false', async () => {

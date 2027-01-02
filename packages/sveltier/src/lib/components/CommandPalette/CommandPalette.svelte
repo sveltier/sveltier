@@ -90,6 +90,12 @@
 	// else (null) the trigger, as the modal shell does.
 	let returnTo = $state<HTMLElement | null>(null);
 
+	// The shortcut's target belongs to the opening it was set for, so a later opening by code
+	// gives focus back to the element that has it then.
+	$effect(() => {
+		if (!open) untrack(() => (returnTo = null));
+	});
+
 	const apple = isApple();
 	function global(event: KeyboardEvent) {
 		if (!shortcut || event.defaultPrevented || event.repeat) return;

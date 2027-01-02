@@ -71,7 +71,10 @@
 	}
 
 	// The top layer, with the rest of the page inert. The panel grows out of the control that
-	// opened it, else out of what had focus.
+	// opened it, else out of what had focus. showModal() moves focus into the dialog, so the
+	// element that had it is read first, and handed to the trap (below) to return focus to.
+	// The trap is its own attachment because it reads returnFocus and opener: a trigger that
+	// goes away while the dialog is open must not call showModal() again on it.
 	let focused: Element | null = null;
 	const modal: Attachment<HTMLDialogElement> = (dialog) => {
 		focused = document.activeElement;
@@ -109,7 +112,8 @@
 		class={['sv-modal', `sv-modal--${placement}`, fullscreen && 'sv-modal--fullscreen', className]}
 		{@attach modal}
 		{@attach scrollLock()}
-		{@attach focusTrap({ returnFocus: returnFocus ?? opener ?? true })}
+		{@attach (dialog) =>
+			focusTrap({ returnFocus: returnFocus ?? opener ?? (focused as HTMLElement | null) })(dialog)}
 		oncancel={cancel}
 		onclose={() => close(escaped ? 'escape' : 'action')}
 		transition:backdrop={{ duration: instant ? 0 : undefined }}
