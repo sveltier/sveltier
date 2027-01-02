@@ -58,4 +58,24 @@
 		border-end-start-radius: 0;
 		border-end-end-radius: 0;
 	}
+
+	/* On a touch screen, a handle says that the sheet can be swiped away. */
+	@media (pointer: coarse) {
+		.sv-sheet--swipes > .sv-modal__panel::before {
+			content: '';
+			flex: none;
+			align-self: center;
+			inline-size: var(--sv-space-34);
+			block-size: var(--sv-space-3);
+			margin-block: var(--sv-space-8) calc(var(--sv-space-3) * -1);
+			border-radius: var(--sv-radius-full);
+			background-color: var(--sv-color-border-strong);
+		}
+
+		@media (forced-colors: active) {
+			.sv-sheet--swipes > .sv-modal__panel::before {
+				background-color: CanvasText;
+			}
+		}
+	}
 }

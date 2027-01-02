@@ -37,8 +37,10 @@ export type SheetSide = (typeof SHEET_SIDES)[number];
 /**
  * A modal panel that slides in from an edge of the screen: a drawer from the start or the end,
  * a sheet from the bottom or the top. It is a Dialog in every other way: the platform's own
- * `<dialog>`, focus moved in and given back, Escape and the backdrop close it. `class`, `style`,
- * `ref` and other attributes go to the `<dialog>`.
+ * `<dialog>`, focus moved in and given back, Escape and the backdrop close it. On a touch screen,
+ * a sheet from the bottom is also swiped down to close it, unless it is `persistent`; `onclose`
+ * then gets `'outside'`, as for a press on the backdrop. `class`, `style`, `ref` and other
+ * attributes go to the `<dialog>`.
  *
  * @example
  * <Sheet title="Filters" side="end">

@@ -20,6 +20,29 @@ async function settled() {
 	return panel().getBoundingClientRect();
 }
 
+// A finger on `target` that moves through `points` ([x, y] from where it came down), 16ms apart
+// unless `pace` says otherwise, and lets go. Plain events, as desktop Firefox has no TouchEvent.
+// Returns whether the sheet kept each move from the browser.
+async function swipe(target: Element, points: [number, number][], pace = 16) {
+	const fire = (type: string, x: number, y: number) => {
+		const event = new Event(type, { bubbles: true, cancelable: true });
+		const touches = type === 'touchend' ? [] : [{ clientX: 100 + x, clientY: 100 + y }];
+		Object.defineProperty(event, 'touches', { value: touches });
+		return !target.dispatchEvent(event);
+	};
+	fire('touchstart', 0, 0);
+	const kept: boolean[] = [];
+	for (const [x, y] of points) {
+		await new Promise((resolve) => setTimeout(resolve, pace));
+		kept.push(fire('touchmove', x, y));
+	}
+	if (pace > 16) await new Promise((resolve) => setTimeout(resolve, 150));
+	fire('touchend', 0, 0);
+	return kept;
+}
+const title = () => panel().querySelector('.sv-modal__title')!;
+const body = () => panel().querySelector('.sv-modal__body') as HTMLElement;
+
 describe('Sheet', () => {
 	it('opens from its trigger as a modal dialog against the end edge, full height', async () => {
 		await render(SheetHarness, { size: 'xs' });
@@ -87,5 +110,120 @@ describe('Sheet', () => {
 		await userEvent.click(sheet(), { position: { x: 4, y: 4 } });
 		await expect.element(sheet()).not.toBeInTheDocument();
 		await expect.element(page.getByTestId('reason')).toHaveTextContent('outside');
+	});
+});
+
+describe('Sheet swiped down', () => {
+	const open = async (props = {}) => {
+		await render(SheetHarness, { side: 'bottom', size: 'xs', open: true, ...props });
+		return settled();
+	};
+
+	it('closes after a long slow drag, as a press outside does', async () => {
+		const { height } = await open();
+		await swipe(
+			title(),
+			[
+				[0, 5],
+				[0, 40],
+				[0, 5 + height / 2]
+			],
+			60
+		);
+		await expect.element(sheet()).not.toBeInTheDocument();
+		await expect.element(page.getByTestId('reason')).toHaveTextContent('outside');
+	});
+
+	it('closes after a short flick', async () => {
+		await open();
+		await swipe(body(), [
+			[0, 2],
+			[0, 20],
+			[0, 45]
+		]);
+		await expect.element(sheet()).not.toBeInTheDocument();
+	});
+
+	it('slides back after a short slow drag', async () => {
+		await open();
+		await swipe(
+			title(),
+			[
+				[0, 2],
+				[0, 12],
+				[0, 20]
+			],
+			60
+		);
+		expect(panel().style.translate).toBe('');
+		await expect.element(sheet()).toBeVisible();
+		await expect
+			.poll(() => Math.round(panel().getBoundingClientRect().bottom))
+			.toBe(window.innerHeight);
+	});
+
+	it('leaves a finger that goes up or across to the browser', async () => {
+		await open();
+		expect(
+			await swipe(body(), [
+				[0, -10],
+				[0, 90]
+			])
+		).toEqual([false, false]);
+		expect(
+			await swipe(body(), [
+				[20, 10],
+				[20, 90]
+			])
+		).toEqual([false, false]);
+		await expect.element(sheet()).toBeVisible();
+	});
+
+	it('scrolls its content back to the start before it moves', async () => {
+		await open({ tall: true });
+		await expect
+			.poll(() => {
+				body().scrollTop = 200;
+				return body().scrollTop;
+			})
+			.toBe(200);
+		expect(
+			await swipe(body().querySelector('label')!, [
+				[0, 10],
+				[0, 90]
+			])
+		).toEqual([false, false]);
+		await expect.element(sheet()).toBeVisible();
+	});
+
+	it('leaves a finger on a surface that pans by itself', async () => {
+		await open();
+		body().style.touchAction = 'none';
+		expect(
+			await swipe(body(), [
+				[0, 10],
+				[0, 90]
+			])
+		).toEqual([false, false]);
+		await expect.element(sheet()).toBeVisible();
+	});
+
+	it('stays when it is persistent, and from another side', async () => {
+		const screen = await render(SheetHarness, { side: 'bottom', open: true, persistent: true });
+		await settled();
+		expect(
+			await swipe(title(), [
+				[0, 10],
+				[0, 90]
+			])
+		).toEqual([false, false]);
+		await screen.rerender({ side: 'end', persistent: false });
+		expect(
+			await swipe(title(), [
+				[0, 10],
+				[0, 90]
+			])
+		).toEqual([false, false]);
+		await expect.element(sheet()).toBeVisible();
 	});
 });

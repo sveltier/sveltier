@@ -105,6 +105,15 @@
 		cursor: pointer;
 	}
 
+	/* A fingertip finds the button in 44px around its middle; what shows stays as it is. */
+	@media (pointer: coarse) {
+		.sv-modal__close::after {
+			content: '';
+			position: absolute;
+			inset: calc((100% - max(100%, 44px)) / 2);
+		}
+	}
+
 	.sv-modal__close svg {
 		inline-size: 1.272rem;
 		block-size: 1.272rem;

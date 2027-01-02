@@ -6,6 +6,7 @@
 	import Modal from '../Modal/Modal.svelte';
 	import './sheet.css';
 	import { slide } from './slide.js';
+	import { swipeDown } from './swipe.js';
 	import { SHEET_SIDES, type SheetDefaults, type SheetProps } from './types.js';
 
 	let {
@@ -13,6 +14,7 @@
 		density,
 		rounded,
 		side = 'end',
+		persistent = false,
 		open = $bindable(false),
 		class: className,
 		ref = $bindable(null),
@@ -26,6 +28,9 @@
 	});
 	const p = $derived(resolve({ size, density, rounded }));
 
+	// A sheet from the bottom that can be dismissed can be swiped away.
+	const swipes = $derived(side === 'bottom' && !persistent);
+
 	if (DEV) $effect(() => checkValue('Sheet', 'side', side, SHEET_SIDES));
 </script>
 
@@ -33,9 +38,11 @@
 	{...rest}
 	component="Sheet"
 	placement={side}
+	{persistent}
+	gesture={swipes ? swipeDown : undefined}
 	panelClass={sharedClasses(p, 'Sheet')}
 	enter={slide(side)}
-	class={['sv-sheet', className]}
+	class={['sv-sheet', swipes && 'sv-sheet--swipes', className]}
 	bind:open
 	bind:ref
 />
