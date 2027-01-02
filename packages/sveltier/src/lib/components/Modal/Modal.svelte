@@ -22,6 +22,7 @@
 		panelClass,
 		enter,
 		instant = false,
+		gesture,
 		open = $bindable(false),
 		title,
 		children,
@@ -122,6 +123,7 @@
 				outside: !persistent,
 				inside: () => [toastRegion]
 			})}
+			{@attach gesture?.(() => close('outside'))}
 			transition:enter={{
 				from: () => returnFocus ?? opener ?? focused,
 				duration: instant ? 0 : undefined

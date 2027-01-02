@@ -30,11 +30,25 @@
 		<code>onclose</code> reasons.
 	</p>
 
+	<h2 id="swipe">Swiped down on a phone</h2>
+	<p>
+		On a touch screen, a sheet from the bottom shows a handle and follows a finger that pulls it
+		down. Let go far enough or fast enough, it closes, and <code>onclose</code> gets
+		<code>'outside'</code>, as for a press on the backdrop; otherwise it slides back. Content that
+		is scrolled down scrolls back to its start first, and a <code>persistent</code> sheet stays. An
+		element with <code>touch-action: none</code>, such as a map that pans, keeps the finger to
+		itself.
+	</p>
+
 	<h2 id="accessibility">Accessibility</h2>
 	<ul>
 		<li>
 			It is a <code>&lt;dialog&gt;</code> opened with <code>showModal()</code>: the rest of the page
 			is inert and still, focus moves in and returns to the trigger.
+		</li>
+		<li>
+			A swipe is never the only way out: Escape and a press on the backdrop close it too. Set
+			<code>closable</code> for a close button, whose touch area is at least 44 pixels.
 		</li>
 		<li>It slides in only when motion is allowed; with reduced motion it simply appears.</li>
 	</ul>

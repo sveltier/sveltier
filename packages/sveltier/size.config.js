@@ -164,7 +164,7 @@ export default [
 		// in it leaves the page; the primitives the shell stands on are measured apart.
 		name: 'NavigationDrawer',
 		code: "export { NavigationDrawer } from '@sveltier/ui';",
-		limit: '4.3 KB',
+		limit: '4.45 KB',
 		external: [/\/core\//, /\/primitives\//]
 	},
 	{
@@ -215,7 +215,7 @@ export default [
 		// measured in their own entries.
 		name: 'Dialog',
 		code: "export { Dialog } from '@sveltier/ui';",
-		limit: '3.05 KB',
+		limit: '3.2 KB',
 		external: [/\/core\//, /\/primitives\//]
 	},
 	{
@@ -307,7 +307,7 @@ export default [
 		// The same modal shell as Dialog, against an edge; the primitives are measured apart.
 		name: 'Sheet',
 		code: "export { Sheet } from '@sveltier/ui';",
-		limit: '3.4 KB',
+		limit: '4.3 KB',
 		external: [/\/core\//, /\/primitives\//]
 	},
 	{
@@ -594,7 +594,7 @@ export default [
 		// path or a component) and shortcuts.
 		name: 'CommandPalette',
 		code: "export { CommandPalette } from '@sveltier/ui';",
-		limit: '6.2 KB',
+		limit: '6.35 KB',
 		external: [/\/core\//, /\/primitives\//]
 	},
 	{
@@ -682,9 +682,9 @@ export default [
 		name: 'index (everything)',
 		code: "export * from '@sveltier/ui';",
 		external: [/fallback\.js$/],
-		// Raised from 94.25 KB for the Slider forced-colours rules (#97), which
-		// take the whole index 62 B over.
-		limit: '94.5 KB'
+		// Raised from 94.5 KB for the swipe that closes a bottom Sheet on a touch screen
+		// and the touch area of the modal close button.
+		limit: '95.5 KB'
 	},
 	{
 		// What a typical app loads first: the root provider with a theme pack, a button, two

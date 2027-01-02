@@ -1,4 +1,5 @@
 import type { Snippet } from 'svelte';
+import type { Attachment } from 'svelte/attachments';
 import type { ClassValue, HTMLDialogAttributes } from 'svelte/elements';
 import type { TransitionConfig } from 'svelte/transition';
 import type { CloseReason, TriggerAttributes } from '../../core/overlay/types.js';
@@ -58,6 +59,11 @@ export type ModalProps = ElementProps<
 		) => TransitionConfig | ((options?: { direction?: 'in' | 'out' }) => TransitionConfig);
 		/** Opens and closes at once, with no motion, for a surface the keyboard opens many times a day. */
 		instant?: boolean;
+		/**
+		 * A gesture of the panel's that closes it, such as the swipe of a sheet. Receives the
+		 * function that does.
+		 */
+		gesture?: (close: () => void) => Attachment<HTMLElement>;
 		/** The panel fills the screen. */
 		fullscreen?: boolean;
 		/**
